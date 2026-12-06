@@ -68,6 +68,27 @@
         --backdrop: rgba(28, 25, 23, 0.42);
       }
 
+      [data-theme="celebration"] {
+        --bg: #130b0f;
+        --surface: #1c1116;
+        --surface-hover: #25171e;
+        --surface-subtle: #170e12;
+        --border: rgba(226, 190, 121, 0.16);
+        --border-strong: rgba(226, 190, 121, 0.34);
+        --text: #f5efe2;
+        --text-muted: #ae9c92;
+        --accent: #e2be79;
+        --accent-soft: rgba(226, 190, 121, 0.14);
+        --accent-fg: #130b0f;
+        --danger: #d47a6a;
+        --heat-0: rgba(245, 239, 226, 0.06);
+        --heat-1: rgba(226, 190, 121, 0.26);
+        --heat-2: rgba(226, 190, 121, 0.5);
+        --heat-3: rgba(226, 190, 121, 0.76);
+        --heat-4: #e2be79;
+        --backdrop: rgba(12, 6, 9, 0.76);
+      }
+
       :root {
         --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
         --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -2184,6 +2205,160 @@
       }
 
       /* =====================================================================
+         30-DAY 100% FREE USAGE EVENT & CELEBRATION GALA THEME
+         ===================================================================== */
+      .celebration-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 95;
+      }
+
+      .offer-banner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px 22px;
+        margin-bottom: 28px;
+        background-color: var(--surface);
+        border: 1px solid var(--accent);
+        border-radius: var(--radius-md);
+        flex-wrap: wrap;
+      }
+
+      .offer-banner.is-hidden {
+        display: none;
+      }
+
+      [data-theme="celebration"] .offer-banner {
+        background-image: radial-gradient(
+          circle at 12% 0%,
+          rgba(226, 190, 121, 0.12),
+          transparent 55%
+        );
+      }
+
+      .offer-banner-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .offer-banner-title {
+        font-family: var(--font-serif);
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.15;
+        color: var(--text);
+      }
+
+      .offer-banner-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .offer-countdown-inline {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+
+      .offer-modal-panel {
+        width: min(580px, 100%);
+        background-color: var(--surface);
+        border: 1px solid var(--accent);
+        border-radius: var(--radius-md);
+        padding: 30px 32px;
+      }
+
+      .offer-countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0 22px;
+      }
+
+      .offer-time-box {
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 14px 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .offer-time-num {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        line-height: 1;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .offer-perks {
+        list-style: none;
+        margin: 0 0 22px;
+        padding: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .offer-perks li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--text);
+      }
+
+      .offer-perks li span:last-child {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--accent);
+      }
+
+      .pass-certificate {
+        background-color: var(--bg);
+        border: 1px solid var(--accent);
+        border-radius: var(--radius-sm);
+        padding: 18px 20px;
+        margin-bottom: 18px;
+      }
+
+      .pass-cert-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .offer-claim-form {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      @media (max-width: 640px) {
+        .offer-claim-form,
+        .pass-cert-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* =====================================================================
          BACKUP / RESTORE MODAL
          ===================================================================== */
       .modal-backdrop {
@@ -2368,6 +2543,412 @@
           grid-template-columns: 1fr;
           gap: 4px;
         }
+
+        .hide-mobile-compact {
+          display: none !important;
+        }
+      }
+
+      /* =====================================================================
+         CLOUD SYNC, COMMAND PALETTE (CTRL+K) & AI CONCIERGE DRAWER
+         ===================================================================== */
+      .sync-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+        background: var(--text-muted);
+        transition: background 200ms var(--ease), opacity 200ms var(--ease);
+      }
+
+      .sync-dot[data-state="synced"] {
+        background: var(--accent);
+      }
+
+      .sync-dot[data-state="syncing"] {
+        background: var(--accent);
+        animation: meridianPulse 1.1s ease-in-out infinite;
+      }
+
+      .sync-dot[data-state="locked"] {
+        background: var(--danger);
+      }
+
+      .sync-dot[data-state="offline"] {
+        background: var(--text-muted);
+        opacity: 0.65;
+      }
+
+      @keyframes meridianPulse {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+
+      .kbd-hint {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        padding: 1px 5px;
+        border: 1px solid var(--border);
+        border-radius: 2px;
+      }
+
+      /* Command Palette Modal */
+      .palette-backdrop {
+        align-items: flex-start;
+        padding-top: min(14vh, 112px);
+      }
+
+      .palette-panel {
+        width: 100%;
+        max-width: 580px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 3px;
+        overflow: hidden;
+        transform: translateY(-6px);
+        transition: transform 200ms var(--ease);
+      }
+
+      .modal-backdrop.open .palette-panel {
+        transform: translateY(0);
+      }
+
+      .palette-input-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .palette-prefix {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .palette-prefix.ai-mode {
+        color: var(--accent);
+      }
+
+      .palette-input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 14.5px;
+        outline: none;
+      }
+
+      .palette-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .palette-list {
+        max-height: 320px;
+        overflow-y: auto;
+        padding: 6px 0;
+      }
+
+      .palette-group-label {
+        padding: 8px 16px 4px;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .palette-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 16px;
+        border: 0;
+        border-left: 2px solid transparent;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        text-align: left;
+        cursor: pointer;
+        transition: background 150ms var(--ease), border-color 150ms var(--ease);
+      }
+
+      .palette-item:hover,
+      .palette-item.active {
+        background: var(--accent-soft);
+        border-left-color: var(--accent);
+      }
+
+      .palette-item-hint {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--text-muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .palette-ai-result {
+        padding: 12px 16px;
+        border-top: 1px solid var(--border);
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .palette-ai-result-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .palette-ai-result-text {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--text);
+        white-space: pre-wrap;
+      }
+
+      .palette-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 16px;
+        border-top: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        flex-wrap: wrap;
+      }
+
+      .engine-tag {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid var(--border-strong);
+        padding: 2px 6px;
+        border-radius: 2px;
+      }
+
+      /* AI Concierge Slide-Over Drawer */
+      .concierge-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(468px, 100vw);
+        background-color: var(--surface);
+        border-left: 1px solid var(--border-strong);
+        transform: translateX(100%);
+        transition: transform 200ms var(--ease);
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .concierge-drawer.open {
+        transform: translateX(0);
+      }
+
+      .concierge-body {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 24px 24px;
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .concierge-actions-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .concierge-action-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 12px 14px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        color: var(--text);
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 200ms var(--ease), background 200ms var(--ease);
+      }
+
+      .concierge-action-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .concierge-action-btn:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      .concierge-action-title {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        line-height: 1.15;
+        color: var(--text);
+      }
+
+      .concierge-action-sub {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        line-height: 1.35;
+      }
+
+      .concierge-card {
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        background: var(--bg);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .concierge-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .concierge-card-text {
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--text);
+        white-space: pre-wrap;
+        margin: 0;
+      }
+
+      .concierge-chat-section {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+        min-height: 200px;
+      }
+
+      .concierge-chat-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+        min-height: 140px;
+        max-height: 340px;
+        overflow-y: auto;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .concierge-empty {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.55;
+        margin: auto 0;
+      }
+
+      .concierge-msg {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-left: 10px;
+        border-left: 1px solid var(--border);
+      }
+
+      .concierge-msg.assistant {
+        border-left-color: var(--accent);
+      }
+
+      .concierge-msg-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .concierge-msg-body {
+        font-size: 13.5px;
+        line-height: 1.58;
+        color: var(--text);
+        white-space: pre-wrap;
+      }
+
+      .concierge-msg.user .concierge-msg-body {
+        color: var(--text-muted);
+      }
+
+      .concierge-composer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .concierge-context-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        color: var(--text-muted);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .concierge-context-toggle input[type="checkbox"] {
+        accent-color: var(--accent);
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+      }
+
+      .concierge-composer-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+      }
+
+      /* Cloud Sync Modal */
+      .sync-meta-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .sync-meta-box {
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        padding: 10px 12px;
+        background: var(--bg);
+      }
+
+      .sync-meta-val {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        margin-top: 4px;
+        color: var(--text);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -2515,10 +3096,57 @@
 
           <div class="topbar-actions">
             <button
+              id="sync-open-btn"
+              class="btn"
+              type="button"
+              aria-label="Cloud sync status and passcode"
+            >
+              <span id="sync-status-dot" class="sync-dot" data-state="locked" aria-hidden="true"></span>
+              <span id="sync-status-label" class="mono" style="font-size: 11px; letter-spacing: 0.06em">Locked</span>
+            </button>
+
+            <button
+              id="concierge-open-btn"
+              class="btn"
+              type="button"
+              aria-label="Open AI Concierge"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v4"></path>
+                <path d="M12 17v4"></path>
+                <path d="M3 12h4"></path>
+                <path d="M17 12h4"></path>
+                <circle cx="12" cy="12" r="2.5"></circle>
+              </svg>
+              <span class="btn-label-desktop">Concierge</span>
+            </button>
+
+            <button
+              id="palette-open-btn"
+              class="btn hide-mobile-compact"
+              type="button"
+              aria-label="Open Command Palette"
+            >
+              <span class="kbd-hint">Ctrl K</span>
+            </button>
+
+            <button
+              id="offer-open-btn"
+              class="btn hide-mobile-compact"
+              type="button"
+              style="border-color: var(--accent); color: var(--accent)"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5"></polygon>
+              </svg>
+              <span id="offer-header-label">30-Day Offer</span>
+            </button>
+
+            <button
               id="theme-toggle-btn"
               class="btn"
               type="button"
-              aria-label="Toggle color theme"
+              aria-label="Cycle color theme"
             >
               <svg id="theme-icon" class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="4.5"></circle>
@@ -2536,7 +3164,7 @@
                 <polyline points="8 11 12 15 16 11"></polyline>
                 <line x1="5" y1="19" x2="19" y2="19"></line>
               </svg>
-              <span>Backup</span>
+              <span class="btn-label-desktop">Backup</span>
             </button>
           </div>
         </header>
@@ -2546,6 +3174,35 @@
                MODULE 1: COMMAND CENTER (HOME)
                =============================================================== -->
           <section id="view-home" class="view active" aria-label="Command Center">
+            <!-- 30-Day 100% Free Usage Celebration Event Banner -->
+            <div id="offer-banner" class="offer-banner" role="region" aria-label="30-day free usage event">
+              <div class="offer-banner-left">
+                <span id="offer-banner-kicker" class="micro-label" style="color: var(--accent)">
+                  30-Day Edition Event · 100% Free Usage
+                </span>
+                <div id="offer-banner-title" class="offer-banner-title">
+                  Thirty days of unrestricted access — completely free.
+                </div>
+              </div>
+              <div class="offer-banner-right">
+                <span id="offer-banner-countdown" class="offer-countdown-inline">30d 00h 00m 00s</span>
+                <button id="offer-banner-cta" class="btn btn-primary" type="button">
+                  Claim 30-Day Pass
+                </button>
+                <button
+                  id="offer-banner-dismiss"
+                  class="slot-clear-btn"
+                  type="button"
+                  aria-label="Dismiss event banner"
+                >
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
             <div class="home-hero">
               <div class="clock-block">
                 <span id="greeting-label" class="micro-label">Good Morning</span>
@@ -3411,6 +4068,117 @@
     </aside>
 
     <!-- =====================================================================
+         30-DAY 100% FREE USAGE EVENT & CELEBRATION MODAL
+         ===================================================================== -->
+    <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+    <div
+      id="offer-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="offer-modal-title"
+      aria-hidden="true"
+    >
+      <div class="offer-modal-panel">
+        <div class="modal-head">
+          <div>
+            <span class="micro-label" style="color: var(--accent)">
+              Limited Celebration Event · 100% Free Usage
+            </span>
+            <h2 id="offer-modal-title" class="modal-title" style="font-size: 28px; margin-top: 4px">
+              30-Day Complimentary Pass
+            </h2>
+          </div>
+          <button id="offer-close-btn" class="btn btn-ghost" type="button" aria-label="Close offer dialog">
+            Close
+          </button>
+        </div>
+
+        <p style="font-size: 13.5px; color: var(--text-muted); margin: 0">
+          Celebrate thirty full days of completely free, unrestricted Meridian usage—including the bespoke Celebration Gala theme.
+        </p>
+
+        <div class="offer-countdown-grid" aria-label="Offer time remaining">
+          <div class="offer-time-box">
+            <span id="offer-cd-days" class="offer-time-num">30</span>
+            <span class="micro-label">Days</span>
+          </div>
+          <div class="offer-time-box">
+            <span id="offer-cd-hours" class="offer-time-num">00</span>
+            <span class="micro-label">Hours</span>
+          </div>
+          <div class="offer-time-box">
+            <span id="offer-cd-mins" class="offer-time-num">00</span>
+            <span class="micro-label">Minutes</span>
+          </div>
+          <div class="offer-time-box">
+            <span id="offer-cd-secs" class="offer-time-num">00</span>
+            <span class="micro-label">Seconds</span>
+          </div>
+        </div>
+
+        <ul class="offer-perks">
+          <li><span>Full 6-Module Daily Command Suite</span><span>100% Free</span></li>
+          <li><span>Procedural Web Audio Soundscapes &amp; Focus Logs</span><span>Included</span></li>
+          <li><span>Mind Gym Cognitive Training &amp; Personal Records</span><span>Included</span></li>
+          <li><span>Celebration Gala Theme &amp; Local JSON Portability</span><span>Unlocked</span></li>
+        </ul>
+
+        <!-- Unclaimed state form -->
+        <form id="offer-claim-form" class="offer-claim-form">
+          <label for="offer-holder-input" class="sr-only">Pass holder name</label>
+          <input
+            id="offer-holder-input"
+            class="input"
+            type="text"
+            placeholder="Your name for the 30-day pass (optional)"
+            maxlength="60"
+          />
+          <button class="btn btn-primary" type="submit">Claim 100% Free Pass</button>
+        </form>
+
+        <!-- Claimed pass certificate -->
+        <div id="offer-certificate" class="pass-certificate" style="display: none">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+            <div>
+              <span class="micro-label" style="color: var(--accent)">Active Edition Pass</span>
+              <div id="offer-cert-holder" class="serif" style="font-size: 24px; margin-top: 2px">
+                Guest Member
+              </div>
+            </div>
+            <span class="mono" style="font-size: 11.5px; color: var(--accent)">100% FREE · ACTIVE</span>
+          </div>
+          <div class="pass-cert-grid">
+            <div>
+              <span class="micro-label">Pass ID</span>
+              <div id="offer-cert-code" class="mono" style="font-size: 13px; margin-top: 3px">
+                MRD-30D-1000
+              </div>
+            </div>
+            <div>
+              <span class="micro-label">Offer Term</span>
+              <div class="mono" style="font-size: 13px; margin-top: 3px">30 Days</div>
+            </div>
+            <div>
+              <span class="micro-label">Valid Until</span>
+              <div id="offer-cert-expiry" class="mono" style="font-size: 13px; margin-top: 3px">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+          <button id="offer-theme-btn" class="btn" type="button">
+            Activate Celebration Theme
+          </button>
+          <button id="offer-celebrate-btn" class="btn btn-ghost" type="button">
+            Replay Celebration
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
          JSON BACKUP / RESTORE MODAL
          ===================================================================== -->
     <div
@@ -3474,6 +4242,214 @@
         </div>
       </div>
     </div>
+
+    <!-- =====================================================================
+         CLOUD SYNC PASSCODE & STATUS MODAL
+         ===================================================================== -->
+    <div
+      id="sync-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sync-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <span class="micro-label">Neon Serverless Postgres</span>
+            <h2 id="sync-modal-title" class="modal-title">Cloud Sync</h2>
+          </div>
+          <button id="sync-close-btn" class="btn btn-ghost" type="button" aria-label="Close cloud sync modal">
+            Close
+          </button>
+        </div>
+
+        <p style="font-size: 13px; color: var(--text-muted); margin: 0">
+          Your browser remains an instant offline cache. Unlock with your Meridian passcode to enable automatic 2-second debounced cloud sync and dual-engine AI Concierge access.
+        </p>
+
+        <div class="sync-meta-grid">
+          <div class="sync-meta-box">
+            <span class="micro-label">Connection State</span>
+            <div id="sync-modal-state" class="sync-meta-val">Locked</div>
+          </div>
+          <div class="sync-meta-box">
+            <span class="micro-label">Last Cloud Sync</span>
+            <div id="sync-modal-last" class="sync-meta-val">Never</div>
+          </div>
+        </div>
+
+        <hr class="section-rule" style="margin: 18px 0" />
+
+        <form id="sync-passcode-form" style="display: flex; flex-direction: column; gap: 10px">
+          <label for="sync-passcode-input" id="sync-passcode-label" class="micro-label">
+            Meridian Passcode
+          </label>
+          <input
+            id="sync-passcode-input"
+            class="input mono"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your server MERIDIAN_PASSCODE..."
+          />
+          <div class="modal-actions-row" style="justify-content: space-between; align-items: center; margin-top: 4px">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button id="sync-save-btn" class="btn btn-primary" type="submit">Unlock &amp; Sync</button>
+              <button id="sync-pull-btn" class="btn" type="button">Pull Latest</button>
+              <button id="sync-push-btn" class="btn" type="button">Push Now</button>
+            </div>
+            <button id="sync-clear-btn" class="btn btn-ghost btn-danger-text" type="button">
+              Lock
+            </button>
+          </div>
+        </form>
+
+        <div id="sync-modal-status" class="status-line" role="status" aria-live="polite" style="margin-top: 12px"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         COMMAND PALETTE MODAL (CTRL+K / CMD+K)
+         ===================================================================== -->
+    <div
+      id="palette-modal"
+      class="modal-backdrop palette-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command Palette"
+      aria-hidden="true"
+    >
+      <div class="palette-panel">
+        <div class="palette-input-row">
+          <span id="palette-prefix" class="palette-prefix">/</span>
+          <label for="palette-input" class="sr-only">Type a command or prefix with &gt; for fast AI command</label>
+          <input
+            id="palette-input"
+            class="palette-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Jump to module, switch theme, or type > log 150 coffee..."
+          />
+          <span id="palette-mode-badge" class="kbd-hint">NAV</span>
+        </div>
+
+        <div id="palette-list" class="palette-list" role="listbox" aria-label="Commands"></div>
+
+        <div id="palette-ai-result" class="palette-ai-result" style="display: none" role="status" aria-live="polite">
+          <div class="palette-ai-result-head">
+            <span class="micro-label">Fast Command</span>
+            <span id="palette-ai-engine" class="engine-tag">GROQ</span>
+          </div>
+          <div id="palette-ai-text" class="palette-ai-result-text"></div>
+        </div>
+
+        <div class="palette-footer">
+          <span>↑↓ Navigate · Enter Execute · Esc Close</span>
+          <span>Prefix with &gt; for Fast AI Command</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         AI CONCIERGE SLIDE-OVER DRAWER
+         ===================================================================== -->
+    <div id="concierge-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      id="concierge-drawer"
+      class="drawer concierge-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="concierge-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <span class="micro-label">Dual-Engine Editorial Intelligence</span>
+          <h2 id="concierge-title" class="serif" style="font-size: 26px; font-weight: 500; margin: 2px 0 0">
+            AI Concierge
+          </h2>
+        </div>
+        <button id="concierge-close-btn" class="btn btn-ghost" type="button" aria-label="Close AI Concierge">
+          Close
+        </button>
+      </div>
+
+      <div class="concierge-body">
+        <div>
+          <div class="section-head" style="margin-bottom: 10px">
+            <span class="micro-label">Editorial Actions · Deep Mode</span>
+            <span class="mono" style="font-size: 10px; color: var(--text-muted)">GEMINI → GROQ</span>
+          </div>
+          <div class="concierge-actions-grid">
+            <button id="concierge-briefing-btn" class="concierge-action-btn" type="button">
+              <span class="concierge-action-title">Daily Briefing</span>
+              <span class="concierge-action-sub">3-line reflection on priorities, focus, habits &amp; journal</span>
+            </button>
+            <button id="concierge-polish-btn" class="concierge-action-btn" type="button">
+              <span class="concierge-action-title">Polish Scratchpad</span>
+              <span class="concierge-action-sub">Structure raw notes into crisp bullets with one-click apply</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="concierge-briefing-card" class="concierge-card" style="display: none">
+          <div class="concierge-card-head">
+            <span class="micro-label">Executive Daily Briefing</span>
+            <span id="concierge-briefing-engine" class="engine-tag">GEMINI</span>
+          </div>
+          <p id="concierge-briefing-text" class="concierge-card-text"></p>
+        </div>
+
+        <div id="concierge-polish-card" class="concierge-card" style="display: none">
+          <div class="concierge-card-head">
+            <span class="micro-label">Polished Scratchpad Draft</span>
+            <span id="concierge-polish-engine" class="engine-tag">GEMINI</span>
+          </div>
+          <p id="concierge-polish-text" class="concierge-card-text"></p>
+          <div style="display: flex; justify-content: flex-end; gap: 8px">
+            <button id="concierge-polish-dismiss" class="btn btn-ghost" type="button">Dismiss</button>
+            <button id="concierge-polish-apply" class="btn btn-primary" type="button">Apply to Scratchpad</button>
+          </div>
+        </div>
+
+        <div id="concierge-error" class="field-error" role="alert"></div>
+
+        <div class="concierge-chat-section">
+          <div class="section-head" style="margin-bottom: 0">
+            <span class="micro-label">Ask Concierge</span>
+            <button id="concierge-clear-chat" class="btn btn-ghost" type="button" style="padding: 2px 6px; font-size: 11px">
+              Clear
+            </button>
+          </div>
+
+          <div id="concierge-chat-feed" class="concierge-chat-feed" aria-live="polite">
+            <div class="concierge-empty">
+              Ask for a synthesis of today's workload, study strategy, or a concise refinement of any thought.
+            </div>
+          </div>
+
+          <form id="concierge-chat-form" class="concierge-composer">
+            <label class="concierge-context-toggle">
+              <input id="concierge-context-checkbox" type="checkbox" checked />
+              <span>Include current workspace data as context</span>
+            </label>
+            <div class="concierge-composer-row">
+              <label for="concierge-chat-input" class="sr-only">Ask Concierge</label>
+              <input
+                id="concierge-chat-input"
+                class="input"
+                type="text"
+                placeholder="Ask Concierge anything..."
+                autocomplete="off"
+              />
+              <button id="concierge-send-btn" class="btn btn-primary" type="submit">Ask</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
 
     <!-- =====================================================================
          SELF-CONTAINED VANILLA JAVASCRIPT ENGINE
@@ -3743,6 +4719,15 @@
               bestSchulte4Ms: null,
               bestSchulte5Ms: null,
             },
+            offerEvent: {
+              startedAt: Date.now(),
+              expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
+              claimed: false,
+              claimedAt: null,
+              holderName: "",
+              passCode: "",
+              bannerDismissed: false,
+            },
           };
         }
 
@@ -3768,7 +4753,10 @@
         function mergeWithDefaults(parsed) {
           const def = buildDefaultState();
           const merged = Object.assign({}, def, parsed || {});
-          merged.theme = parsed && parsed.theme === "parchment" ? "parchment" : "noir";
+          merged.theme =
+            parsed && (parsed.theme === "parchment" || parsed.theme === "celebration")
+              ? parsed.theme
+              : "noir";
           merged.railCollapsed = Boolean(parsed && parsed.railCollapsed);
           // Enforce strictly 3 priority slots
           const rawPriorities = Array.isArray(parsed && parsed.priorities) ? parsed.priorities : def.priorities;
@@ -3806,6 +4794,7 @@
             parsed && parsed.gym && typeof parsed.gym.drillsByDate === "object" && parsed.gym.drillsByDate
               ? parsed.gym.drillsByDate
               : {};
+          merged.offerEvent = Object.assign({}, def.offerEvent, (parsed && parsed.offerEvent) || {});
           return merged;
         }
 
@@ -3817,11 +4806,26 @@
         let editingRefId = null;
         let resetConfirmArmed = false;
 
-        function persist() {
+        const PASSCODE_STORAGE_KEY = "meridian_sync_passcode_v1";
+        const LOCAL_UPDATED_KEY = "meridian_local_updated_at_v1";
+        let syncStatus = "locked";
+        let lastSyncedAtIso = null;
+        let syncDebounceHandle = null;
+        let serverPasscodeMode = "env";
+        let serverDatabaseConfigured = true;
+        let pendingPolishedScratchpad = "";
+        let conciergeMessages = [];
+
+        function persist(options) {
+          const skipCloud = Boolean(options && options.skipCloud);
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.now()));
           } catch (_err) {
             // Storage quota exceeded or unavailable
+          }
+          if (!skipCloud) {
+            scheduleCloudPush();
           }
         }
 
@@ -3840,10 +4844,21 @@
               '<line x1="12" y1="19" x2="12" y2="21.5"></line>' +
               '<line x1="2.5" y1="12" x2="5" y2="12"></line>' +
               '<line x1="19" y1="12" x2="21.5" y2="12"></line>';
+          } else if (state.theme === "parchment") {
+            label.textContent = "Celebration";
+            icon.innerHTML =
+              '<polygon points="12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5"></polygon>';
           } else {
             label.textContent = "Obsidian";
             icon.innerHTML =
               '<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"></path>';
+          }
+          const offerThemeBtn = document.getElementById("offer-theme-btn");
+          if (offerThemeBtn) {
+            offerThemeBtn.textContent =
+              state.theme === "celebration"
+                ? "Celebration Theme Active"
+                : "Activate Celebration Theme";
           }
         }
 
@@ -5438,16 +6453,200 @@
               return { valid: false, reason: 'Field "' + k + '" must be an array.' };
             }
           }
-          if ("theme" in raw && raw.theme !== "noir" && raw.theme !== "parchment") {
-            return { valid: false, reason: 'Theme must be "noir" or "parchment".' };
+          if (
+            "theme" in raw &&
+            raw.theme !== "noir" &&
+            raw.theme !== "parchment" &&
+            raw.theme !== "celebration"
+          ) {
+            return { valid: false, reason: 'Theme must be "noir", "parchment", or "celebration".' };
           }
           return { valid: true };
+        }
+
+        /* -------------------------------------------------------------------
+           30-DAY 100% FREE USAGE EVENT & CELEBRATION CONFETTI ENGINE
+           ------------------------------------------------------------------- */
+        let confettiRaf = null;
+
+        function computeOfferCountdown(expiresAtMs) {
+          const diff = Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000));
+          const days = Math.floor(diff / 86400);
+          const hours = Math.floor((diff % 86400) / 3600);
+          const minutes = Math.floor((diff % 3600) / 60);
+          const seconds = diff % 60;
+          const pad = function (n) {
+            return String(n).padStart(2, "0");
+          };
+          return {
+            expired: diff <= 0,
+            days: pad(days),
+            hours: pad(hours),
+            minutes: pad(minutes),
+            seconds: pad(seconds),
+            formatted: pad(days) + "d " + pad(hours) + "h " + pad(minutes) + "m " + pad(seconds) + "s",
+          };
+        }
+
+        function updateOfferCountdown() {
+          const ev = state.offerEvent;
+          if (!ev || !ev.expiresAt) return;
+          const cd = computeOfferCountdown(ev.expiresAt);
+          const bannerCd = document.getElementById("offer-banner-countdown");
+          if (bannerCd) bannerCd.textContent = cd.formatted;
+          const dEl = document.getElementById("offer-cd-days");
+          if (dEl) {
+            dEl.textContent = cd.days;
+            document.getElementById("offer-cd-hours").textContent = cd.hours;
+            document.getElementById("offer-cd-mins").textContent = cd.minutes;
+            document.getElementById("offer-cd-secs").textContent = cd.seconds;
+          }
+        }
+
+        function renderOfferEvent() {
+          const ev = state.offerEvent;
+          const banner = document.getElementById("offer-banner");
+          banner.classList.toggle("is-hidden", Boolean(ev.bannerDismissed));
+
+          const kicker = document.getElementById("offer-banner-kicker");
+          const title = document.getElementById("offer-banner-title");
+          const cta = document.getElementById("offer-banner-cta");
+          const headerLbl = document.getElementById("offer-header-label");
+
+          const form = document.getElementById("offer-claim-form");
+          const cert = document.getElementById("offer-certificate");
+
+          if (ev.claimed) {
+            kicker.textContent = "30-Day Pass Active · 100% Free Usage · " + (ev.passCode || "MRD-30D");
+            title.textContent =
+              (ev.holderName ? ev.holderName + " — " : "") +
+              "Your complimentary 30-day celebration edition is unlocked.";
+            cta.textContent = "View Pass";
+            headerLbl.textContent = "Pass Active";
+            form.style.display = "none";
+            cert.style.display = "block";
+            document.getElementById("offer-cert-holder").textContent = ev.holderName || "Edition Member";
+            document.getElementById("offer-cert-code").textContent = ev.passCode || "MRD-30D-2026";
+            document.getElementById("offer-cert-expiry").textContent = formatDisplayDate(
+              formatDateKey(new Date(ev.expiresAt))
+            );
+          } else {
+            kicker.textContent = "30-Day Edition Event · 100% Free Usage";
+            title.textContent = "Thirty days of unrestricted access — completely free.";
+            cta.textContent = "Claim 30-Day Pass";
+            headerLbl.textContent = "30-Day Offer";
+            form.style.display = "grid";
+            cert.style.display = "none";
+          }
+          updateOfferCountdown();
+        }
+
+        function setOfferModal(open) {
+          const modal = document.getElementById("offer-modal");
+          modal.classList.toggle("open", open);
+          modal.setAttribute("aria-hidden", String(!open));
+          if (open) {
+            renderOfferEvent();
+          }
+        }
+
+        function playCelebrationChord() {
+          try {
+            if (!initAudioGraph()) return;
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            const now = audioCtx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, idx) {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "sine";
+              const t0 = now + idx * 0.065;
+              osc.frequency.setValueAtTime(freq, t0);
+              gain.gain.setValueAtTime(0.0001, t0);
+              gain.gain.exponentialRampToValueAtTime(0.045, t0 + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(t0);
+              osc.stop(t0 + 0.95);
+            });
+          } catch (_err) {
+            // Audio unavailable
+          }
+        }
+
+        function launchCelebrationBurst() {
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+          }
+          const canvas = document.getElementById("celebration-canvas");
+          if (!canvas) return;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          if (confettiRaf) cancelAnimationFrame(confettiRaf);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const palette = ["#E2BE79", "#C5A880", "#F5EFE2", "#B88C4A", "#8C6B43"];
+          const particles = [];
+          for (let i = 0; i < 68; i++) {
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
+            const speed = 5.5 + Math.random() * 8.5;
+            particles.push({
+              x: w * (0.28 + Math.random() * 0.44),
+              y: h * 0.34,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 2,
+              w: 4 + Math.random() * 5,
+              h: 2 + Math.random() * 3.5,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.18,
+              color: palette[i % palette.length],
+              life: 1,
+            });
+          }
+
+          function step() {
+            ctx.clearRect(0, 0, w, h);
+            let alive = 0;
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.24;
+              p.vx *= 0.99;
+              p.rot += p.vrot;
+              p.life -= 0.011;
+              if (p.life > 0 && p.y < h + 24) {
+                alive++;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+              }
+            }
+            if (alive > 0) {
+              confettiRaf = requestAnimationFrame(step);
+            } else {
+              ctx.clearRect(0, 0, w, h);
+              confettiRaf = null;
+            }
+          }
+          confettiRaf = requestAnimationFrame(step);
         }
 
         function renderAll() {
           applyTheme();
           applyRailState();
           updateClock();
+          renderOfferEvent();
           renderPriorities();
           renderScratchpad();
           renderShortcuts();
@@ -6508,11 +7707,16 @@
             switchView("atelier");
           });
 
-          // Theme toggle
+          // Theme cycle (Obsidian Noir -> Warm Parchment -> Celebration Gala)
           document.getElementById("theme-toggle-btn").addEventListener("click", function () {
-            state.theme = state.theme === "noir" ? "parchment" : "noir";
+            const order = ["noir", "parchment", "celebration"];
+            const nextIdx = (order.indexOf(state.theme) + 1) % order.length;
+            state.theme = order[nextIdx];
             persist();
             applyTheme();
+            if (state.theme === "celebration") {
+              launchCelebrationBurst();
+            }
           });
 
           // Home: Priorities reset checks
@@ -6967,6 +8171,949 @@
               if (btn && !btn.disabled) btn.click();
             }
           });
+
+          // 30-Day 100% Free Usage Offer & Celebration controls
+          document.getElementById("offer-open-btn").addEventListener("click", function () {
+            setOfferModal(true);
+          });
+          document.getElementById("offer-banner-cta").addEventListener("click", function () {
+            setOfferModal(true);
+          });
+          document.getElementById("offer-banner-dismiss").addEventListener("click", function () {
+            state.offerEvent.bannerDismissed = true;
+            persist();
+            renderOfferEvent();
+          });
+          document.getElementById("offer-close-btn").addEventListener("click", function () {
+            setOfferModal(false);
+          });
+          document.getElementById("offer-modal").addEventListener("click", function (e) {
+            if (e.target === e.currentTarget) setOfferModal(false);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") setOfferModal(false);
+          });
+
+          document.getElementById("offer-claim-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const holder = document.getElementById("offer-holder-input").value.trim();
+            const now = Date.now();
+            const codeNum = (now % 9000) + 1000;
+            state.offerEvent.claimed = true;
+            state.offerEvent.claimedAt = now;
+            state.offerEvent.expiresAt = now + 30 * 24 * 60 * 60 * 1000;
+            state.offerEvent.holderName = holder || "Edition Member";
+            state.offerEvent.passCode = "MRD-30D-" + codeNum;
+            state.offerEvent.bannerDismissed = false;
+            state.theme = "celebration";
+            persist();
+            applyTheme();
+            renderOfferEvent();
+            playCelebrationChord();
+            launchCelebrationBurst();
+          });
+
+          document.getElementById("offer-theme-btn").addEventListener("click", function () {
+            state.theme = "celebration";
+            persist();
+            applyTheme();
+            launchCelebrationBurst();
+          });
+
+          document.getElementById("offer-celebrate-btn").addEventListener("click", function () {
+            playCelebrationChord();
+            launchCelebrationBurst();
+          });
+
+          // Cloud Sync Modal & Passcode events
+          document.getElementById("sync-open-btn").addEventListener("click", function () {
+            setSyncModal(true);
+          });
+          document.getElementById("sync-close-btn").addEventListener("click", function () {
+            setSyncModal(false);
+          });
+          document.getElementById("sync-modal").addEventListener("click", function (e) {
+            if (e.target === e.currentTarget) setSyncModal(false);
+          });
+          document.getElementById("sync-passcode-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const raw = document.getElementById("sync-passcode-input").value.trim();
+            if (!raw) {
+              setSyncModalMessage("Enter a passcode to unlock Cloud Sync and AI Concierge.", true);
+              return;
+            }
+            if (serverPasscodeMode === "unclaimed") {
+              setSyncModalMessage("Claiming first-run preview passcode...", false);
+              try {
+                const setupRes = await fetch("/api/sync?setup=1", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ passcode: raw }),
+                });
+                const setupData = await setupRes.json().catch(function () { return {}; });
+                if (!setupRes.ok) {
+                  setSyncModalMessage(setupData.error || "Could not set preview passcode.", true);
+                  return;
+                }
+                serverPasscodeMode = "claimed";
+              } catch (_err) {
+                setSyncModalMessage("Server unreachable while setting preview passcode.", true);
+                return;
+              }
+            }
+            setStoredPasscode(raw);
+            setSyncModalMessage("Passcode saved locally. Synchronizing with Neon Postgres...", false);
+            const pulled = await pullCloudState({ manual: false });
+            if (pulled && pulled.ok && !pulled.hadRemote) {
+              await pushCloudState({ manual: true });
+            }
+          });
+          document.getElementById("sync-pull-btn").addEventListener("click", function () {
+            pullCloudState({ manual: true });
+          });
+          document.getElementById("sync-push-btn").addEventListener("click", function () {
+            pushCloudState({ manual: true });
+          });
+          document.getElementById("sync-clear-btn").addEventListener("click", function () {
+            clearStoredPasscode();
+            document.getElementById("sync-passcode-input").value = "";
+            setSyncStatus("locked");
+            setSyncModalMessage("Passcode cleared from this browser. Cloud sync is now locked.", false);
+          });
+
+          // Command Palette (Ctrl+K / Cmd+K) events
+          document.getElementById("palette-open-btn").addEventListener("click", function () {
+            setPaletteModal(true);
+          });
+          document.getElementById("palette-modal").addEventListener("click", function (e) {
+            if (e.target === e.currentTarget) setPaletteModal(false);
+          });
+          const paletteInput = document.getElementById("palette-input");
+          paletteInput.addEventListener("input", function () {
+            paletteActiveIndex = 0;
+            renderPaletteList();
+          });
+          paletteInput.addEventListener("keydown", function (e) {
+            const val = paletteInput.value.trim();
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              if (paletteFilteredItems.length) {
+                paletteActiveIndex = (paletteActiveIndex + 1) % paletteFilteredItems.length;
+                renderPaletteList();
+              }
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              if (paletteFilteredItems.length) {
+                paletteActiveIndex =
+                  (paletteActiveIndex - 1 + paletteFilteredItems.length) % paletteFilteredItems.length;
+                renderPaletteList();
+              }
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              if (val.startsWith(">")) {
+                runPaletteAiCommand(val.slice(1).trim());
+              } else if (paletteFilteredItems[paletteActiveIndex]) {
+                executePaletteItem(paletteFilteredItems[paletteActiveIndex]);
+              }
+            }
+          });
+
+          document.addEventListener("keydown", function (e) {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+              e.preventDefault();
+              const isOpen = document.getElementById("palette-modal").classList.contains("open");
+              setPaletteModal(!isOpen);
+              return;
+            }
+            if (e.key === "Escape") {
+              setPaletteModal(false);
+              setSyncModal(false);
+              setConciergeDrawer(false);
+            }
+          });
+
+          // AI Concierge Slide-Over Drawer events
+          document.getElementById("concierge-open-btn").addEventListener("click", function () {
+            setConciergeDrawer(true);
+          });
+          document.getElementById("concierge-close-btn").addEventListener("click", function () {
+            setConciergeDrawer(false);
+          });
+          document.getElementById("concierge-backdrop").addEventListener("click", function () {
+            setConciergeDrawer(false);
+          });
+          document.getElementById("concierge-briefing-btn").addEventListener("click", function () {
+            runConciergeDailyBriefing();
+          });
+          document.getElementById("concierge-polish-btn").addEventListener("click", function () {
+            runConciergePolishScratchpad();
+          });
+          document.getElementById("concierge-polish-dismiss").addEventListener("click", function () {
+            pendingPolishedScratchpad = "";
+            document.getElementById("concierge-polish-card").style.display = "none";
+          });
+          document.getElementById("concierge-polish-apply").addEventListener("click", function () {
+            if (!pendingPolishedScratchpad) return;
+            state.scratchpad = pendingPolishedScratchpad;
+            persist();
+            renderScratchpad();
+            document.getElementById("concierge-polish-card").style.display = "none";
+            pendingPolishedScratchpad = "";
+            setConciergeError("");
+          });
+          document.getElementById("concierge-clear-chat").addEventListener("click", function () {
+            conciergeMessages = [];
+            renderConciergeChat();
+          });
+          document.getElementById("concierge-chat-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const input = document.getElementById("concierge-chat-input");
+            const question = input.value.trim();
+            if (!question) return;
+            input.value = "";
+            runConciergeAsk(question);
+          });
+        }
+
+        /* -------------------------------------------------------------------
+           CLOUD SYNC ENGINE (NEON SERVERLESS POSTGRES)
+           ------------------------------------------------------------------- */
+        function getStoredPasscode() {
+          try {
+            return (localStorage.getItem(PASSCODE_STORAGE_KEY) || "").trim();
+          } catch (_err) {
+            return "";
+          }
+        }
+
+        function setStoredPasscode(passcode) {
+          try {
+            localStorage.setItem(PASSCODE_STORAGE_KEY, passcode);
+          } catch (_err) {
+            // ignore storage failure
+          }
+        }
+
+        function clearStoredPasscode() {
+          try {
+            localStorage.removeItem(PASSCODE_STORAGE_KEY);
+          } catch (_err) {
+            // ignore
+          }
+        }
+
+        function getLocalUpdatedAtMs() {
+          try {
+            const raw = Number(localStorage.getItem(LOCAL_UPDATED_KEY) || "0");
+            return Number.isFinite(raw) ? raw : 0;
+          } catch (_err) {
+            return 0;
+          }
+        }
+
+        function setSyncStatus(nextState) {
+          syncStatus = nextState;
+          const labels = {
+            synced: "Synced",
+            syncing: "Syncing...",
+            offline: "Offline",
+            locked: "Locked",
+          };
+          const labelText = labels[nextState] || "Offline";
+          const dot = document.getElementById("sync-status-dot");
+          const topLabel = document.getElementById("sync-status-label");
+          const modalState = document.getElementById("sync-modal-state");
+          const modalLast = document.getElementById("sync-modal-last");
+          if (dot) dot.setAttribute("data-state", nextState);
+          if (topLabel) topLabel.textContent = labelText;
+          if (modalState) modalState.textContent = labelText;
+          if (modalLast) {
+            modalLast.textContent = lastSyncedAtIso
+              ? new Date(lastSyncedAtIso).toLocaleTimeString("en-US", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                })
+              : "Never";
+          }
+        }
+
+        function setSyncModalMessage(msg, isError) {
+          const el = document.getElementById("sync-modal-status");
+          if (!el) return;
+          el.textContent = msg || "";
+          el.classList.toggle("error", Boolean(isError));
+        }
+
+        async function refreshSyncServerCapabilities() {
+          try {
+            const res = await fetch("/api/sync?status=1", { cache: "no-store" });
+            if (!res.ok) return;
+            const info = await res.json();
+            serverPasscodeMode = info.passcodeMode || "env";
+            serverDatabaseConfigured = Boolean(info.databaseConfigured);
+            const labelEl = document.getElementById("sync-passcode-label");
+            const inputEl = document.getElementById("sync-passcode-input");
+            const saveBtn = document.getElementById("sync-save-btn");
+            if (serverPasscodeMode === "unclaimed") {
+              if (labelEl) labelEl.textContent = "Create First-Run Preview Passcode (4+ chars)";
+              if (inputEl) inputEl.placeholder = "Choose a passcode to protect sync & AI...";
+              if (saveBtn) saveBtn.textContent = "Claim Passcode";
+            } else {
+              if (labelEl) labelEl.textContent = "Meridian Passcode";
+              if (inputEl) inputEl.placeholder = "Enter your MERIDIAN_PASSCODE...";
+              if (saveBtn) saveBtn.textContent = "Unlock & Sync";
+            }
+          } catch (_err) {
+            // offline preview or static file mode
+          }
+        }
+
+        function setSyncModal(open) {
+          const modal = document.getElementById("sync-modal");
+          modal.classList.toggle("open", open);
+          modal.setAttribute("aria-hidden", open ? "false" : "true");
+          if (open) {
+            const stored = getStoredPasscode();
+            document.getElementById("sync-passcode-input").value = stored;
+            setSyncStatus(syncStatus);
+            refreshSyncServerCapabilities();
+            setTimeout(function () {
+              document.getElementById("sync-passcode-input").focus();
+            }, 60);
+          }
+        }
+
+        function scheduleCloudPush() {
+          if (!getStoredPasscode()) {
+            setSyncStatus("locked");
+            return;
+          }
+          if (syncDebounceHandle) clearTimeout(syncDebounceHandle);
+          syncDebounceHandle = setTimeout(function () {
+            syncDebounceHandle = null;
+            pushCloudState({ manual: false });
+          }, 2000);
+        }
+
+        async function pullCloudState(options) {
+          const manual = Boolean(options && options.manual);
+          const passcode = getStoredPasscode();
+          if (!passcode) {
+            setSyncStatus("locked");
+            if (manual) setSyncModalMessage("Enter your Meridian passcode before pulling from cloud.", true);
+            return { ok: false };
+          }
+          setSyncStatus("syncing");
+          try {
+            const res = await fetch("/api/sync", {
+              method: "GET",
+              headers: { "x-meridian-passcode": passcode },
+              cache: "no-store",
+            });
+            const data = await res.json().catch(function () { return {}; });
+            if (res.status === 401) {
+              setSyncStatus("locked");
+              if (data.needsSetup) serverPasscodeMode = "unclaimed";
+              setSyncModalMessage(data.error || "Invalid Meridian passcode.", true);
+              return { ok: false, unauthorized: true };
+            }
+            if (res.status === 503 || !res.ok) {
+              setSyncStatus("offline");
+              setSyncModalMessage(
+                data.error || "Cloud database unavailable. Local cache remains active.",
+                manual
+              );
+              return { ok: false };
+            }
+
+            if (data.updated_at) {
+              lastSyncedAtIso = data.updated_at;
+            }
+            const remoteMs = data.updated_at ? Date.parse(data.updated_at) : 0;
+            const localMs = getLocalUpdatedAtMs();
+            const hasRemotePayload = Boolean(data.payload && typeof data.payload === "object");
+
+            if (hasRemotePayload && (manual || !localMs || remoteMs > localMs)) {
+              state = mergeWithDefaults(data.payload);
+              persist({ skipCloud: true });
+              if (remoteMs > 0) {
+                try {
+                  localStorage.setItem(LOCAL_UPDATED_KEY, String(remoteMs));
+                } catch (_err) {
+                  // ignore
+                }
+              }
+              renderAll();
+              setSyncStatus("synced");
+              if (manual) setSyncModalMessage("Pulled latest workspace state from Neon Postgres.", false);
+              return { ok: true, hadRemote: true };
+            }
+
+            setSyncStatus("synced");
+            if (manual) {
+              setSyncModalMessage(
+                hasRemotePayload
+                  ? "Local workspace is already up to date with Neon Postgres."
+                  : "Connected to Neon Postgres. No remote snapshot yet—click Push Now to initialize.",
+                false
+              );
+            }
+            return { ok: true, hadRemote: hasRemotePayload };
+          } catch (_err) {
+            setSyncStatus("offline");
+            if (manual) {
+              setSyncModalMessage("Network offline. Working seamlessly from localStorage cache.", true);
+            }
+            return { ok: false };
+          }
+        }
+
+        async function pushCloudState(options) {
+          const manual = Boolean(options && options.manual);
+          const passcode = getStoredPasscode();
+          if (!passcode) {
+            setSyncStatus("locked");
+            if (manual) setSyncModalMessage("Enter your Meridian passcode before pushing to cloud.", true);
+            return false;
+          }
+          setSyncStatus("syncing");
+          try {
+            const res = await fetch("/api/sync", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-meridian-passcode": passcode,
+              },
+              body: JSON.stringify({ payload: state }),
+            });
+            const data = await res.json().catch(function () { return {}; });
+            if (res.status === 401) {
+              setSyncStatus("locked");
+              setSyncModalMessage(data.error || "Invalid Meridian passcode.", true);
+              return false;
+            }
+            if (res.status === 503 || !res.ok) {
+              setSyncStatus("offline");
+              if (manual) {
+                setSyncModalMessage(
+                  data.error || "Cloud sync unavailable. Changes remain safely stored locally.",
+                  true
+                );
+              }
+              return false;
+            }
+            lastSyncedAtIso = data.updated_at || new Date().toISOString();
+            try {
+              localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.parse(lastSyncedAtIso) || Date.now()));
+            } catch (_err) {
+              // ignore
+            }
+            setSyncStatus("synced");
+            if (manual) setSyncModalMessage("Workspace state synced to Neon Postgres.", false);
+            return true;
+          } catch (_err) {
+            setSyncStatus("offline");
+            if (manual) {
+              setSyncModalMessage("Network offline. Changes remain safely stored in localStorage.", true);
+            }
+            return false;
+          }
+        }
+
+        /* -------------------------------------------------------------------
+           DUAL-ENGINE AI CLIENT (GEMINI 2.5 FLASH + GROQ LLAMA 3.3 70B)
+           ------------------------------------------------------------------- */
+        function buildWorkspaceContextClient() {
+          const today = todayKey();
+          const todayFocusMap = (state.focusLogs && state.focusLogs[today]) || {};
+          const focusMinutesToday = Object.values(todayFocusMap).reduce(function (sum, n) {
+            return sum + (Number.isFinite(Number(n)) ? Number(n) : 0);
+          }, 0);
+          const morning = (state.rituals && state.rituals.morning) || [];
+          const evening = (state.rituals && state.rituals.evening) || [];
+          const allRituals = morning.concat(evening);
+          const doneRituals = allRituals.filter(function (r) { return r.done; }).length;
+          return {
+            today: today,
+            theme: state.theme,
+            priorities: state.priorities.map(function (p, i) {
+              return { slot: i + 1, text: p.text, done: Boolean(p.done) };
+            }),
+            focus: {
+              totalMinutesToday: focusMinutesToday,
+              byCategory: todayFocusMap,
+            },
+            rituals: {
+              completed: doneRituals,
+              total: allRituals.length,
+              percent: allRituals.length ? Math.round((doneRituals / allRituals.length) * 100) : 0,
+            },
+            recentExpenses: state.expenses.slice(0, 8),
+            recentJournal: state.journal.slice(0, 5),
+            scratchpadExcerpt: (state.scratchpad || "").slice(0, 1800),
+          };
+        }
+
+        async function callAiEndpoint(mode, prompt, context) {
+          const passcode = getStoredPasscode();
+          if (!passcode) {
+            setSyncStatus("locked");
+            const err = new Error("Unlock Meridian with your passcode in Cloud Sync first.");
+            err.code = "LOCKED";
+            throw err;
+          }
+          const res = await fetch("/api/ai", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-meridian-passcode": passcode,
+            },
+            body: JSON.stringify({
+              mode: mode,
+              prompt: prompt,
+              context: context || undefined,
+            }),
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (res.status === 401) {
+            setSyncStatus("locked");
+            const err = new Error(data.error || "Invalid passcode. Open Cloud Sync to unlock.");
+            err.code = "LOCKED";
+            throw err;
+          }
+          if (!res.ok) {
+            throw new Error(data.error || "AI Concierge could not complete the request.");
+          }
+          return {
+            reply: String(data.reply || "").trim(),
+            engine: data.engine === "groq" ? "groq" : "gemini",
+          };
+        }
+
+        /* -------------------------------------------------------------------
+           COMMAND PALETTE (CTRL+K / CMD+K) & FAST AI COMMAND EXECUTION
+           ------------------------------------------------------------------- */
+        const PALETTE_ITEMS = [
+          { id: "view:home", label: "Command Center", group: "Navigate", hint: "01", keywords: "home clock priorities scratchpad shortcuts" },
+          { id: "view:atelier", label: "Focus & Study Atelier", group: "Navigate", hint: "02", keywords: "focus pomodoro timer rain wind soundscape reference" },
+          { id: "view:rituals", label: "Rituals & Consistency", group: "Navigate", hint: "03", keywords: "habits morning evening checklist heatmap 90 day" },
+          { id: "view:vault", label: "Local-First Vault", group: "Navigate", hint: "04", keywords: "snippets calculator converter units code notes" },
+          { id: "view:ledger", label: "Ledger & Journal", group: "Navigate", hint: "05", keywords: "expenses spending money budget one line journal" },
+          { id: "view:gym", label: "Mind Gym", group: "Navigate", hint: "06", keywords: "games spatial matrix sequence arithmetic schulte brain" },
+          { id: "theme:noir", label: "Obsidian Noir Theme", group: "Appearance", hint: "Dark", keywords: "theme obsidian dark black gold" },
+          { id: "theme:parchment", label: "Warm Parchment Theme", group: "Appearance", hint: "Light", keywords: "theme parchment light paper bronze" },
+          { id: "theme:celebration", label: "Celebration Gala Theme", group: "Appearance", hint: "Edition", keywords: "theme celebration burgundy champagne foil offer" },
+          { id: "action:concierge", label: "Open AI Concierge", group: "Actions", hint: "Deep AI", keywords: "ai concierge briefing polish scratchpad chat gemini groq" },
+          { id: "action:sync", label: "Cloud Sync & Passcode", group: "Actions", hint: "Neon", keywords: "cloud sync neon postgres passcode lock unlock" },
+          { id: "action:backup", label: "JSON Backup & Restore", group: "Actions", hint: "Export", keywords: "backup export import json download" },
+          { id: "action:offer", label: "30-Day Complimentary Pass", group: "Actions", hint: "Event", keywords: "offer 30 day free pass celebration" },
+        ];
+
+        let paletteFilteredItems = PALETTE_ITEMS.slice();
+        let paletteActiveIndex = 0;
+
+        function setPaletteModal(open) {
+          const modal = document.getElementById("palette-modal");
+          modal.classList.toggle("open", open);
+          modal.setAttribute("aria-hidden", open ? "false" : "true");
+          if (open) {
+            const input = document.getElementById("palette-input");
+            input.value = "";
+            paletteActiveIndex = 0;
+            document.getElementById("palette-ai-result").style.display = "none";
+            renderPaletteList();
+            setTimeout(function () {
+              input.focus();
+            }, 40);
+          }
+        }
+
+        function renderPaletteList() {
+          const input = document.getElementById("palette-input");
+          const raw = input.value;
+          const trimmed = raw.trim();
+          const isAiMode = trimmed.startsWith(">");
+          const prefixEl = document.getElementById("palette-prefix");
+          const badgeEl = document.getElementById("palette-mode-badge");
+          const listEl = document.getElementById("palette-list");
+
+          prefixEl.textContent = isAiMode ? "AI" : "/";
+          prefixEl.classList.toggle("ai-mode", isAiMode);
+          badgeEl.textContent = isAiMode ? "FAST AI" : "NAV";
+
+          listEl.innerHTML = "";
+
+          if (isAiMode) {
+            paletteFilteredItems = [];
+            const cmdText = trimmed.slice(1).trim();
+            const group = document.createElement("div");
+            group.className = "palette-group-label";
+            group.textContent = "Fast AI Command (Groq → Gemini)";
+            listEl.appendChild(group);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "palette-item active";
+            const leftSpan = document.createElement("span");
+            leftSpan.textContent = cmdText
+              ? 'Run command: "' + cmdText + '"'
+              : "Examples: > log 150 coffee · > add priority revise organic chemistry";
+            const rightSpan = document.createElement("span");
+            rightSpan.className = "palette-item-hint";
+            rightSpan.textContent = "Enter";
+            btn.appendChild(leftSpan);
+            btn.appendChild(rightSpan);
+            btn.addEventListener("click", function () {
+              if (cmdText) runPaletteAiCommand(cmdText);
+            });
+            listEl.appendChild(btn);
+            return;
+          }
+
+          const q = trimmed.toLowerCase();
+          paletteFilteredItems = !q
+            ? PALETTE_ITEMS.slice()
+            : PALETTE_ITEMS.filter(function (item) {
+                const hay = (item.label + " " + item.group + " " + item.keywords).toLowerCase();
+                return q.split(/\s+/).every(function (part) {
+                  return hay.indexOf(part) !== -1;
+                });
+              });
+
+          if (paletteActiveIndex >= paletteFilteredItems.length) {
+            paletteActiveIndex = 0;
+          }
+
+          if (!paletteFilteredItems.length) {
+            const empty = document.createElement("div");
+            empty.className = "palette-group-label";
+            empty.style.padding = "16px";
+            empty.textContent = 'No matching view. Prefix with ">" to execute as a Fast AI command.';
+            listEl.appendChild(empty);
+            return;
+          }
+
+          let lastGroup = "";
+          paletteFilteredItems.forEach(function (item, idx) {
+            if (item.group !== lastGroup) {
+              lastGroup = item.group;
+              const grp = document.createElement("div");
+              grp.className = "palette-group-label";
+              grp.textContent = item.group;
+              listEl.appendChild(grp);
+            }
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "palette-item" + (idx === paletteActiveIndex ? " active" : "");
+            btn.setAttribute("role", "option");
+            btn.setAttribute("aria-selected", idx === paletteActiveIndex ? "true" : "false");
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = item.label;
+            const hintSpan = document.createElement("span");
+            hintSpan.className = "palette-item-hint";
+            hintSpan.textContent = item.hint || "";
+            btn.appendChild(labelSpan);
+            btn.appendChild(hintSpan);
+            btn.addEventListener("click", function () {
+              executePaletteItem(item);
+            });
+            listEl.appendChild(btn);
+          });
+        }
+
+        function executePaletteItem(item) {
+          setPaletteModal(false);
+          if (item.id.startsWith("view:")) {
+            switchView(item.id.slice(5));
+          } else if (item.id.startsWith("theme:")) {
+            state.theme = item.id.slice(6);
+            persist();
+            applyTheme();
+          } else if (item.id === "action:concierge") {
+            setConciergeDrawer(true);
+          } else if (item.id === "action:sync") {
+            setSyncModal(true);
+          } else if (item.id === "action:backup") {
+            setBackupModal(true);
+          } else if (item.id === "action:offer") {
+            setOfferModal(true);
+          }
+        }
+
+        function normalizeClientExpenseCategory(raw) {
+          const allowed = ["Dining", "Coffee", "Provisions", "Transport", "Books", "Workspace", "Health", "Other"];
+          if (!raw || typeof raw !== "string") return "Other";
+          const c = raw.trim().toLowerCase();
+          const exact = allowed.find(function (x) { return x.toLowerCase() === c; });
+          if (exact) return exact;
+          if (/coffee|espresso|latte|cafe|tea|matcha/.test(c)) return "Coffee";
+          if (/food|lunch|dinner|breakfast|meal|restaurant|dining|snack/.test(c)) return "Dining";
+          if (/grocer|market|provision|supermarket/.test(c)) return "Provisions";
+          if (/uber|taxi|train|transit|metro|bus|fuel|gas|flight|transport/.test(c)) return "Transport";
+          if (/book|journal|paper|magazine|course|study|textbook/.test(c)) return "Books";
+          if (/desk|software|cloud|domain|office|workspace|hardware/.test(c)) return "Workspace";
+          if (/gym|med|pharmacy|doctor|health|wellness/.test(c)) return "Health";
+          return "Other";
+        }
+
+        function parseClientQuickCommand(rawReply) {
+          const trimmed = (rawReply || "").trim();
+          const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+          const candidate = fenceMatch ? fenceMatch[1].trim() : trimmed;
+          const first = candidate.indexOf("{");
+          const last = candidate.lastIndexOf("}");
+          if (first === -1 || last <= first) {
+            return { action: "answer", message: trimmed };
+          }
+          try {
+            return JSON.parse(candidate.slice(first, last + 1));
+          } catch (_err) {
+            return { action: "answer", message: trimmed };
+          }
+        }
+
+        function showPaletteAiFeedback(text, engineLabel) {
+          const box = document.getElementById("palette-ai-result");
+          const eng = document.getElementById("palette-ai-engine");
+          const body = document.getElementById("palette-ai-text");
+          box.style.display = "flex";
+          eng.textContent = (engineLabel || "AI").toUpperCase();
+          body.textContent = text;
+        }
+
+        async function runPaletteAiCommand(commandText) {
+          if (!commandText) return;
+          showPaletteAiFeedback("Parsing command...", "ROUTING");
+          const parserPrompt =
+            "Parse this Meridian personal command center instruction into ONE strict JSON object with no markdown:\n" +
+            'Allowed schemas:\n' +
+            '1) {"action":"log_expense","amount":number,"category":"Dining|Coffee|Provisions|Transport|Books|Workspace|Health|Other","message":"short confirmation"}\n' +
+            '2) {"action":"add_priority","text":"concise priority","slot":1|2|3 optional,"message":"short confirmation"}\n' +
+            '3) {"action":"add_journal","text":"single sentence under 220 chars","message":"short confirmation"}\n' +
+            '4) {"action":"append_scratchpad","text":"note to append","message":"short confirmation"}\n' +
+            '5) {"action":"switch_view","view":"home|atelier|rituals|vault|ledger|gym","message":"short confirmation"}\n' +
+            '6) {"action":"set_theme","theme":"noir|parchment|celebration","message":"short confirmation"}\n' +
+            '7) {"action":"answer","message":"concise 1-2 sentence reply"}\n' +
+            "User command: " + commandText;
+
+          try {
+            const res = await callAiEndpoint("fast", parserPrompt, {
+              priorities: state.priorities,
+              theme: state.theme,
+            });
+            const parsed = parseClientQuickCommand(res.reply);
+            let confirmation = parsed.message || "";
+
+            if (parsed.action === "log_expense" && Number.isFinite(Number(parsed.amount)) && Number(parsed.amount) > 0) {
+              const amount = Math.round(Number(parsed.amount) * 100) / 100;
+              const category = normalizeClientExpenseCategory(parsed.category || parsed.note);
+              state.expenses.unshift({
+                id: uid("ex"),
+                amount: amount,
+                category: category,
+                date: todayKey(),
+              });
+              persist();
+              renderLedgerAndJournal();
+              confirmation = confirmation || ("Logged $" + amount.toFixed(2) + " under " + category + ".");
+            } else if (parsed.action === "add_priority" && typeof parsed.text === "string" && parsed.text.trim()) {
+              const cleanText = parsed.text.trim().slice(0, 140);
+              let targetIdx = -1;
+              if (Number.isInteger(parsed.slot) && parsed.slot >= 1 && parsed.slot <= 3) {
+                targetIdx = parsed.slot - 1;
+              } else {
+                targetIdx = state.priorities.findIndex(function (p) { return !p.text.trim(); });
+                if (targetIdx === -1) {
+                  targetIdx = state.priorities.findIndex(function (p) { return p.done; });
+                }
+                if (targetIdx === -1) targetIdx = 2;
+              }
+              state.priorities[targetIdx].text = cleanText;
+              state.priorities[targetIdx].done = false;
+              persist();
+              renderPriorities();
+              renderHomeMetrics();
+              confirmation = confirmation || ('Updated Priority 0' + (targetIdx + 1) + ': "' + cleanText + '".');
+            } else if (parsed.action === "add_journal" && typeof parsed.text === "string" && parsed.text.trim()) {
+              const line = parsed.text.trim().slice(0, 220);
+              const today = todayKey();
+              const existing = state.journal.find(function (j) { return j.date === today; });
+              if (existing) existing.text = line;
+              else state.journal.unshift({ date: today, text: line });
+              persist();
+              renderLedgerAndJournal();
+              confirmation = confirmation || "Recorded today's One-Line Journal entry.";
+            } else if (parsed.action === "append_scratchpad" && typeof parsed.text === "string" && parsed.text.trim()) {
+              const addition = parsed.text.trim();
+              state.scratchpad = state.scratchpad
+                ? state.scratchpad.trimEnd() + "\n— " + addition
+                : "— " + addition;
+              persist();
+              renderScratchpad();
+              confirmation = confirmation || "Appended note to Instant Scratchpad.";
+            } else if (parsed.action === "switch_view" && typeof parsed.view === "string") {
+              const normalizedView = parsed.view === "focus" ? "atelier" : parsed.view;
+              if (VIEW_META[normalizedView]) {
+                switchView(normalizedView);
+                confirmation = confirmation || ("Switched to " + VIEW_META[normalizedView] + ".");
+              }
+            } else if (
+              parsed.action === "set_theme" &&
+              (parsed.theme === "noir" || parsed.theme === "parchment" || parsed.theme === "celebration")
+            ) {
+              state.theme = parsed.theme;
+              persist();
+              applyTheme();
+              confirmation = confirmation || ("Theme set to " + parsed.theme + ".");
+            } else {
+              confirmation = confirmation || res.reply;
+            }
+
+            showPaletteAiFeedback(confirmation, res.engine);
+          } catch (err) {
+            showPaletteAiFeedback(
+              err.message || "Fast command failed.",
+              err && err.code === "LOCKED" ? "LOCKED" : "OFFLINE"
+            );
+          }
+        }
+
+        /* -------------------------------------------------------------------
+           AI CONCIERGE SLIDE-OVER DRAWER (DEEP MODE: GEMINI → GROQ)
+           ------------------------------------------------------------------- */
+        function setConciergeDrawer(open) {
+          document.getElementById("concierge-backdrop").classList.toggle("open", open);
+          const drawer = document.getElementById("concierge-drawer");
+          drawer.classList.toggle("open", open);
+          drawer.setAttribute("aria-hidden", open ? "false" : "true");
+          if (open) {
+            setConciergeError("");
+            setTimeout(function () {
+              document.getElementById("concierge-chat-input").focus();
+            }, 80);
+          }
+        }
+
+        function setConciergeError(msg) {
+          document.getElementById("concierge-error").textContent = msg || "";
+        }
+
+        function renderConciergeChat() {
+          const feed = document.getElementById("concierge-chat-feed");
+          feed.innerHTML = "";
+          if (!conciergeMessages.length) {
+            const empty = document.createElement("div");
+            empty.className = "concierge-empty";
+            empty.textContent =
+              "Ask for a synthesis of today's workload, study strategy, or a concise refinement of any thought.";
+            feed.appendChild(empty);
+            return;
+          }
+          conciergeMessages.forEach(function (m) {
+            const wrap = document.createElement("div");
+            wrap.className = "concierge-msg " + m.role;
+            const meta = document.createElement("div");
+            meta.className = "concierge-msg-meta";
+            const who = document.createElement("span");
+            who.className = "micro-label";
+            who.textContent = m.role === "user" ? "You" : "Concierge";
+            meta.appendChild(who);
+            if (m.role === "assistant" && m.engine) {
+              const tag = document.createElement("span");
+              tag.className = "engine-tag";
+              tag.textContent = m.engine.toUpperCase();
+              meta.appendChild(tag);
+            }
+            const body = document.createElement("div");
+            body.className = "concierge-msg-body";
+            body.textContent = m.text;
+            wrap.appendChild(meta);
+            wrap.appendChild(body);
+            feed.appendChild(wrap);
+          });
+          feed.scrollTop = feed.scrollHeight;
+        }
+
+        async function runConciergeDailyBriefing() {
+          const btn = document.getElementById("concierge-briefing-btn");
+          btn.disabled = true;
+          setConciergeError("");
+          try {
+            const ctx = buildWorkspaceContextClient();
+            const prompt =
+              "Write a crisp 3-line executive Daily Briefing based on my priorities, today's focus minutes, ritual completion, and recent journal lines. " +
+              "Exactly 3 short lines, plain editorial prose, no markdown headings, no emojis. Line 1: current momentum. Line 2: primary leverage point. Line 3: closing cadence recommendation.";
+            const res = await callAiEndpoint("deep", prompt, ctx);
+            document.getElementById("concierge-briefing-engine").textContent = res.engine.toUpperCase();
+            document.getElementById("concierge-briefing-text").textContent = res.reply;
+            document.getElementById("concierge-briefing-card").style.display = "flex";
+          } catch (err) {
+            setConciergeError(err.message || "Could not generate Daily Briefing.");
+          } finally {
+            btn.disabled = false;
+          }
+        }
+
+        async function runConciergePolishScratchpad() {
+          const raw = (state.scratchpad || "").trim();
+          if (!raw) {
+            setConciergeError("Your Instant Scratchpad is currently empty. Add rough notes first.");
+            return;
+          }
+          const btn = document.getElementById("concierge-polish-btn");
+          btn.disabled = true;
+          setConciergeError("");
+          try {
+            const prompt =
+              "Polish and structure the following raw scratchpad notes into clean, concise editorial bullet points using typographic em-dashes (—). " +
+              "Preserve every concrete fact, formula, or action item. Return ONLY the polished scratchpad text with no preamble, no code fences, and no emojis:\n\n" +
+              raw;
+            const res = await callAiEndpoint("deep", prompt);
+            pendingPolishedScratchpad = res.reply;
+            document.getElementById("concierge-polish-engine").textContent = res.engine.toUpperCase();
+            document.getElementById("concierge-polish-text").textContent = res.reply;
+            document.getElementById("concierge-polish-card").style.display = "flex";
+          } catch (err) {
+            setConciergeError(err.message || "Could not polish scratchpad.");
+          } finally {
+            btn.disabled = false;
+          }
+        }
+
+        async function runConciergeAsk(question) {
+          const sendBtn = document.getElementById("concierge-send-btn");
+          const includeCtx = document.getElementById("concierge-context-checkbox").checked;
+          conciergeMessages.push({ role: "user", text: question });
+          renderConciergeChat();
+          sendBtn.disabled = true;
+          setConciergeError("");
+          try {
+            const recentHistory = conciergeMessages
+              .slice(-6)
+              .map(function (m) {
+                return (m.role === "user" ? "User: " : "Concierge: ") + m.text;
+              })
+              .join("\n");
+            const prompt =
+              "Respond concisely and insightfully as Meridian's editorial Concierge. No emojis.\n\nConversation:\n" +
+              recentHistory;
+            const res = await callAiEndpoint(
+              "deep",
+              prompt,
+              includeCtx ? buildWorkspaceContextClient() : undefined
+            );
+            conciergeMessages.push({
+              role: "assistant",
+              text: res.reply,
+              engine: res.engine,
+            });
+            renderConciergeChat();
+          } catch (err) {
+            setConciergeError(err.message || "Concierge could not answer right now.");
+          } finally {
+            sendBtn.disabled = false;
+          }
         }
 
         /* -------------------------------------------------------------------
@@ -6976,7 +9123,16 @@
         bindEvents();
         switchGymGame("spatial");
         renderAll();
-        setInterval(updateClock, 1000);
+        refreshSyncServerCapabilities();
+        if (getStoredPasscode()) {
+          pullCloudState({ manual: false });
+        } else {
+          setSyncStatus("locked");
+        }
+        setInterval(function () {
+          updateClock();
+          updateOfferCountdown();
+        }, 1000);
       })();
     </script>
   </body>

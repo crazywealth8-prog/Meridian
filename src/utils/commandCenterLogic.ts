@@ -295,8 +295,13 @@ export function validateBackupPayload(raw: unknown): { valid: boolean; reason?: 
       return { valid: false, reason: `Field "${key}" must be an array.` };
     }
   }
-  if ('theme' in obj && obj.theme !== 'noir' && obj.theme !== 'parchment') {
-    return { valid: false, reason: 'Theme must be "noir" or "parchment".' };
+  if (
+    'theme' in obj &&
+    obj.theme !== 'noir' &&
+    obj.theme !== 'parchment' &&
+    obj.theme !== 'celebration'
+  ) {
+    return { valid: false, reason: 'Theme must be "noir", "parchment", or "celebration".' };
   }
   return { valid: true };
 }
