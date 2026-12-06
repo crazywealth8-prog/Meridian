@@ -4273,6 +4273,7 @@
           <div class="sync-meta-box">
             <span class="micro-label">Connection State</span>
             <div id="sync-modal-state" class="sync-meta-val">Locked</div>
+            <div id="sync-modal-user" class="mono" style="font-size: 11px; color: var(--accent); margin-top: 3px; display: none"></div>
           </div>
           <div class="sync-meta-box">
             <span class="micro-label">Last Cloud Sync</span>
@@ -4808,7 +4809,9 @@
 
         const PASSCODE_STORAGE_KEY = "meridian_sync_passcode_v1";
         const LOCAL_UPDATED_KEY = "meridian_local_updated_at_v1";
+        const SYNC_USER_KEY = "meridian_sync_user_id_v1";
         let syncStatus = "locked";
+        let syncedUserId = null;
         let lastSyncedAtIso = null;
         let syncDebounceHandle = null;
         let serverPasscodeMode = "env";
@@ -8276,6 +8279,8 @@
           });
           document.getElementById("sync-clear-btn").addEventListener("click", function () {
             clearStoredPasscode();
+            syncedUserId = null;
+            try { localStorage.removeItem(SYNC_USER_KEY); } catch (_err) {}
             document.getElementById("sync-passcode-input").value = "";
             setSyncStatus("locked");
             setSyncModalMessage("Passcode cleared from this browser. Cloud sync is now locked.", false);
@@ -8423,10 +8428,20 @@
           const dot = document.getElementById("sync-status-dot");
           const topLabel = document.getElementById("sync-status-label");
           const modalState = document.getElementById("sync-modal-state");
+          const modalUser = document.getElementById("sync-modal-user");
           const modalLast = document.getElementById("sync-modal-last");
           if (dot) dot.setAttribute("data-state", nextState);
           if (topLabel) topLabel.textContent = labelText;
           if (modalState) modalState.textContent = labelText;
+          if (modalUser) {
+            if (syncedUserId && nextState !== "locked") {
+              modalUser.textContent = "Connected as " + syncedUserId;
+              modalUser.style.display = "block";
+            } else {
+              modalUser.textContent = "";
+              modalUser.style.display = "none";
+            }
+          }
           if (modalLast) {
             modalLast.textContent = lastSyncedAtIso
               ? new Date(lastSyncedAtIso).toLocaleTimeString("en-US", {
@@ -8513,10 +8528,14 @@
             });
             const data = await res.json().catch(function () { return {}; });
             if (res.status === 401) {
+              syncedUserId = null;
               setSyncStatus("locked");
               if (data.needsSetup) serverPasscodeMode = "unclaimed";
               setSyncModalMessage(data.error || "Invalid Meridian passcode.", true);
               return { ok: false, unauthorized: true };
+            }
+            if (typeof data.userId === "string" && data.userId.trim()) {
+              syncedUserId = data.userId.trim();
             }
             if (res.status === 503 || !res.ok) {
               setSyncStatus("offline");
@@ -8527,6 +8546,13 @@
               return { ok: false };
             }
 
+            let prevStoredUserId = "";
+            try { prevStoredUserId = localStorage.getItem(SYNC_USER_KEY) || ""; } catch (_err) {}
+            const switchedUser = Boolean(syncedUserId && prevStoredUserId && prevStoredUserId !== syncedUserId);
+            if (syncedUserId) {
+              try { localStorage.setItem(SYNC_USER_KEY, syncedUserId); } catch (_err) {}
+            }
+
             if (data.updated_at) {
               lastSyncedAtIso = data.updated_at;
             }
@@ -8534,7 +8560,7 @@
             const localMs = getLocalUpdatedAtMs();
             const hasRemotePayload = Boolean(data.payload && typeof data.payload === "object");
 
-            if (hasRemotePayload && (manual || !localMs || remoteMs > localMs)) {
+            if (hasRemotePayload && (manual || switchedUser || !localMs || remoteMs > localMs)) {
               state = mergeWithDefaults(data.payload);
               persist({ skipCloud: true });
               if (remoteMs > 0) {
@@ -8546,7 +8572,12 @@
               }
               renderAll();
               setSyncStatus("synced");
-              if (manual) setSyncModalMessage("Pulled latest workspace state from Neon Postgres.", false);
+              if (manual || switchedUser) {
+                setSyncModalMessage(
+                  "Pulled latest workspace state" + (syncedUserId ? " for " + syncedUserId : "") + ".",
+                  false
+                );
+              }
               return { ok: true, hadRemote: true };
             }
 
@@ -8554,8 +8585,8 @@
             if (manual) {
               setSyncModalMessage(
                 hasRemotePayload
-                  ? "Local workspace is already up to date with Neon Postgres."
-                  : "Connected to Neon Postgres. No remote snapshot yet—click Push Now to initialize.",
+                  ? "Local workspace is already up to date" + (syncedUserId ? " (" + syncedUserId + ")" : "") + "."
+                  : "Connected to Neon Postgres" + (syncedUserId ? " as " + syncedUserId : "") + ". No remote snapshot yet—click Push Now to initialize.",
                 false
               );
             }
@@ -8589,9 +8620,14 @@
             });
             const data = await res.json().catch(function () { return {}; });
             if (res.status === 401) {
+              syncedUserId = null;
               setSyncStatus("locked");
               setSyncModalMessage(data.error || "Invalid Meridian passcode.", true);
               return false;
+            }
+            if (typeof data.userId === "string" && data.userId.trim()) {
+              syncedUserId = data.userId.trim();
+              try { localStorage.setItem(SYNC_USER_KEY, syncedUserId); } catch (_err) {}
             }
             if (res.status === 503 || !res.ok) {
               setSyncStatus("offline");
@@ -8610,7 +8646,12 @@
               // ignore
             }
             setSyncStatus("synced");
-            if (manual) setSyncModalMessage("Workspace state synced to Neon Postgres.", false);
+            if (manual) {
+              setSyncModalMessage(
+                "Workspace state synced to Neon Postgres" + (syncedUserId ? " (" + syncedUserId + ")" : "") + ".",
+                false
+              );
+            }
             return true;
           } catch (_err) {
             setSyncStatus("offline");

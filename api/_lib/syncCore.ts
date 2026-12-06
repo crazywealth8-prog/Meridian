@@ -5,7 +5,6 @@ import {
   verifyPasscodeHeader,
 } from './auth.ts';
 
-const STATE_ID = 'primary';
 const MAX_PAYLOAD_BYTES = 2 * 1024 * 1024; // 2 MB guard
 
 export interface HttpLikeRequest {
@@ -92,18 +91,20 @@ export async function handleSyncRequest(req: HttpLikeRequest, res: HttpLikeRespo
   }
 
   const auth = verifyPasscodeHeader(req.headers['x-meridian-passcode']);
-  if (!auth.ok) {
+  if (!auth.ok || !auth.userId) {
     return res.status(auth.status).json({
-      error: auth.error,
+      error: auth.error || 'Unauthorized.',
       needsSetup: Boolean(auth.needsSetup),
     });
   }
 
+  const userId = auth.userId;
   const databaseUrl = (process.env.DATABASE_URL || '').trim();
   if (!databaseUrl) {
     return res.status(503).json({
       error: 'Neon Serverless Postgres is not configured on this server (set DATABASE_URL).',
       code: 'DB_UNCONFIGURED',
+      userId,
     });
   }
 
@@ -123,11 +124,12 @@ export async function handleSyncRequest(req: HttpLikeRequest, res: HttpLikeRespo
       const rows = await sql`
         SELECT payload, updated_at
         FROM meridian_state
-        WHERE id = ${STATE_ID}
+        WHERE id = ${userId}
         LIMIT 1
       `;
       const row = rows[0] as { payload?: unknown; updated_at?: string | Date } | undefined;
       return res.status(200).json({
+        userId,
         payload: row?.payload ?? null,
         updated_at: row?.updated_at ? new Date(row.updated_at).toISOString() : null,
       });
@@ -151,7 +153,7 @@ export async function handleSyncRequest(req: HttpLikeRequest, res: HttpLikeRespo
 
     const rows = await sql`
       INSERT INTO meridian_state (id, payload, updated_at)
-      VALUES (${STATE_ID}, ${serialized}::jsonb, NOW())
+      VALUES (${userId}, ${serialized}::jsonb, NOW())
       ON CONFLICT (id)
       DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()
       RETURNING updated_at
@@ -161,7 +163,7 @@ export async function handleSyncRequest(req: HttpLikeRequest, res: HttpLikeRespo
       ? new Date(rows[0].updated_at as string | Date).toISOString()
       : new Date().toISOString();
 
-    return res.status(200).json({ ok: true, updated_at: updatedAt });
+    return res.status(200).json({ ok: true, userId, updated_at: updatedAt });
   } catch (error) {
     console.error('Meridian Cloud Sync error:', error);
     return res.status(500).json({

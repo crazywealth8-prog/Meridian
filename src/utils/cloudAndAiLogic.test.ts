@@ -9,8 +9,10 @@ import {
 } from './cloudAndAiLogic.ts';
 import {
   claimPreviewPasscode,
+  parsePasscodeEntries,
   verifyPasscodeHeader,
 } from '../../api/_lib/auth.ts';
+import { handleSyncRequest } from '../../api/_lib/syncCore.ts';
 
 test('parseQuickCommandResponse parses raw and fenced JSON actions cleanly', () => {
   const expense = parseQuickCommandResponse(
@@ -93,16 +95,45 @@ test('filterPaletteItems matches multi-token queries across label, group, and ke
   assert.equal(filterPaletteItems(items, 'nonexistent').length, 0);
 });
 
-test('server auth verifies MERIDIAN_PASSCODE with constant-time check and supports preview bootstrap', () => {
+test('parsePasscodeEntries supports multi-user pairs, colons in secrets, and legacy single passcode', () => {
+  assert.deepEqual(parsePasscodeEntries('pranta:1234, rahim:5678 , alex:ab:cd'), [
+    { userId: 'pranta', passcode: '1234' },
+    { userId: 'rahim', passcode: '5678' },
+    { userId: 'alex', passcode: 'ab:cd' },
+  ]);
+  assert.deepEqual(parsePasscodeEntries('single-secret-99'), [
+    { userId: 'primary', passcode: 'single-secret-99' },
+  ]);
+  assert.deepEqual(parsePasscodeEntries(' , :missingUser , emptyPass: , '), []);
+});
+
+test('server auth verifies multi-user MERIDIAN_PASSCODE, legacy single passcode, and preview bootstrap', () => {
   const prev = process.env.MERIDIAN_PASSCODE;
   const prevClaimed = globalThis._meridianClaimedPasscode;
 
   try {
-    process.env.MERIDIAN_PASSCODE = 'swiss-monograph-2026';
+    // 1. Multi-user comma-separated pairs
+    process.env.MERIDIAN_PASSCODE = 'pranta:1234,rahim:5678';
     assert.equal(verifyPasscodeHeader(undefined).ok, false);
-    assert.equal(verifyPasscodeHeader('wrong-passcode').status, 401);
-    assert.equal(verifyPasscodeHeader('swiss-monograph-2026').ok, true);
+    assert.equal(verifyPasscodeHeader('pranta:1234').status, 401);
+    assert.equal(verifyPasscodeHeader('wrong').status, 401);
 
+    const prantaRes = verifyPasscodeHeader('1234');
+    assert.equal(prantaRes.ok, true);
+    assert.equal(prantaRes.userId, 'pranta');
+
+    const rahimRes = verifyPasscodeHeader('5678');
+    assert.equal(rahimRes.ok, true);
+    assert.equal(rahimRes.userId, 'rahim');
+
+    // 2. Backward-compatible plain passcode -> userId: 'primary'
+    process.env.MERIDIAN_PASSCODE = 'swiss-monograph-2026';
+    assert.equal(verifyPasscodeHeader('wrong-passcode').status, 401);
+    const legacyRes = verifyPasscodeHeader('swiss-monograph-2026');
+    assert.equal(legacyRes.ok, true);
+    assert.equal(legacyRes.userId, 'primary');
+
+    // 3. Preview bootstrap claim -> userId: 'primary'
     delete process.env.MERIDIAN_PASSCODE;
     globalThis._meridianClaimedPasscode = undefined;
 
@@ -114,10 +145,57 @@ test('server auth verifies MERIDIAN_PASSCODE with constant-time check and suppor
     assert.equal(claim.ok, true);
     assert.equal(claimPreviewPasscode('second-attempt').status, 409);
     assert.equal(verifyPasscodeHeader('wrong').ok, false);
-    assert.equal(verifyPasscodeHeader('atelier-99').ok, true);
+    const claimedRes = verifyPasscodeHeader('atelier-99');
+    assert.equal(claimedRes.ok, true);
+    assert.equal(claimedRes.userId, 'primary');
   } finally {
     if (prev === undefined) delete process.env.MERIDIAN_PASSCODE;
     else process.env.MERIDIAN_PASSCODE = prev;
     globalThis._meridianClaimedPasscode = prevClaimed;
+  }
+});
+
+test('handleSyncRequest returns isolated userId per authenticated passcode and rejects invalid passcodes', async () => {
+  const prevPass = process.env.MERIDIAN_PASSCODE;
+  const prevDb = process.env.DATABASE_URL;
+
+  try {
+    process.env.MERIDIAN_PASSCODE = 'pranta:1234,rahim:5678';
+    delete process.env.DATABASE_URL;
+
+    const createMockRes = () => {
+      let statusCode = 200;
+      let payload: unknown = null;
+      return {
+        status(code: number) {
+          statusCode = code;
+          return this;
+        },
+        json(body: unknown) {
+          payload = body;
+          return this;
+        },
+        getResult: () => ({ statusCode, payload: payload as Record<string, unknown> }),
+      };
+    };
+
+    const unauthRes = createMockRes();
+    await handleSyncRequest({ method: 'GET', headers: { 'x-meridian-passcode': 'nope' } }, unauthRes);
+    assert.equal(unauthRes.getResult().statusCode, 401);
+
+    const prantaRes = createMockRes();
+    await handleSyncRequest({ method: 'GET', headers: { 'x-meridian-passcode': '1234' } }, prantaRes);
+    assert.equal(prantaRes.getResult().statusCode, 503);
+    assert.equal(prantaRes.getResult().payload.userId, 'pranta');
+
+    const rahimRes = createMockRes();
+    await handleSyncRequest({ method: 'GET', headers: { 'x-meridian-passcode': '5678' } }, rahimRes);
+    assert.equal(rahimRes.getResult().statusCode, 503);
+    assert.equal(rahimRes.getResult().payload.userId, 'rahim');
+  } finally {
+    if (prevPass === undefined) delete process.env.MERIDIAN_PASSCODE;
+    else process.env.MERIDIAN_PASSCODE = prevPass;
+    if (prevDb === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = prevDb;
   }
 });

@@ -137,9 +137,9 @@ export async function handleAiRequest(req: HttpLikeRequest, res: HttpLikeRespons
   }
 
   const auth = verifyPasscodeHeader(req.headers['x-meridian-passcode']);
-  if (!auth.ok) {
+  if (!auth.ok || !auth.userId) {
     return res.status(auth.status).json({
-      error: auth.error,
+      error: auth.error || 'Unauthorized.',
       needsSetup: Boolean(auth.needsSetup),
     });
   }
@@ -173,7 +173,7 @@ export async function handleAiRequest(req: HttpLikeRequest, res: HttpLikeRespons
         engine === 'gemini'
           ? await callGemini(mode, userContent)
           : await callGroq(mode, userContent);
-      return res.status(200).json({ reply, engine });
+      return res.status(200).json({ reply, engine, userId: auth.userId });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Upstream AI engine error';
       errors.push(`${engine}: ${message}`);

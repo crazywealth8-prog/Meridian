@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 
 interface ClaimedPasscodeRecord {
+  userId: string;
   salt: string;
   hashHex: string;
 }
@@ -9,14 +10,21 @@ declare global {
   var _meridianClaimedPasscode: ClaimedPasscodeRecord | undefined;
 }
 
+export interface PasscodeEntry {
+  userId: string;
+  passcode: string;
+}
+
 export interface PasscodeStatus {
   configured: boolean;
   mode: 'env' | 'claimed' | 'unclaimed';
+  userCount?: number;
 }
 
 export interface PasscodeCheckResult {
   ok: boolean;
   status: number;
+  userId?: string;
   error?: string;
   needsSetup?: boolean;
 }
@@ -25,22 +33,55 @@ function sha256Buffer(value: string): Buffer {
   return crypto.createHash('sha256').update(value, 'utf8').digest();
 }
 
+function sanitizeUserId(raw: string): string {
+  const cleaned = raw.trim().replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64);
+  return cleaned;
+}
+
 export function getEnvPasscode(): string {
   return (process.env.MERIDIAN_PASSCODE || '').trim();
 }
 
+export function parsePasscodeEntries(rawEnv: string): PasscodeEntry[] {
+  const trimmedEnv = (rawEnv || '').trim();
+  if (!trimmedEnv) return [];
+
+  const entries: PasscodeEntry[] = [];
+  const parts = trimmedEnv.split(',');
+
+  for (const part of parts) {
+    const token = part.trim();
+    if (!token) continue;
+
+    const colonIdx = token.indexOf(':');
+    if (colonIdx === -1) {
+      // Backward-compatible single plain passcode without ":"
+      entries.push({ userId: 'primary', passcode: token });
+    } else {
+      const userId = sanitizeUserId(token.slice(0, colonIdx));
+      const passcode = token.slice(colonIdx + 1).trim();
+      if (userId && passcode) {
+        entries.push({ userId, passcode });
+      }
+    }
+  }
+
+  return entries;
+}
+
 export function getPasscodeStatus(): PasscodeStatus {
-  if (getEnvPasscode().length > 0) {
-    return { configured: true, mode: 'env' };
+  const entries = parsePasscodeEntries(getEnvPasscode());
+  if (entries.length > 0) {
+    return { configured: true, mode: 'env', userCount: entries.length };
   }
   if (globalThis._meridianClaimedPasscode) {
-    return { configured: true, mode: 'claimed' };
+    return { configured: true, mode: 'claimed', userCount: 1 };
   }
-  return { configured: false, mode: 'unclaimed' };
+  return { configured: false, mode: 'unclaimed', userCount: 0 };
 }
 
 export function claimPreviewPasscode(rawPasscode: string): { ok: boolean; status: number; error?: string } {
-  if (getEnvPasscode().length > 0) {
+  if (parsePasscodeEntries(getEnvPasscode()).length > 0) {
     return {
       ok: false,
       status: 409,
@@ -64,7 +105,7 @@ export function claimPreviewPasscode(rawPasscode: string): { ok: boolean; status
   }
   const salt = crypto.randomBytes(16).toString('hex');
   const derived = crypto.scryptSync(trimmed, salt, 32).toString('hex');
-  globalThis._meridianClaimedPasscode = { salt, hashHex: derived };
+  globalThis._meridianClaimedPasscode = { userId: 'primary', salt, hashHex: derived };
   return { ok: true, status: 200 };
 }
 
@@ -75,18 +116,27 @@ export function extractHeaderValue(header: string | string[] | undefined): strin
 
 export function verifyPasscodeHeader(header: string | string[] | undefined): PasscodeCheckResult {
   const provided = extractHeaderValue(header);
-  const envPasscode = getEnvPasscode();
+  const envEntries = parsePasscodeEntries(getEnvPasscode());
 
-  if (envPasscode.length > 0) {
+  if (envEntries.length > 0) {
     if (!provided) {
       return { ok: false, status: 401, error: 'Missing Meridian passcode.' };
     }
-    const expectedDigest = sha256Buffer(envPasscode);
     const providedDigest = sha256Buffer(provided);
-    if (!crypto.timingSafeEqual(expectedDigest, providedDigest)) {
+    let matchedUserId: string | null = null;
+
+    // Evaluate every configured entry in constant time to avoid timing leaks
+    for (const entry of envEntries) {
+      const expectedDigest = sha256Buffer(entry.passcode);
+      if (crypto.timingSafeEqual(expectedDigest, providedDigest) && matchedUserId === null) {
+        matchedUserId = entry.userId;
+      }
+    }
+
+    if (!matchedUserId) {
       return { ok: false, status: 401, error: 'Invalid Meridian passcode.' };
     }
-    return { ok: true, status: 200 };
+    return { ok: true, status: 200, userId: matchedUserId };
   }
 
   const claimed = globalThis._meridianClaimedPasscode;
@@ -99,7 +149,7 @@ export function verifyPasscodeHeader(header: string | string[] | undefined): Pas
     if (derived.length !== expected.length || !crypto.timingSafeEqual(derived, expected)) {
       return { ok: false, status: 401, error: 'Invalid Meridian passcode.' };
     }
-    return { ok: true, status: 200 };
+    return { ok: true, status: 200, userId: claimed.userId || 'primary' };
   }
 
   return {
