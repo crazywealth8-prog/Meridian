@@ -2,8 +2,8 @@ import { GoogleGenAI } from '@google/genai';
 import { verifyPasscodeHeader } from './auth.ts';
 import type { HttpLikeRequest, HttpLikeResponse } from './syncCore.ts';
 
-const GEMINI_MODEL = 'gemini-2.5-flash';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const GROQ_MODEL = 'openai/gpt-oss-120b';
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 const MAX_PROMPT_CHARS = 16000;
 const MAX_CONTEXT_CHARS = 32000;
