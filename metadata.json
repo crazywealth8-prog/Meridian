@@ -1,0 +1,6 @@
+{
+  "name": "Meridian — Personal Daily Command Center",
+  "description": "A quiet-luxury editorial personal daily command center featuring priorities, focus atelier with procedural Web Audio soundscapes, rituals with a 90-day heatmap, local-first vault with calculator and unit converter, and a 10-second ledger and journal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
