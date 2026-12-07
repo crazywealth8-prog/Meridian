@@ -2980,6 +2980,721 @@
         color: var(--text);
       }
 
+      /* =====================================================================
+         VIEW 7: CURATIONS (CINEMA, MUSIC LISTS, HOTEL & TRAVEL)
+         ===================================================================== */
+      .curations-selector {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .curation-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 14px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        text-align: left;
+        transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+      }
+
+      .curation-tab:hover {
+        border-color: var(--border-strong);
+        background-color: var(--surface-hover);
+      }
+
+      .curation-tab.active {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
+
+      .curation-tab-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .curation-tab-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .music-form-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.9fr 1fr;
+        gap: 10px;
+      }
+
+      .music-form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      .curations-pane {
+        display: none;
+      }
+
+      .curations-pane.active {
+        display: block;
+        animation: viewFade 200ms var(--ease);
+      }
+
+      .curations-split {
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      .curations-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .curations-section-title {
+        font-family: var(--font-serif);
+        font-size: 24px;
+        font-weight: 400;
+        margin: 0;
+        color: var(--text);
+      }
+
+      .curations-segmented {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      .curations-seg-btn {
+        padding: 5px 11px;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        border: none;
+        border-right: 1px solid var(--border);
+        background: transparent;
+        white-space: nowrap;
+        transition: background-color 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .curations-seg-btn:last-child {
+        border-right: none;
+      }
+
+      .curations-seg-btn:hover {
+        color: var(--text);
+        background: var(--surface-hover);
+      }
+
+      .curations-seg-btn.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .curations-form-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+
+      .curations-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .curations-form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      .curations-field-label {
+        display: block;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+
+      .curations-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .curations-feedback {
+        font-size: 12px;
+        color: var(--text-muted);
+        min-height: 18px;
+      }
+
+      .curations-feedback.error {
+        color: var(--danger);
+      }
+
+      .curations-feedback.accent {
+        color: var(--accent);
+      }
+
+      /* Cinema Movie Rows */
+      .movie-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .movie-row {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .movie-row:first-child {
+        padding-top: 4px;
+      }
+
+      .movie-row-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .movie-title {
+        font-family: var(--font-serif);
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--text);
+        margin: 0;
+      }
+
+      .movie-meta-line {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11.5px;
+        color: var(--text-muted);
+      }
+
+      .movie-status-text {
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 10.5px;
+        color: var(--text-muted);
+      }
+
+      .movie-status-text.watched {
+        color: var(--accent);
+      }
+
+      .movie-notes {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .movie-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .rating-strip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .rating-step {
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+      }
+
+      .rating-step:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .rating-step.filled {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      /* Theater Plans */
+      .theater-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .theater-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .theater-card-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .theater-movie {
+        font-family: var(--font-serif);
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--text);
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      .theater-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .theater-datetime {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Music Lists */
+      .music-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .music-list-tabs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .music-list-btn {
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--text-muted);
+        font-size: 12px;
+        white-space: nowrap;
+        transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .music-list-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .music-list-btn.active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--text);
+      }
+
+      .music-new-list-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .music-new-list-form .input {
+        width: 170px;
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      .music-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .music-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 200ms var(--ease);
+      }
+
+      .music-card:hover {
+        border-color: var(--border-strong);
+      }
+
+      .music-thumb-frame {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+      }
+
+      .music-thumb-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .music-vinyl-fallback {
+        width: 100%;
+        height: 100%;
+        background: var(--surface-subtle);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px;
+      }
+
+      .vinyl-disc {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .vinyl-ring-outer {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .vinyl-ring-inner {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1px solid var(--accent);
+        background: var(--accent-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .vinyl-spindle {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .vinyl-caption {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .music-card-body {
+        padding: 14px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .music-card-kicker {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .music-platform-label {
+        color: var(--accent);
+      }
+
+      .music-card-title {
+        font-family: var(--font-serif);
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--text);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .music-card-list-name {
+        font-size: 11.5px;
+        color: var(--text-muted);
+      }
+
+      .music-card-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .music-play-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: var(--radius-sm);
+        background: var(--accent);
+        color: var(--accent-fg);
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 180ms var(--ease);
+      }
+
+      .music-play-link:hover {
+        opacity: 0.9;
+      }
+
+      /* Hotel & Travel Plans */
+      .travel-layout {
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .hotel-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .hotel-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .hotel-card-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .hotel-name {
+        font-family: var(--font-serif);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.15;
+        margin: 0;
+        color: var(--text);
+      }
+
+      .hotel-location {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .hotel-meta-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hotel-dates {
+        color: var(--text);
+      }
+
+      .hotel-budget {
+        color: var(--accent);
+      }
+
+      .hotel-notes {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .hotel-checklist-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .hotel-checklist-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .hotel-checklist-items {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .hotel-checklist-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .hotel-checklist-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        flex: 1;
+        min-width: 0;
+        color: var(--text);
+      }
+
+      .hotel-checklist-label.done span {
+        text-decoration: line-through;
+        color: var(--text-muted);
+      }
+
+      .hotel-checklist-add {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+      }
+
+      .hotel-checklist-add .input {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      .curations-empty {
+        padding: 28px 18px;
+        border: 1px dashed var(--border);
+        border-radius: var(--radius-md);
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 1120px) {
+        .curations-split {
+          grid-template-columns: 1fr;
+        }
+        .music-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .travel-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .curations-selector {
+          grid-template-columns: 1fr;
+        }
+        .music-grid,
+        .hotel-grid,
+        .curations-form-grid,
+        .music-form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -3082,6 +3797,14 @@
             </svg>
             <span class="nav-label">Mind Gym</span>
             <span class="nav-index">06</span>
+          </button>
+
+          <button class="nav-btn" type="button" data-view="curations">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5.5 4h13a1 1 0 0 1 1 1v15l-7.5-4.5L4.5 20V5a1 1 0 0 1 1-1z"></path>
+            </svg>
+            <span class="nav-label">Curations</span>
+            <span class="nav-index">07</span>
           </button>
         </nav>
 
@@ -4034,6 +4757,327 @@
               </aside>
             </div>
           </section>
+
+          <!-- ===============================================================
+               MODULE 7: CURATIONS (CINEMA, MUSIC LISTS, HOTEL & TRAVEL)
+               =============================================================== -->
+          <section id="view-curations" class="view" aria-label="Curations">
+            <div class="page-header">
+              <div>
+                <span class="micro-label">Personal Taste &amp; Itineraries</span>
+                <h1 class="page-title">Curations</h1>
+                <p class="page-subtitle">
+                  An editorial archive for films, theater screenings, linked music collections, and upcoming hotel stays.
+                </p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span id="curations-summary-counter" class="mono" style="font-size: 12px; color: var(--text-muted)">
+                  0 films · 0 tracks · 0 stays
+                </span>
+              </div>
+            </div>
+
+            <div class="curations-selector" role="tablist" aria-label="Curations sections">
+              <button
+                class="curation-tab active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-curation-tab="cinema"
+              >
+                <span class="curation-tab-title">Cinema &amp; Theaters</span>
+                <span class="curation-tab-sub">Watchlist, Ratings &amp; Screenings</span>
+              </button>
+              <button
+                class="curation-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-curation-tab="music"
+              >
+                <span class="curation-tab-title">Music Lists</span>
+                <span class="curation-tab-sub">Linked Collections &amp; Artwork</span>
+              </button>
+              <button
+                class="curation-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-curation-tab="travel"
+              >
+                <span class="curation-tab-title">Hotel &amp; Travel Plans</span>
+                <span class="curation-tab-sub">Stays, Dates &amp; Checklists</span>
+              </button>
+            </div>
+
+            <!-- SUB-TAB 1: CINEMA & THEATERS -->
+            <div id="curations-pane-cinema" class="curations-pane active" role="tabpanel" aria-label="Cinema and Theaters">
+              <div class="curations-split">
+                <div>
+                  <div class="curations-section-head">
+                    <h2 class="curations-section-title">Film Archive</h2>
+                    <div class="curations-segmented" role="group" aria-label="Filter movies">
+                      <button class="curations-seg-btn active" type="button" data-movie-filter="all">All</button>
+                      <button class="curations-seg-btn" type="button" data-movie-filter="watchlist">Watchlist</button>
+                      <button class="curations-seg-btn" type="button" data-movie-filter="watched">Watched</button>
+                    </div>
+                  </div>
+
+                  <form id="movie-add-form" class="curations-form-card" novalidate>
+                    <div class="curations-form-grid">
+                      <div class="full">
+                        <label class="curations-field-label" for="movie-title-input">Film Title</label>
+                        <input
+                          id="movie-title-input"
+                          class="input"
+                          type="text"
+                          placeholder="e.g. In the Mood for Love"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label class="curations-field-label" for="movie-status-select">Status</label>
+                        <select id="movie-status-select" class="select">
+                          <option value="watchlist">Watchlist</option>
+                          <option value="watched">Watched</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="curations-field-label" for="movie-rating-select">Rating (1–5)</label>
+                        <select id="movie-rating-select" class="select">
+                          <option value="0">Unrated</option>
+                          <option value="5">5 / 5 — Essential</option>
+                          <option value="4">4 / 5 — Recommended</option>
+                          <option value="3">3 / 5 — Worthwhile</option>
+                          <option value="2">2 / 5 — Mixed</option>
+                          <option value="1">1 / 5 — Pass</option>
+                        </select>
+                      </div>
+                      <div class="full">
+                        <label class="curations-field-label" for="movie-notes-input">Notes</label>
+                        <input
+                          id="movie-notes-input"
+                          class="input"
+                          type="text"
+                          placeholder="Director, cinematography impression, or when to watch..."
+                        />
+                      </div>
+                    </div>
+                    <div class="curations-form-actions">
+                      <span id="movie-form-feedback" class="curations-feedback" aria-live="polite"></span>
+                      <button class="btn btn-primary" type="submit">Add Film</button>
+                    </div>
+                  </form>
+
+                  <div id="curations-movie-list" class="movie-list" aria-live="polite"></div>
+                </div>
+
+                <div>
+                  <div class="curations-section-head">
+                    <h2 class="curations-section-title">Theater Plans</h2>
+                    <span id="theater-count-label" class="mono" style="font-size: 11px; color: var(--text-muted)">0 planned</span>
+                  </div>
+
+                  <form id="theater-add-form" class="curations-form-card" novalidate>
+                    <div class="curations-form-grid">
+                      <div class="full">
+                        <label class="curations-field-label" for="theater-movie-input">Screening / Movie</label>
+                        <input
+                          id="theater-movie-input"
+                          class="input"
+                          type="text"
+                          placeholder="e.g. Nosferatu (35mm)"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label class="curations-field-label" for="theater-name-input">Theater Name</label>
+                        <input
+                          id="theater-name-input"
+                          class="input"
+                          type="text"
+                          placeholder="e.g. IFC Center"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label class="curations-field-label" for="theater-datetime-input">Date &amp; Time</label>
+                        <input id="theater-datetime-input" class="input" type="datetime-local" />
+                      </div>
+                      <div class="full">
+                        <label class="curations-field-label" for="theater-notes-input">Seat &amp; Notes</label>
+                        <input
+                          id="theater-notes-input"
+                          class="input"
+                          type="text"
+                          placeholder="Row G, Seat 12 · Arrive 15 min early"
+                        />
+                      </div>
+                    </div>
+                    <div class="curations-form-actions">
+                      <span id="theater-form-feedback" class="curations-feedback" aria-live="polite"></span>
+                      <button class="btn btn-primary" type="submit">Schedule Trip</button>
+                    </div>
+                  </form>
+
+                  <div id="curations-theater-list" class="theater-list" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 2: MUSIC LISTS -->
+            <div id="curations-pane-music" class="curations-pane" role="tabpanel" aria-label="Music Lists">
+              <div class="music-toolbar">
+                <div id="music-list-tabs" class="music-list-tabs" role="group" aria-label="Music collections"></div>
+
+                <form id="music-new-list-form" class="music-new-list-form" novalidate>
+                  <label class="sr-only" for="music-new-list-input">New playlist name</label>
+                  <input
+                    id="music-new-list-input"
+                    class="input"
+                    type="text"
+                    placeholder="New collection..."
+                    maxlength="36"
+                  />
+                  <button class="btn" type="submit">New List</button>
+                  <button
+                    id="music-delete-list-btn"
+                    class="btn-ghost"
+                    type="button"
+                    style="display: none"
+                    aria-label="Delete selected music list"
+                  >
+                    Delete List
+                  </button>
+                </form>
+              </div>
+
+              <form id="music-add-form" class="curations-form-card" style="padding: 15px 18px" novalidate>
+                <div class="music-form-grid">
+                  <div class="full">
+                    <label class="curations-field-label" for="music-url-input">
+                      Music Link (Required · YouTube, YouTube Music, Spotify, SoundCloud)
+                    </label>
+                    <input
+                      id="music-url-input"
+                      class="input"
+                      type="url"
+                      placeholder="https://www.youtube.com/watch?v=... or https://open.spotify.com/track/..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="curations-field-label" for="music-title-input">Track or Playlist Title</label>
+                    <input
+                      id="music-title-input"
+                      class="input"
+                      type="text"
+                      placeholder="Optional for Spotify (auto-fills)"
+                    />
+                  </div>
+                  <div>
+                    <label class="curations-field-label" for="music-list-select">Collection</label>
+                    <select id="music-list-select" class="select"></select>
+                  </div>
+                  <div>
+                    <label class="curations-field-label" for="music-mood-input">Mood Tag</label>
+                    <input
+                      id="music-mood-input"
+                      class="input"
+                      type="text"
+                      placeholder="e.g. Deep Focus, Nocturne"
+                      maxlength="32"
+                    />
+                  </div>
+                </div>
+                <div class="curations-form-actions">
+                  <span id="music-form-feedback" class="curations-feedback" aria-live="polite">
+                    YouTube and Spotify links automatically extract cover artwork.
+                  </span>
+                  <button id="music-add-submit" class="btn btn-primary" type="submit">Add Music Item</button>
+                </div>
+              </form>
+
+              <div id="curations-music-grid" class="music-grid" aria-live="polite"></div>
+            </div>
+
+            <!-- SUB-TAB 3: HOTEL & TRAVEL PLANS -->
+            <div id="curations-pane-travel" class="curations-pane" role="tabpanel" aria-label="Hotel and Travel Plans">
+              <div class="travel-layout">
+                <form id="hotel-add-form" class="curations-form-card" novalidate>
+                  <span class="micro-label" style="display: block; margin-bottom: 12px">Add Hotel or Trip</span>
+                  <div class="curations-form-grid">
+                    <div class="full">
+                      <label class="curations-field-label" for="hotel-name-input">Hotel or Destination</label>
+                      <input
+                        id="hotel-name-input"
+                        class="input"
+                        type="text"
+                        placeholder="e.g. Aman Tokyo"
+                        required
+                      />
+                    </div>
+                    <div class="full">
+                      <label class="curations-field-label" for="hotel-location-input">Location</label>
+                      <input
+                        id="hotel-location-input"
+                        class="input"
+                        type="text"
+                        placeholder="e.g. Otemachi, Tokyo"
+                      />
+                    </div>
+                    <div>
+                      <label class="curations-field-label" for="hotel-checkin-input">Check-In</label>
+                      <input id="hotel-checkin-input" class="input" type="date" />
+                    </div>
+                    <div>
+                      <label class="curations-field-label" for="hotel-checkout-input">Check-Out</label>
+                      <input id="hotel-checkout-input" class="input" type="date" />
+                    </div>
+                    <div class="full">
+                      <label class="curations-field-label" for="hotel-budget-input">Budget / Price</label>
+                      <input
+                        id="hotel-budget-input"
+                        class="input"
+                        type="text"
+                        placeholder="e.g. $2,400 total or $600 / night"
+                      />
+                    </div>
+                    <div class="full">
+                      <label class="curations-field-label" for="hotel-notes-input">Booking Notes</label>
+                      <textarea
+                        id="hotel-notes-input"
+                        class="textarea"
+                        rows="2"
+                        placeholder="Confirmation ref, room preference, transfer details..."
+                      ></textarea>
+                    </div>
+                    <div class="full">
+                      <label class="curations-field-label" for="hotel-checklist-input">Initial Checklist (comma separated)</label>
+                      <input
+                        id="hotel-checklist-input"
+                        class="input"
+                        type="text"
+                        placeholder="Passport, Airport transfer, Dinner reservation"
+                      />
+                    </div>
+                  </div>
+                  <div class="curations-form-actions">
+                    <span id="hotel-form-feedback" class="curations-feedback" aria-live="polite"></span>
+                    <button class="btn btn-primary" type="submit">Add Stay</button>
+                  </div>
+                </form>
+
+                <div>
+                  <div class="curations-section-head">
+                    <h2 class="curations-section-title">Upcoming Stays</h2>
+                    <span id="hotel-count-label" class="mono" style="font-size: 11px; color: var(--text-muted)">0 stays</span>
+                  </div>
+                  <div id="curations-hotel-grid" class="hotel-grid" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -4532,6 +5576,7 @@
           vault: "Local-First Vault",
           ledger: "Ledger & Journal",
           gym: "Mind Gym",
+          curations: "Curations",
         };
 
         /* -------------------------------------------------------------------
@@ -4794,6 +5839,90 @@
               bannerDismissed: false,
             },
             aiKnowledge: "",
+            curations: {
+              movies: [
+                {
+                  id: "mv_1",
+                  title: "In the Mood for Love",
+                  status: "watched",
+                  rating: 5,
+                  notes: "Wong Kar-wai — color restraint, corridors, and Christopher Doyle's framing.",
+                },
+                {
+                  id: "mv_2",
+                  title: "Past Lives",
+                  status: "watchlist",
+                  rating: 0,
+                  notes: "Reserved for a quiet Friday evening screening at home.",
+                },
+                {
+                  id: "mv_3",
+                  title: "Anatomy of a Fall",
+                  status: "watched",
+                  rating: 4,
+                  notes: "Taut dialogue and disciplined courtroom pacing.",
+                },
+              ],
+              theaterPlans: [
+                {
+                  id: "th_1",
+                  movie: "Nosferatu (35mm Screening)",
+                  theater: "IFC Center · Screen 1",
+                  dateTime: offsetDateKey(4) + "T20:00",
+                  notes: "Row G, Seats 11–12 · Arrive 15 min before trailers.",
+                },
+              ],
+              musicLists: [
+                { id: "ml_focus", name: "Focus" },
+                { id: "ml_latenight", name: "Late Night" },
+                { id: "ml_drive", name: "Drive" },
+              ],
+              musicItems: [
+                {
+                  id: "mu_1",
+                  listId: "ml_focus",
+                  title: "Nils Frahm — Says",
+                  url: "https://www.youtube.com/watch?v=dIwwjy4slI8",
+                  thumbnailUrl: "https://img.youtube.com/vi/dIwwjy4slI8/hqdefault.jpg",
+                  mood: "Deep Focus",
+                  platform: "YouTube",
+                },
+                {
+                  id: "mu_2",
+                  listId: "ml_latenight",
+                  title: "Ryuichi Sakamoto — Merry Christmas Mr. Lawrence",
+                  url: "https://music.youtube.com/watch?v=1OZDaRhHHyM",
+                  thumbnailUrl: "https://img.youtube.com/vi/1OZDaRhHHyM/hqdefault.jpg",
+                  mood: "Nocturne",
+                  platform: "YouTube Music",
+                },
+                {
+                  id: "mu_3",
+                  listId: "ml_drive",
+                  title: "Khruangbin — Time (You and I)",
+                  url: "https://soundcloud.com/khruangbin/time-you-and-i",
+                  thumbnailUrl: "",
+                  mood: "Sunset Cruise",
+                  platform: "SoundCloud",
+                },
+              ],
+              hotelPlans: [
+                {
+                  id: "ht_1",
+                  name: "Aman Tokyo",
+                  location: "Otemachi, Tokyo",
+                  checkIn: offsetDateKey(18),
+                  checkOut: offsetDateKey(22),
+                  budget: "$3,600",
+                  notes: "High-floor corner room requested; airport limousine transfer arranged.",
+                  checklist: [
+                    { id: "hc_1", text: "Confirm passport & entry QR code", done: true },
+                    { id: "hc_2", text: "Reserve Otemachi dinner table", done: false },
+                    { id: "hc_3", text: "Pack Type-A adapter & linen jacket", done: false },
+                  ],
+                },
+              ],
+            },
           };
         }
 
@@ -4865,6 +5994,26 @@
             parsed && typeof parsed.aiKnowledge === "string"
               ? parsed.aiKnowledge.slice(0, 4000)
               : "";
+          const rawCurations = parsed && typeof parsed.curations === "object" && parsed.curations ? parsed.curations : null;
+          merged.curations = {
+            movies: rawCurations && Array.isArray(rawCurations.movies) ? rawCurations.movies : def.curations.movies,
+            theaterPlans:
+              rawCurations && Array.isArray(rawCurations.theaterPlans)
+                ? rawCurations.theaterPlans
+                : def.curations.theaterPlans,
+            musicLists:
+              rawCurations && Array.isArray(rawCurations.musicLists) && rawCurations.musicLists.length
+                ? rawCurations.musicLists
+                : def.curations.musicLists,
+            musicItems:
+              rawCurations && Array.isArray(rawCurations.musicItems)
+                ? rawCurations.musicItems
+                : def.curations.musicItems,
+            hotelPlans:
+              rawCurations && Array.isArray(rawCurations.hotelPlans)
+                ? rawCurations.hotelPlans
+                : def.curations.hotelPlans,
+          };
           return merged;
         }
 
@@ -6733,6 +7882,1163 @@
           renderLedgerAndJournal();
           renderGymMeta();
           renderConciergeKnowledge();
+          renderCurations();
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 7: CURATIONS (CINEMA, MUSIC LISTS, HOTEL & TRAVEL)
+           ------------------------------------------------------------------- */
+        let activeCurationTab = "cinema";
+        let activeMovieFilter = "all";
+        let activeMusicListId = "all";
+        const spotifyOembedCache = {};
+
+        function extractYouTubeVideoIdClient(rawUrl) {
+          let parsed;
+          try {
+            parsed = new URL(rawUrl);
+          } catch (_err) {
+            return null;
+          }
+          const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+          const idRe = /^[A-Za-z0-9_-]{11}$/;
+          if (host === "youtu.be") {
+            const seg = parsed.pathname.split("/").filter(Boolean)[0] || "";
+            return idRe.test(seg) ? seg : null;
+          }
+          if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+            const vParam = parsed.searchParams.get("v") || "";
+            if (idRe.test(vParam)) return vParam;
+            const parts = parsed.pathname.split("/").filter(Boolean);
+            if (parts.length >= 2 && (parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "live")) {
+              if (idRe.test(parts[1])) return parts[1];
+            }
+          }
+          return null;
+        }
+
+        function detectMusicPlatformClient(rawUrl) {
+          let parsed;
+          try {
+            parsed = new URL(rawUrl);
+          } catch (_err) {
+            return "Link";
+          }
+          const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+          if (host === "music.youtube.com") return "YouTube Music";
+          if (host === "youtube.com" || host === "m.youtube.com" || host === "youtu.be") return "YouTube";
+          if (host === "open.spotify.com" || host === "play.spotify.com" || host === "spotify.com") return "Spotify";
+          if (host === "soundcloud.com" || host.endsWith(".soundcloud.com")) return "SoundCloud";
+          if (host === "music.apple.com") return "Apple Music";
+          if (host === "bandcamp.com" || host.endsWith(".bandcamp.com")) return "Bandcamp";
+          return "Link";
+        }
+
+        function buildFallbackMusicTitleClient(urlObj, platform) {
+          const segments = urlObj.pathname
+            .split("/")
+            .filter(Boolean)
+            .map(function (seg) {
+              try {
+                return decodeURIComponent(seg);
+              } catch (_err) {
+                return seg;
+              }
+            });
+          const last = segments[segments.length - 1];
+          if (last && !/^(watch|track|album|playlist|episode)$/i.test(last) && last.length <= 48) {
+            const cleaned = last.replace(/[-_]+/g, " ").trim();
+            if (cleaned && !/^[A-Za-z0-9]{18,}$/.test(cleaned)) {
+              return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+            }
+          }
+          return platform === "Link" ? urlObj.hostname.replace(/^www\./, "") : platform + " Selection";
+        }
+
+        function parseMusicLinkClient(rawInput) {
+          const trimmed = String(rawInput || "").trim();
+          if (!trimmed) {
+            return {
+              valid: false,
+              error: "A valid music URL (YouTube, Spotify, SoundCloud, etc.) is required.",
+            };
+          }
+          let parsed;
+          try {
+            parsed = new URL(trimmed);
+          } catch (_err) {
+            return {
+              valid: false,
+              error: "Enter a complete URL starting with https:// or http://.",
+            };
+          }
+          if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+            return {
+              valid: false,
+              error: "Only http:// and https:// music links are supported.",
+            };
+          }
+          const normalizedUrl = parsed.toString();
+          const platform = detectMusicPlatformClient(normalizedUrl);
+          const videoId = extractYouTubeVideoIdClient(normalizedUrl);
+          const thumbnailUrl = videoId ? "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg" : "";
+          const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+          const needsSpotifyOembed = host === "open.spotify.com";
+          return {
+            valid: true,
+            url: normalizedUrl,
+            platform: platform,
+            videoId: videoId,
+            thumbnailUrl: thumbnailUrl,
+            needsSpotifyOembed: needsSpotifyOembed,
+            oembedUrl: needsSpotifyOembed
+              ? "https://open.spotify.com/oembed?url=" + encodeURIComponent(normalizedUrl)
+              : null,
+            fallbackTitle: buildFallbackMusicTitleClient(parsed, platform),
+          };
+        }
+
+        async function fetchSpotifyOembedClient(spotifyUrl) {
+          if (spotifyOembedCache[spotifyUrl]) {
+            return spotifyOembedCache[spotifyUrl];
+          }
+          const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timer = controller
+            ? setTimeout(function () {
+                controller.abort();
+              }, 4500)
+            : null;
+          try {
+            const res = await fetch(
+              "https://open.spotify.com/oembed?url=" + encodeURIComponent(spotifyUrl),
+              controller ? { signal: controller.signal } : undefined
+            );
+            if (!res.ok) return null;
+            const data = await res.json();
+            let thumb = "";
+            if (data && typeof data.thumbnail_url === "string") {
+              try {
+                const thumbUrl = new URL(data.thumbnail_url);
+                if (thumbUrl.protocol === "https:" || thumbUrl.protocol === "http:") {
+                  thumb = thumbUrl.toString();
+                }
+              } catch (_e) {
+                thumb = "";
+              }
+            }
+            const result = {
+              thumbnailUrl: thumb,
+              title: data && typeof data.title === "string" ? data.title.trim() : "",
+            };
+            spotifyOembedCache[spotifyUrl] = result;
+            return result;
+          } catch (_err) {
+            return null;
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+        }
+
+        function isSafeExternalUrl(raw) {
+          try {
+            const u = new URL(String(raw || ""));
+            return u.protocol === "https:" || u.protocol === "http:";
+          } catch (_err) {
+            return false;
+          }
+        }
+
+        function calculateStayNightsClient(checkIn, checkOut) {
+          if (!checkIn || !checkOut) return null;
+          const start = Date.parse(checkIn + "T12:00:00Z");
+          const end = Date.parse(checkOut + "T12:00:00Z");
+          if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+          const diff = Math.round((end - start) / (24 * 60 * 60 * 1000));
+          return diff > 0 ? diff : null;
+        }
+
+        function formatDateTimeDisplay(raw) {
+          if (!raw) return "Date TBA";
+          const d = new Date(raw);
+          if (Number.isNaN(d.getTime())) return raw;
+          return d.toLocaleString("en-US", {
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+          });
+        }
+
+        function switchCurationTab(tabId) {
+          if (!["cinema", "music", "travel"].includes(tabId)) return;
+          activeCurationTab = tabId;
+          document.querySelectorAll("[data-curation-tab]").forEach(function (btn) {
+            const active = btn.dataset.curationTab === tabId;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.querySelectorAll(".curations-pane").forEach(function (pane) {
+            pane.classList.toggle("active", pane.id === "curations-pane-" + tabId);
+          });
+        }
+
+        function buildVinylFallbackElement(platformLabel) {
+          const wrap = document.createElement("div");
+          wrap.className = "music-vinyl-fallback";
+          const disc = document.createElement("div");
+          disc.className = "vinyl-disc";
+          const outer = document.createElement("div");
+          outer.className = "vinyl-ring-outer";
+          const inner = document.createElement("div");
+          inner.className = "vinyl-ring-inner";
+          const spindle = document.createElement("div");
+          spindle.className = "vinyl-spindle";
+          inner.appendChild(spindle);
+          outer.appendChild(inner);
+          disc.appendChild(outer);
+          const cap = document.createElement("span");
+          cap.className = "vinyl-caption";
+          cap.textContent = (platformLabel || "AUDIO") + " · EDITION";
+          wrap.appendChild(disc);
+          wrap.appendChild(cap);
+          return wrap;
+        }
+
+        function renderCurationsSummary() {
+          const counter = document.getElementById("curations-summary-counter");
+          if (!counter || !state.curations) return;
+          const mCount = state.curations.movies.length;
+          const tCount = state.curations.musicItems.length;
+          const hCount = state.curations.hotelPlans.length;
+          counter.textContent =
+            mCount + (mCount === 1 ? " film" : " films") +
+            " · " +
+            tCount + (tCount === 1 ? " track" : " tracks") +
+            " · " +
+            hCount + (hCount === 1 ? " stay" : " stays");
+        }
+
+        function renderCurationsMovies() {
+          const listEl = document.getElementById("curations-movie-list");
+          if (!listEl || !state.curations) return;
+
+          document.querySelectorAll("[data-movie-filter]").forEach(function (btn) {
+            btn.classList.toggle("active", btn.dataset.movieFilter === activeMovieFilter);
+          });
+
+          const filtered = state.curations.movies.filter(function (movie) {
+            if (activeMovieFilter === "all") return true;
+            return movie.status === activeMovieFilter;
+          });
+
+          listEl.innerHTML = "";
+          if (!filtered.length) {
+            const empty = document.createElement("div");
+            empty.className = "curations-empty";
+            empty.textContent =
+              activeMovieFilter === "all"
+                ? "No films archived yet. Add a title above to begin your cinema ledger."
+                : "No films in " + activeMovieFilter + ".";
+            listEl.appendChild(empty);
+            return;
+          }
+
+          filtered.forEach(function (movie) {
+            const row = document.createElement("article");
+            row.className = "movie-row";
+
+            const top = document.createElement("div");
+            top.className = "movie-row-top";
+
+            const left = document.createElement("div");
+            const title = document.createElement("h3");
+            title.className = "movie-title";
+            title.textContent = movie.title;
+
+            const meta = document.createElement("div");
+            meta.className = "movie-meta-line";
+            const statusSpan = document.createElement("span");
+            statusSpan.className = "movie-status-text" + (movie.status === "watched" ? " watched" : "");
+            statusSpan.textContent = movie.status === "watched" ? "Watched" : "Watchlist";
+            const sep = document.createElement("span");
+            sep.setAttribute("aria-hidden", "true");
+            sep.textContent = "·";
+            const ratingText = document.createElement("span");
+            ratingText.className = "mono";
+            ratingText.textContent = movie.rating > 0 ? movie.rating + " / 5" : "Unrated";
+            meta.appendChild(statusSpan);
+            meta.appendChild(sep);
+            meta.appendChild(ratingText);
+
+            left.appendChild(title);
+            left.appendChild(meta);
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-ghost";
+            delBtn.style.fontSize = "11px";
+            delBtn.style.padding = "4px 8px";
+            delBtn.textContent = "Remove";
+            delBtn.setAttribute("aria-label", "Remove film " + movie.title);
+            delBtn.addEventListener("click", function () {
+              state.curations.movies = state.curations.movies.filter(function (m) {
+                return m.id !== movie.id;
+              });
+              persist();
+              renderCurationsMovies();
+              renderCurationsSummary();
+            });
+
+            top.appendChild(left);
+            top.appendChild(delBtn);
+            row.appendChild(top);
+
+            if (movie.notes) {
+              const notes = document.createElement("p");
+              notes.className = "movie-notes";
+              notes.textContent = movie.notes;
+              row.appendChild(notes);
+            }
+
+            const controls = document.createElement("div");
+            controls.className = "movie-controls";
+
+            const statusBtn = document.createElement("button");
+            statusBtn.type = "button";
+            statusBtn.className = "btn";
+            statusBtn.style.padding = "5px 10px";
+            statusBtn.style.fontSize = "11px";
+            statusBtn.textContent = movie.status === "watched" ? "Move to Watchlist" : "Mark Watched";
+            statusBtn.addEventListener("click", function () {
+              movie.status = movie.status === "watched" ? "watchlist" : "watched";
+              persist();
+              renderCurationsMovies();
+            });
+
+            const ratingStrip = document.createElement("div");
+            ratingStrip.className = "rating-strip";
+            ratingStrip.setAttribute("role", "group");
+            ratingStrip.setAttribute("aria-label", "Rate " + movie.title + " out of 5");
+
+            [1, 2, 3, 4, 5].forEach(function (val) {
+              const step = document.createElement("button");
+              step.type = "button";
+              step.className = "rating-step" + (val <= (movie.rating || 0) ? " filled" : "");
+              step.textContent = String(val);
+              step.setAttribute("aria-label", "Set rating " + val + " of 5 for " + movie.title);
+              step.addEventListener("click", function () {
+                movie.rating = movie.rating === val ? 0 : val;
+                persist();
+                renderCurationsMovies();
+              });
+              ratingStrip.appendChild(step);
+            });
+
+            controls.appendChild(statusBtn);
+            controls.appendChild(ratingStrip);
+            row.appendChild(controls);
+            listEl.appendChild(row);
+          });
+        }
+
+        function renderCurationsTheaters() {
+          const listEl = document.getElementById("curations-theater-list");
+          const countEl = document.getElementById("theater-count-label");
+          if (!listEl || !state.curations) return;
+
+          const plans = state.curations.theaterPlans;
+          if (countEl) {
+            countEl.textContent = plans.length + " planned";
+          }
+          listEl.innerHTML = "";
+          if (!plans.length) {
+            const empty = document.createElement("div");
+            empty.className = "curations-empty";
+            empty.textContent = "No upcoming theater trips scheduled.";
+            listEl.appendChild(empty);
+            return;
+          }
+
+          plans.forEach(function (plan) {
+            const card = document.createElement("article");
+            card.className = "theater-card";
+
+            const head = document.createElement("div");
+            head.className = "theater-card-head";
+
+            const title = document.createElement("h3");
+            title.className = "theater-movie";
+            title.textContent = plan.movie;
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-ghost";
+            delBtn.style.fontSize = "11px";
+            delBtn.style.padding = "4px 8px";
+            delBtn.textContent = "Remove";
+            delBtn.setAttribute("aria-label", "Remove theater plan " + plan.movie);
+            delBtn.addEventListener("click", function () {
+              state.curations.theaterPlans = state.curations.theaterPlans.filter(function (t) {
+                return t.id !== plan.id;
+              });
+              persist();
+              renderCurationsTheaters();
+            });
+
+            head.appendChild(title);
+            head.appendChild(delBtn);
+
+            const meta = document.createElement("div");
+            meta.className = "theater-meta";
+            const venue = document.createElement("span");
+            venue.textContent = plan.theater;
+            const sep = document.createElement("span");
+            sep.setAttribute("aria-hidden", "true");
+            sep.textContent = "·";
+            const dt = document.createElement("span");
+            dt.className = "theater-datetime";
+            dt.textContent = formatDateTimeDisplay(plan.dateTime);
+            meta.appendChild(venue);
+            meta.appendChild(sep);
+            meta.appendChild(dt);
+
+            card.appendChild(head);
+            card.appendChild(meta);
+
+            if (plan.notes) {
+              const notes = document.createElement("p");
+              notes.className = "movie-notes";
+              notes.textContent = plan.notes;
+              card.appendChild(notes);
+            }
+
+            listEl.appendChild(card);
+          });
+        }
+
+        function renderCurationsMusic() {
+          const tabsEl = document.getElementById("music-list-tabs");
+          const selectEl = document.getElementById("music-list-select");
+          const deleteListBtn = document.getElementById("music-delete-list-btn");
+          const gridEl = document.getElementById("curations-music-grid");
+          if (!tabsEl || !selectEl || !gridEl || !state.curations) return;
+
+          const lists = state.curations.musicLists;
+          const items = state.curations.musicItems;
+          if (
+            activeMusicListId !== "all" &&
+            !lists.some(function (l) {
+              return l.id === activeMusicListId;
+            })
+          ) {
+            activeMusicListId = "all";
+          }
+
+          // Playlist filter tabs
+          tabsEl.innerHTML = "";
+          const allBtn = document.createElement("button");
+          allBtn.type = "button";
+          allBtn.className = "music-list-btn" + (activeMusicListId === "all" ? " active" : "");
+          allBtn.textContent = "All Lists (" + items.length + ")";
+          allBtn.addEventListener("click", function () {
+            activeMusicListId = "all";
+            renderCurationsMusic();
+          });
+          tabsEl.appendChild(allBtn);
+
+          lists.forEach(function (list) {
+            const count = items.filter(function (item) {
+              return item.listId === list.id;
+            }).length;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "music-list-btn" + (activeMusicListId === list.id ? " active" : "");
+            btn.textContent = list.name + " (" + count + ")";
+            btn.addEventListener("click", function () {
+              activeMusicListId = list.id;
+              renderCurationsMusic();
+            });
+            tabsEl.appendChild(btn);
+          });
+
+          if (deleteListBtn) {
+            deleteListBtn.style.display = activeMusicListId !== "all" && lists.length > 1 ? "inline-flex" : "none";
+          }
+
+          // Collection select inside Add Track form
+          const prevSelected = selectEl.value;
+          selectEl.innerHTML = "";
+          lists.forEach(function (list) {
+            const opt = document.createElement("option");
+            opt.value = list.id;
+            opt.textContent = list.name;
+            selectEl.appendChild(opt);
+          });
+          if (activeMusicListId !== "all") {
+            selectEl.value = activeMusicListId;
+          } else if (
+            prevSelected &&
+            lists.some(function (l) {
+              return l.id === prevSelected;
+            })
+          ) {
+            selectEl.value = prevSelected;
+          }
+
+          const listNameMap = {};
+          lists.forEach(function (l) {
+            listNameMap[l.id] = l.name;
+          });
+
+          const visibleItems =
+            activeMusicListId === "all"
+              ? items
+              : items.filter(function (item) {
+                  return item.listId === activeMusicListId;
+                });
+
+          gridEl.innerHTML = "";
+          if (!visibleItems.length) {
+            const empty = document.createElement("div");
+            empty.className = "curations-empty";
+            empty.style.gridColumn = "1 / -1";
+            empty.textContent = "No tracks in this collection yet. Paste a YouTube, Spotify, or SoundCloud link above.";
+            gridEl.appendChild(empty);
+            return;
+          }
+
+          visibleItems.forEach(function (item) {
+            const card = document.createElement("article");
+            card.className = "music-card";
+
+            const frame = document.createElement("div");
+            frame.className = "music-thumb-frame";
+
+            if (item.thumbnailUrl && isSafeExternalUrl(item.thumbnailUrl)) {
+              const img = document.createElement("img");
+              img.className = "music-thumb-img";
+              img.src = item.thumbnailUrl;
+              img.alt = item.title + " cover artwork";
+              img.loading = "lazy";
+              img.referrerPolicy = "no-referrer";
+              const showVinylFallback = function () {
+                frame.innerHTML = "";
+                frame.appendChild(buildVinylFallbackElement(item.platform));
+              };
+              img.addEventListener("error", showVinylFallback);
+              img.addEventListener("load", function () {
+                if (
+                  item.thumbnailUrl.indexOf("img.youtube.com") !== -1 &&
+                  img.naturalWidth === 120 &&
+                  img.naturalHeight === 90
+                ) {
+                  showVinylFallback();
+                }
+              });
+              frame.appendChild(img);
+            } else {
+              frame.appendChild(buildVinylFallbackElement(item.platform));
+            }
+
+            const body = document.createElement("div");
+            body.className = "music-card-body";
+
+            const kicker = document.createElement("div");
+            kicker.className = "music-card-kicker";
+            const plat = document.createElement("span");
+            plat.className = "music-platform-label";
+            plat.textContent = item.platform || "Link";
+            kicker.appendChild(plat);
+
+            if (item.mood) {
+              const sep = document.createElement("span");
+              sep.setAttribute("aria-hidden", "true");
+              sep.textContent = "·";
+              const moodSpan = document.createElement("span");
+              moodSpan.textContent = item.mood;
+              kicker.appendChild(sep);
+              kicker.appendChild(moodSpan);
+            }
+
+            const title = document.createElement("h3");
+            title.className = "music-card-title";
+            title.textContent = item.title;
+
+            const listLabel = document.createElement("div");
+            listLabel.className = "music-card-list-name";
+            listLabel.textContent = "Collection · " + (listNameMap[item.listId] || "General");
+
+            const footer = document.createElement("div");
+            footer.className = "music-card-footer";
+
+            if (isSafeExternalUrl(item.url)) {
+              const link = document.createElement("a");
+              link.className = "music-play-link";
+              link.href = item.url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = "Play / Open";
+              link.setAttribute("aria-label", "Play or open " + item.title + " in a new tab");
+              footer.appendChild(link);
+            }
+
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "btn-ghost";
+            removeBtn.style.fontSize = "11px";
+            removeBtn.style.padding = "4px 8px";
+            removeBtn.textContent = "Remove";
+            removeBtn.setAttribute("aria-label", "Remove track " + item.title);
+            removeBtn.addEventListener("click", function () {
+              state.curations.musicItems = state.curations.musicItems.filter(function (m) {
+                return m.id !== item.id;
+              });
+              persist();
+              renderCurationsMusic();
+              renderCurationsSummary();
+            });
+            footer.appendChild(removeBtn);
+
+            body.appendChild(kicker);
+            body.appendChild(title);
+            body.appendChild(listLabel);
+            body.appendChild(footer);
+
+            card.appendChild(frame);
+            card.appendChild(body);
+            gridEl.appendChild(card);
+          });
+        }
+
+        function renderCurationsHotels() {
+          const gridEl = document.getElementById("curations-hotel-grid");
+          const countEl = document.getElementById("hotel-count-label");
+          if (!gridEl || !state.curations) return;
+
+          const plans = state.curations.hotelPlans;
+          if (countEl) {
+            countEl.textContent = plans.length + (plans.length === 1 ? " stay" : " stays");
+          }
+          gridEl.innerHTML = "";
+          if (!plans.length) {
+            const empty = document.createElement("div");
+            empty.className = "curations-empty";
+            empty.style.gridColumn = "1 / -1";
+            empty.textContent = "No hotel or travel itineraries saved yet.";
+            gridEl.appendChild(empty);
+            return;
+          }
+
+          plans.forEach(function (plan) {
+            const card = document.createElement("article");
+            card.className = "hotel-card";
+
+            const head = document.createElement("div");
+            head.className = "hotel-card-head";
+
+            const titleWrap = document.createElement("div");
+            const nameEl = document.createElement("h3");
+            nameEl.className = "hotel-name";
+            nameEl.textContent = plan.name;
+            titleWrap.appendChild(nameEl);
+            if (plan.location) {
+              const locEl = document.createElement("div");
+              locEl.className = "hotel-location";
+              locEl.textContent = plan.location;
+              titleWrap.appendChild(locEl);
+            }
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-ghost";
+            delBtn.style.fontSize = "11px";
+            delBtn.style.padding = "4px 8px";
+            delBtn.textContent = "Remove";
+            delBtn.setAttribute("aria-label", "Remove hotel plan " + plan.name);
+            delBtn.addEventListener("click", function () {
+              state.curations.hotelPlans = state.curations.hotelPlans.filter(function (h) {
+                return h.id !== plan.id;
+              });
+              persist();
+              renderCurationsHotels();
+              renderCurationsSummary();
+            });
+
+            head.appendChild(titleWrap);
+            head.appendChild(delBtn);
+            card.appendChild(head);
+
+            const meta = document.createElement("div");
+            meta.className = "hotel-meta-strip";
+            const datesEl = document.createElement("span");
+            datesEl.className = "hotel-dates";
+            const nights = calculateStayNightsClient(plan.checkIn, plan.checkOut);
+            if (plan.checkIn && plan.checkOut) {
+              datesEl.textContent =
+                plan.checkIn + " → " + plan.checkOut + (nights ? " · " + nights + (nights === 1 ? " night" : " nights") : "");
+            } else if (plan.checkIn) {
+              datesEl.textContent = "Check-in " + plan.checkIn;
+            } else {
+              datesEl.textContent = "Dates flexible";
+            }
+            const budgetEl = document.createElement("span");
+            budgetEl.className = "hotel-budget";
+            budgetEl.textContent = plan.budget || "Budget TBA";
+            meta.appendChild(datesEl);
+            meta.appendChild(budgetEl);
+            card.appendChild(meta);
+
+            if (plan.notes) {
+              const notesEl = document.createElement("p");
+              notesEl.className = "hotel-notes";
+              notesEl.textContent = plan.notes;
+              card.appendChild(notesEl);
+            }
+
+            // Checklist section
+            const checklist = Array.isArray(plan.checklist) ? plan.checklist : [];
+            const doneCount = checklist.filter(function (c) {
+              return c.done;
+            }).length;
+
+            const checkWrap = document.createElement("div");
+            checkWrap.className = "hotel-checklist-wrap";
+
+            const checkHead = document.createElement("div");
+            checkHead.className = "hotel-checklist-head";
+            const checkLabel = document.createElement("span");
+            checkLabel.className = "micro-label";
+            checkLabel.textContent = "Checklist";
+            const checkCount = document.createElement("span");
+            checkCount.className = "mono";
+            checkCount.style.fontSize = "11px";
+            checkCount.style.color = "var(--text-muted)";
+            checkCount.textContent = doneCount + " / " + checklist.length + " ready";
+            checkHead.appendChild(checkLabel);
+            checkHead.appendChild(checkCount);
+            checkWrap.appendChild(checkHead);
+
+            const ul = document.createElement("ul");
+            ul.className = "hotel-checklist-items";
+            checklist.forEach(function (item) {
+              const li = document.createElement("li");
+              li.className = "hotel-checklist-item";
+
+              const lbl = document.createElement("label");
+              lbl.className = "hotel-checklist-label" + (item.done ? " done" : "");
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.checked = Boolean(item.done);
+              cb.addEventListener("change", function () {
+                item.done = cb.checked;
+                persist();
+                renderCurationsHotels();
+              });
+              const txt = document.createElement("span");
+              txt.textContent = item.text;
+              lbl.appendChild(cb);
+              lbl.appendChild(txt);
+
+              const rm = document.createElement("button");
+              rm.type = "button";
+              rm.className = "btn-ghost";
+              rm.style.padding = "2px 6px";
+              rm.style.fontSize = "11px";
+              rm.textContent = "×";
+              rm.setAttribute("aria-label", "Remove checklist item " + item.text);
+              rm.addEventListener("click", function () {
+                plan.checklist = checklist.filter(function (c) {
+                  return c.id !== item.id;
+                });
+                persist();
+                renderCurationsHotels();
+              });
+
+              li.appendChild(lbl);
+              li.appendChild(rm);
+              ul.appendChild(li);
+            });
+            checkWrap.appendChild(ul);
+
+            const addForm = document.createElement("form");
+            addForm.className = "hotel-checklist-add";
+            const addInput = document.createElement("input");
+            addInput.type = "text";
+            addInput.className = "input";
+            addInput.placeholder = "Add checklist item...";
+            addInput.setAttribute("aria-label", "Add checklist item for " + plan.name);
+            const addBtn = document.createElement("button");
+            addBtn.type = "submit";
+            addBtn.className = "btn";
+            addBtn.style.padding = "6px 10px";
+            addBtn.style.fontSize = "11px";
+            addBtn.textContent = "Add";
+            addForm.appendChild(addInput);
+            addForm.appendChild(addBtn);
+            addForm.addEventListener("submit", function (e) {
+              e.preventDefault();
+              const text = addInput.value.trim();
+              if (!text) return;
+              if (!Array.isArray(plan.checklist)) plan.checklist = [];
+              plan.checklist.push({ id: uid("hc"), text: text, done: false });
+              persist();
+              renderCurationsHotels();
+            });
+            checkWrap.appendChild(addForm);
+
+            card.appendChild(checkWrap);
+            gridEl.appendChild(card);
+          });
+        }
+
+        function renderCurations() {
+          renderCurationsSummary();
+          renderCurationsMovies();
+          renderCurationsTheaters();
+          renderCurationsMusic();
+          renderCurationsHotels();
+        }
+
+        function summarizeCurationsClient() {
+          const c = state.curations || {
+            movies: [],
+            theaterPlans: [],
+            musicLists: [],
+            musicItems: [],
+            hotelPlans: [],
+          };
+          const movies = Array.isArray(c.movies) ? c.movies : [];
+          const lists = Array.isArray(c.musicLists) ? c.musicLists : [];
+          const items = Array.isArray(c.musicItems) ? c.musicItems : [];
+          return {
+            watchlist: movies
+              .filter(function (m) {
+                return m.status === "watchlist";
+              })
+              .slice(0, 12)
+              .map(function (m) {
+                return { title: m.title, rating: m.rating || 0, notes: m.notes || "" };
+              }),
+            watchedMovies: movies
+              .filter(function (m) {
+                return m.status === "watched";
+              })
+              .slice(0, 12)
+              .map(function (m) {
+                return { title: m.title, rating: m.rating || 0, notes: m.notes || "" };
+              }),
+            theaterPlans: (Array.isArray(c.theaterPlans) ? c.theaterPlans : []).slice(0, 8).map(function (t) {
+              return { movie: t.movie, theater: t.theater, dateTime: t.dateTime, notes: t.notes || "" };
+            }),
+            musicLists: lists.slice(0, 10).map(function (list) {
+              return {
+                name: list.name,
+                tracks: items
+                  .filter(function (it) {
+                    return it.listId === list.id;
+                  })
+                  .slice(0, 10)
+                  .map(function (it) {
+                    return { title: it.title, mood: it.mood, platform: it.platform };
+                  }),
+              };
+            }),
+            hotelPlans: (Array.isArray(c.hotelPlans) ? c.hotelPlans : []).slice(0, 8).map(function (h) {
+              const list = Array.isArray(h.checklist) ? h.checklist : [];
+              const done = list.filter(function (x) {
+                return x.done;
+              }).length;
+              return {
+                name: h.name,
+                location: h.location,
+                checkIn: h.checkIn,
+                checkOut: h.checkOut,
+                budget: h.budget,
+                notes: h.notes || "",
+                checklistProgress: done + "/" + list.length,
+              };
+            }),
+          };
+        }
+
+        function bindCurationsEvents() {
+          document.querySelectorAll("[data-curation-tab]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              switchCurationTab(btn.dataset.curationTab);
+            });
+          });
+
+          document.querySelectorAll("[data-movie-filter]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              activeMovieFilter = btn.dataset.movieFilter;
+              renderCurationsMovies();
+            });
+          });
+
+          // Add Movie
+          document.getElementById("movie-add-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const titleEl = document.getElementById("movie-title-input");
+            const statusEl = document.getElementById("movie-status-select");
+            const ratingEl = document.getElementById("movie-rating-select");
+            const notesEl = document.getElementById("movie-notes-input");
+            const fb = document.getElementById("movie-form-feedback");
+
+            const title = titleEl.value.trim();
+            if (!title) {
+              fb.textContent = "Enter a film title first.";
+              fb.className = "curations-feedback error";
+              titleEl.focus();
+              return;
+            }
+            state.curations.movies.unshift({
+              id: uid("mv"),
+              title: title,
+              status: statusEl.value === "watched" ? "watched" : "watchlist",
+              rating: Math.max(0, Math.min(5, parseInt(ratingEl.value, 10) || 0)),
+              notes: notesEl.value.trim(),
+            });
+            persist();
+            titleEl.value = "";
+            notesEl.value = "";
+            ratingEl.value = "0";
+            fb.textContent = "Added to Film Archive.";
+            fb.className = "curations-feedback accent";
+            renderCurationsMovies();
+            renderCurationsSummary();
+          });
+
+          // Add Theater Plan
+          document.getElementById("theater-add-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const movieEl = document.getElementById("theater-movie-input");
+            const theaterEl = document.getElementById("theater-name-input");
+            const dtEl = document.getElementById("theater-datetime-input");
+            const notesEl = document.getElementById("theater-notes-input");
+            const fb = document.getElementById("theater-form-feedback");
+
+            const movie = movieEl.value.trim();
+            const theater = theaterEl.value.trim();
+            if (!movie || !theater) {
+              fb.textContent = "Both movie and theater name are required.";
+              fb.className = "curations-feedback error";
+              if (!movie) movieEl.focus();
+              else theaterEl.focus();
+              return;
+            }
+            state.curations.theaterPlans.unshift({
+              id: uid("th"),
+              movie: movie,
+              theater: theater,
+              dateTime: dtEl.value,
+              notes: notesEl.value.trim(),
+            });
+            persist();
+            movieEl.value = "";
+            theaterEl.value = "";
+            dtEl.value = "";
+            notesEl.value = "";
+            fb.textContent = "Theater trip scheduled.";
+            fb.className = "curations-feedback accent";
+            renderCurationsTheaters();
+          });
+
+          // Create Music List
+          document.getElementById("music-new-list-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const input = document.getElementById("music-new-list-input");
+            const name = input.value.trim();
+            if (!name) return;
+            const existing = state.curations.musicLists.find(function (l) {
+              return l.name.toLowerCase() === name.toLowerCase();
+            });
+            if (existing) {
+              activeMusicListId = existing.id;
+              input.value = "";
+              renderCurationsMusic();
+              return;
+            }
+            const newList = { id: uid("ml"), name: name };
+            state.curations.musicLists.push(newList);
+            activeMusicListId = newList.id;
+            input.value = "";
+            persist();
+            renderCurationsMusic();
+          });
+
+          // Delete Selected Music List
+          document.getElementById("music-delete-list-btn").addEventListener("click", function () {
+            if (activeMusicListId === "all" || state.curations.musicLists.length <= 1) return;
+            const removeId = activeMusicListId;
+            state.curations.musicLists = state.curations.musicLists.filter(function (l) {
+              return l.id !== removeId;
+            });
+            const fallbackId = state.curations.musicLists[0].id;
+            state.curations.musicItems.forEach(function (item) {
+              if (item.listId === removeId) item.listId = fallbackId;
+            });
+            activeMusicListId = "all";
+            persist();
+            renderCurationsMusic();
+          });
+
+          // Live URL inspection on blur for YouTube / Spotify oEmbed preview
+          document.getElementById("music-url-input").addEventListener("blur", async function () {
+            const urlEl = document.getElementById("music-url-input");
+            const titleEl = document.getElementById("music-title-input");
+            const fb = document.getElementById("music-form-feedback");
+            const raw = urlEl.value.trim();
+            if (!raw) return;
+
+            const parsed = parseMusicLinkClient(raw);
+            if (!parsed.valid) {
+              fb.textContent = parsed.error;
+              fb.className = "curations-feedback error";
+              return;
+            }
+            if (parsed.thumbnailUrl) {
+              fb.textContent = parsed.platform + " artwork detected automatically.";
+              fb.className = "curations-feedback accent";
+              return;
+            }
+            if (parsed.needsSpotifyOembed) {
+              fb.textContent = "Fetching Spotify artwork and title...";
+              fb.className = "curations-feedback";
+              const meta = await fetchSpotifyOembedClient(parsed.url);
+              if (meta) {
+                if (!titleEl.value.trim() && meta.title) {
+                  titleEl.value = meta.title;
+                }
+                fb.textContent = meta.thumbnailUrl
+                  ? "Spotify artwork ready" + (meta.title ? " — " + meta.title : "") + "."
+                  : "Spotify link verified (using minimalist vinyl cover).";
+                fb.className = "curations-feedback accent";
+              } else {
+                fb.textContent = "Spotify link verified (minimalist vinyl cover ready).";
+                fb.className = "curations-feedback";
+              }
+              return;
+            }
+            fb.textContent = parsed.platform + " link verified (minimalist vinyl cover ready).";
+            fb.className = "curations-feedback";
+          });
+
+          // Add Music Item (requires valid URL)
+          document.getElementById("music-add-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const urlEl = document.getElementById("music-url-input");
+            const titleEl = document.getElementById("music-title-input");
+            const listEl = document.getElementById("music-list-select");
+            const moodEl = document.getElementById("music-mood-input");
+            const submitBtn = document.getElementById("music-add-submit");
+            const fb = document.getElementById("music-form-feedback");
+
+            const parsed = parseMusicLinkClient(urlEl.value);
+            if (!parsed.valid) {
+              fb.textContent = parsed.error;
+              fb.className = "curations-feedback error";
+              urlEl.focus();
+              return;
+            }
+
+            let resolvedThumb = parsed.thumbnailUrl;
+            let resolvedTitle = titleEl.value.trim();
+
+            if (parsed.needsSpotifyOembed) {
+              submitBtn.disabled = true;
+              fb.textContent = "Fetching Spotify artwork...";
+              fb.className = "curations-feedback";
+              try {
+                const meta = await fetchSpotifyOembedClient(parsed.url);
+                if (meta) {
+                  if (meta.thumbnailUrl) resolvedThumb = meta.thumbnailUrl;
+                  if (!resolvedTitle && meta.title) resolvedTitle = meta.title;
+                }
+              } finally {
+                submitBtn.disabled = false;
+              }
+            }
+
+            if (!resolvedTitle) {
+              resolvedTitle = parsed.fallbackTitle;
+            }
+
+            const targetListId =
+              listEl.value || (state.curations.musicLists[0] && state.curations.musicLists[0].id) || "ml_focus";
+
+            state.curations.musicItems.unshift({
+              id: uid("mu"),
+              listId: targetListId,
+              title: resolvedTitle,
+              url: parsed.url,
+              thumbnailUrl: resolvedThumb || "",
+              mood: moodEl.value.trim() || "Curated",
+              platform: parsed.platform,
+            });
+            persist();
+            urlEl.value = "";
+            titleEl.value = "";
+            moodEl.value = "";
+            fb.textContent = resolvedThumb
+              ? "Track added with automatic " + parsed.platform + " artwork."
+              : "Track added with minimalist vinyl artwork.";
+            fb.className = "curations-feedback accent";
+            renderCurationsMusic();
+            renderCurationsSummary();
+          });
+
+          // Add Hotel / Travel Plan
+          document.getElementById("hotel-add-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nameEl = document.getElementById("hotel-name-input");
+            const locEl = document.getElementById("hotel-location-input");
+            const inEl = document.getElementById("hotel-checkin-input");
+            const outEl = document.getElementById("hotel-checkout-input");
+            const budgetEl = document.getElementById("hotel-budget-input");
+            const notesEl = document.getElementById("hotel-notes-input");
+            const checkEl = document.getElementById("hotel-checklist-input");
+            const fb = document.getElementById("hotel-form-feedback");
+
+            const name = nameEl.value.trim();
+            if (!name) {
+              fb.textContent = "Enter a hotel or destination name.";
+              fb.className = "curations-feedback error";
+              nameEl.focus();
+              return;
+            }
+            const checklist = checkEl.value
+              .split(",")
+              .map(function (s) {
+                return s.trim();
+              })
+              .filter(Boolean)
+              .map(function (text) {
+                return { id: uid("hc"), text: text, done: false };
+              });
+
+            state.curations.hotelPlans.unshift({
+              id: uid("ht"),
+              name: name,
+              location: locEl.value.trim(),
+              checkIn: inEl.value,
+              checkOut: outEl.value,
+              budget: budgetEl.value.trim(),
+              notes: notesEl.value.trim(),
+              checklist: checklist,
+            });
+            persist();
+            nameEl.value = "";
+            locEl.value = "";
+            inEl.value = "";
+            outEl.value = "";
+            budgetEl.value = "";
+            notesEl.value = "";
+            checkEl.value = "";
+            fb.textContent = "Stay added to Travel Plans.";
+            fb.className = "curations-feedback accent";
+            renderCurationsHotels();
+            renderCurationsSummary();
+          });
         }
 
         /* -------------------------------------------------------------------
@@ -8464,6 +10770,8 @@
             renderConciergeKnowledge();
             document.getElementById("concierge-knowledge-status").textContent = "Cleared — using built-in Meridian Guide";
           });
+
+          bindCurationsEvents();
         }
 
         /* -------------------------------------------------------------------
@@ -8779,6 +11087,7 @@
             recentExpenses: state.expenses.slice(0, 8),
             recentJournal: state.journal.slice(0, 5),
             scratchpadExcerpt: (state.scratchpad || "").slice(0, 1800),
+            curations: summarizeCurationsClient(),
           };
         }
 
@@ -8829,6 +11138,7 @@
           { id: "view:vault", label: "Local-First Vault", group: "Navigate", hint: "04", keywords: "snippets calculator converter units code notes" },
           { id: "view:ledger", label: "Ledger & Journal", group: "Navigate", hint: "05", keywords: "expenses spending money budget one line journal" },
           { id: "view:gym", label: "Mind Gym", group: "Navigate", hint: "06", keywords: "games spatial matrix sequence arithmetic schulte brain" },
+          { id: "view:curations", label: "Curations", group: "Navigate", hint: "07", keywords: "curations cinema movies theaters music playlists youtube spotify hotels travel stays" },
           { id: "theme:noir", label: "Obsidian Noir Theme", group: "Appearance", hint: "Dark", keywords: "theme obsidian dark black gold" },
           { id: "theme:parchment", label: "Warm Parchment Theme", group: "Appearance", hint: "Light", keywords: "theme parchment light paper bronze" },
           { id: "theme:celebration", label: "Celebration Gala Theme", group: "Appearance", hint: "Edition", keywords: "theme celebration burgundy champagne foil offer" },
@@ -9020,7 +11330,7 @@
             '2) {"action":"add_priority","text":"concise priority","slot":1|2|3 optional,"message":"short confirmation"}\n' +
             '3) {"action":"add_journal","text":"single sentence under 220 chars","message":"short confirmation"}\n' +
             '4) {"action":"append_scratchpad","text":"note to append","message":"short confirmation"}\n' +
-            '5) {"action":"switch_view","view":"home|atelier|rituals|vault|ledger|gym","message":"short confirmation"}\n' +
+            '5) {"action":"switch_view","view":"home|atelier|rituals|vault|ledger|gym|curations","message":"short confirmation"}\n' +
             '6) {"action":"set_theme","theme":"noir|parchment|celebration","message":"short confirmation"}\n' +
             '7) {"action":"answer","message":"concise 1-2 sentence reply"}\n' +
             "User command: " + commandText;

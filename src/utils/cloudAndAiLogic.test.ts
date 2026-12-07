@@ -213,6 +213,7 @@ test('buildMeridianSystemInstruction grounds both modes on Meridian features and
   assert.match(deepInstruction, /04 Local Vault/);
   assert.match(deepInstruction, /05 Ledger & Journal/);
   assert.match(deepInstruction, /06 Mind Gym/);
+  assert.match(deepInstruction, /07 Curations/);
   assert.match(deepInstruction, /Obsidian Noir/);
   assert.match(deepInstruction, /Warm Parchment/);
   assert.match(deepInstruction, /Celebration Gala/);
@@ -225,8 +226,12 @@ test('buildMeridianSystemInstruction grounds both modes on Meridian features and
   assert.match(fastInstruction, /ONLY valid raw JSON/);
   assert.match(fastInstruction, /home \(Command Center\)/);
   assert.match(fastInstruction, /atelier \(Focus & Study Atelier\)/);
+  assert.match(fastInstruction, /curations \(Curations\)/);
   assert.match(fastInstruction, /OWNER-PROVIDED WEBSITE FACTS/);
   assert.match(fastInstruction, /Owner: Pranta\.\nSupport email: hello@meridian\.studio/);
+
+  const navCurations = parseQuickCommandResponse('{"action":"switch_view","view":"curations"}');
+  assert.deepEqual(navCurations, { action: 'switch_view', view: 'curations', message: undefined });
 
   const oversized = 'A'.repeat(MAX_CUSTOM_KNOWLEDGE_CHARS + 500);
   const sanitized = sanitizeCustomKnowledge(oversized);

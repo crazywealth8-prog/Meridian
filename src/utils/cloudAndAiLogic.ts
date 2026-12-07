@@ -1,3 +1,5 @@
+import { summarizeCurationsForContext, type CurationsState } from './curationsLogic';
+
 export const ALLOWED_EXPENSE_CATEGORIES = [
   'Dining',
   'Coffee',
@@ -16,7 +18,7 @@ export type QuickCommandAction =
   | { action: 'add_priority'; text: string; slot?: number; message?: string }
   | { action: 'add_journal'; text: string; message?: string }
   | { action: 'append_scratchpad'; text: string; message?: string }
-  | { action: 'switch_view'; view: 'home' | 'focus' | 'rituals' | 'vault' | 'ledger' | 'gym'; message?: string }
+  | { action: 'switch_view'; view: 'home' | 'focus' | 'rituals' | 'vault' | 'ledger' | 'gym' | 'curations'; message?: string }
   | { action: 'set_theme'; theme: 'noir' | 'parchment' | 'celebration'; message?: string }
   | { action: 'answer'; message: string };
 
@@ -112,10 +114,10 @@ export function parseQuickCommandResponse(rawReply: string): QuickCommandAction 
 
   if (action === 'switch_view') {
     const view = typeof parsed.view === 'string' ? parsed.view.trim() : '';
-    if (['home', 'focus', 'rituals', 'vault', 'ledger', 'gym'].includes(view)) {
+    if (['home', 'focus', 'rituals', 'vault', 'ledger', 'gym', 'curations'].includes(view)) {
       return {
         action: 'switch_view',
-        view: view as 'home' | 'focus' | 'rituals' | 'vault' | 'ledger' | 'gym',
+        view: view as 'home' | 'focus' | 'rituals' | 'vault' | 'ledger' | 'gym' | 'curations',
         message,
       };
     }
@@ -145,6 +147,7 @@ export interface WorkspaceStateLike {
   };
   expenses?: Array<{ amount: number; category: string; date: string }>;
   journal?: Array<{ date: string; text: string }>;
+  curations?: CurationsState;
 }
 
 export function buildWorkspaceContext(state: WorkspaceStateLike, todayKey: string) {
@@ -171,6 +174,7 @@ export function buildWorkspaceContext(state: WorkspaceStateLike, todayKey: strin
   const recentJournal = (state.journal || []).slice(0, 5);
   const recentExpenses = (state.expenses || []).slice(0, 8);
   const scratchpadExcerpt = (state.scratchpad || '').slice(0, 1800);
+  const curations = summarizeCurationsForContext(state.curations);
 
   return {
     today: todayKey,
@@ -188,6 +192,7 @@ export function buildWorkspaceContext(state: WorkspaceStateLike, todayKey: strin
     recentExpenses,
     recentJournal,
     scratchpadExcerpt,
+    curations,
   };
 }
 

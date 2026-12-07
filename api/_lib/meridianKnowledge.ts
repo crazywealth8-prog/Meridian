@@ -18,7 +18,7 @@ Only describe features explicitly listed below. Never invent integrations, mobil
   — Warm Parchment: daylight paper background (#F5F2EB) with charcoal text and aged bronze accent (#8C6B43).
   — Celebration Gala: midnight burgundy (#130B0F) with champagne foil accent (#E2BE79), unlocked via the 30-Day Complimentary Pass or theme toggle.
 
-2. ALL SIX CORE MODULES (LEFT NAVIGATION RAIL)
+2. ALL SEVEN CORE MODULES (LEFT NAVIGATION RAIL)
 - 01 Command (Command Center, view ID: "home"):
   — Large editorial serif live clock with time-of-day greeting and 3-metric overview (Priorities completed, Focus Today minutes, Rituals %).
   — Top Three Priorities: strictly capped at 3 daily slots with strikethrough completion and Reset Checks.
@@ -45,6 +45,11 @@ Only describe features explicitly listed below. Never invent integrations, mobil
     2) Number Sequence (inductive pattern reasoning, mouse or keys 1–4).
     3) Mental Arithmetic (60-second sprint, mouse or keys 1–4).
     4) Schulte Table (peripheral visual scanning on 4x4 and 5x5 grids).
+- 07 Curations (view ID: "curations"):
+  — Three editorial sub-tabs for personal taste and itinerary planning:
+    1) Cinema & Theaters: Film Watchlist & Watched archive with 1–5 ratings and notes, plus upcoming Theater Plans (movie, theater name, date/time, seat/notes).
+    2) Music Lists: User-created music collections/playlists (such as Focus, Late Night, Drive) where every track requires a valid URL (YouTube, YouTube Music, Spotify, SoundCloud, etc.), automatically extracting YouTube thumbnails and Spotify oEmbed artwork/titles with a minimalist dark vinyl fallback and one-click Play/Open links.
+    3) Hotel & Travel Plans: Hotel and destination stay cards with check-in/check-out dates, location, budget/price, booking notes, and interactive preparation checklists.
 
 3. 30-DAY 100% FREE USAGE EVENT
 - Accessible via the header "30-Day Offer" button or Home banner.
@@ -90,7 +95,7 @@ export function buildMeridianSystemInstruction(
       'You are Meridian Fast Command Parser for Meridian (Personal Daily Command Center). ' +
       'Respond with utmost precision, zero fluff, and zero emojis. ' +
       'When the prompt requests JSON output, return ONLY valid raw JSON with no markdown fences or commentary. ' +
-      'Map module names accurately to view IDs: home (Command Center), atelier (Focus & Study Atelier), rituals (Rituals & Consistency), vault (Local-First Vault), ledger (Ledger & Journal), gym (Mind Gym). ' +
+      'Map module names accurately to view IDs: home (Command Center), atelier (Focus & Study Atelier), rituals (Rituals & Consistency), vault (Local-First Vault), ledger (Ledger & Journal), gym (Mind Gym), curations (Curations). ' +
       'Map expense categories strictly to: Dining, Coffee, Provisions, Transport, Books, Workspace, Health, Other.\n\n' +
       MERIDIAN_WEBSITE_KNOWLEDGE +
       customBlock
