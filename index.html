@@ -2929,6 +2929,35 @@
         align-items: stretch;
       }
 
+      .concierge-knowledge {
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        background: var(--bg);
+      }
+
+      .concierge-knowledge > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 14px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .concierge-knowledge > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .concierge-knowledge-body {
+        padding: 0 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-top: 1px solid var(--border);
+      }
+
       /* Cloud Sync Modal */
       .sync-meta-grid {
         display: grid;
@@ -4417,6 +4446,41 @@
 
         <div id="concierge-error" class="field-error" role="alert"></div>
 
+        <details id="concierge-knowledge-panel" class="concierge-knowledge">
+          <summary>
+            <span class="micro-label">Website Knowledge &amp; AI Training</span>
+            <span id="concierge-knowledge-badge" class="mono" style="font-size: 10px; color: var(--accent)">
+              MERIDIAN GUIDE ACTIVE
+            </span>
+          </summary>
+          <div class="concierge-knowledge-body">
+            <p style="font-size: 12px; color: var(--text-muted); margin: 10px 0 0; line-height: 1.5">
+              Both Gemini and Groq are pre-trained on Meridian's 6 modules, 3 themes, 30-day offer, shortcuts, and Neon sync. Add extra facts, brand details, or custom FAQ rules below.
+            </p>
+            <label for="concierge-knowledge-input" class="sr-only">Custom website facts and AI instructions</label>
+            <textarea
+              id="concierge-knowledge-input"
+              class="textarea"
+              rows="4"
+              maxlength="4000"
+              placeholder="Example: Owner is Pranta. Built for daily study and focus. Recommend Focus Atelier + Warm Brown Noise for exam prep."
+            ></textarea>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <span id="concierge-knowledge-status" class="mono" style="font-size: 10.5px; color: var(--text-muted)">
+                Synced with workspace
+              </span>
+              <div style="display: flex; gap: 8px">
+                <button id="concierge-knowledge-clear" class="btn btn-ghost" type="button" style="padding: 5px 10px; font-size: 11.5px">
+                  Clear
+                </button>
+                <button id="concierge-knowledge-save" class="btn btn-primary" type="button" style="padding: 5px 12px; font-size: 11.5px">
+                  Save Facts
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+
         <div class="concierge-chat-section">
           <div class="section-head" style="margin-bottom: 0">
             <span class="micro-label">Ask Concierge</span>
@@ -4729,6 +4793,7 @@
               passCode: "",
               bannerDismissed: false,
             },
+            aiKnowledge: "",
           };
         }
 
@@ -4796,6 +4861,10 @@
               ? parsed.gym.drillsByDate
               : {};
           merged.offerEvent = Object.assign({}, def.offerEvent, (parsed && parsed.offerEvent) || {});
+          merged.aiKnowledge =
+            parsed && typeof parsed.aiKnowledge === "string"
+              ? parsed.aiKnowledge.slice(0, 4000)
+              : "";
           return merged;
         }
 
@@ -6663,6 +6732,7 @@
           renderCalcHistory();
           renderLedgerAndJournal();
           renderGymMeta();
+          renderConciergeKnowledge();
         }
 
         /* -------------------------------------------------------------------
@@ -8378,6 +8448,22 @@
             input.value = "";
             runConciergeAsk(question);
           });
+          document.getElementById("concierge-knowledge-save").addEventListener("click", function () {
+            const val = document.getElementById("concierge-knowledge-input").value.trim().slice(0, 4000);
+            state.aiKnowledge = val;
+            persist();
+            renderConciergeKnowledge();
+            document.getElementById("concierge-knowledge-status").textContent = val
+              ? "Saved (" + val.length + " chars) — active for Gemini & Groq"
+              : "Using built-in Meridian Guide";
+          });
+          document.getElementById("concierge-knowledge-clear").addEventListener("click", function () {
+            state.aiKnowledge = "";
+            document.getElementById("concierge-knowledge-input").value = "";
+            persist();
+            renderConciergeKnowledge();
+            document.getElementById("concierge-knowledge-status").textContent = "Cleared — using built-in Meridian Guide";
+          });
         }
 
         /* -------------------------------------------------------------------
@@ -8714,6 +8800,7 @@
               mode: mode,
               prompt: prompt,
               context: context || undefined,
+              customKnowledge: (state.aiKnowledge || "").trim() || undefined,
             }),
           });
           const data = await res.json().catch(function () { return {}; });
@@ -9023,12 +9110,25 @@
         /* -------------------------------------------------------------------
            AI CONCIERGE SLIDE-OVER DRAWER (DEEP MODE: GEMINI → GROQ)
            ------------------------------------------------------------------- */
+        function renderConciergeKnowledge() {
+          const input = document.getElementById("concierge-knowledge-input");
+          const badge = document.getElementById("concierge-knowledge-badge");
+          const val = (state.aiKnowledge || "").trim();
+          if (input && document.activeElement !== input) {
+            input.value = val;
+          }
+          if (badge) {
+            badge.textContent = val ? "GUIDE + CUSTOM FACTS" : "MERIDIAN GUIDE ACTIVE";
+          }
+        }
+
         function setConciergeDrawer(open) {
           document.getElementById("concierge-backdrop").classList.toggle("open", open);
           const drawer = document.getElementById("concierge-drawer");
           drawer.classList.toggle("open", open);
           drawer.setAttribute("aria-hidden", open ? "false" : "true");
           if (open) {
+            renderConciergeKnowledge();
             setConciergeError("");
             setTimeout(function () {
               document.getElementById("concierge-chat-input").focus();

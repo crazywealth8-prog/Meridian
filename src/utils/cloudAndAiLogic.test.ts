@@ -12,6 +12,11 @@ import {
   parsePasscodeEntries,
   verifyPasscodeHeader,
 } from '../../api/_lib/auth.ts';
+import {
+  buildMeridianSystemInstruction,
+  MAX_CUSTOM_KNOWLEDGE_CHARS,
+  sanitizeCustomKnowledge,
+} from '../../api/_lib/meridianKnowledge.ts';
 import { handleSyncRequest } from '../../api/_lib/syncCore.ts';
 
 test('parseQuickCommandResponse parses raw and fenced JSON actions cleanly', () => {
@@ -199,3 +204,34 @@ test('handleSyncRequest returns isolated userId per authenticated passcode and r
     else process.env.DATABASE_URL = prevDb;
   }
 });
+
+test('buildMeridianSystemInstruction grounds both modes on Meridian features and bounds custom owner facts', () => {
+  const deepInstruction = buildMeridianSystemInstruction('deep');
+  assert.match(deepInstruction, /01 Command/);
+  assert.match(deepInstruction, /02 Focus Atelier/);
+  assert.match(deepInstruction, /03 Rituals/);
+  assert.match(deepInstruction, /04 Local Vault/);
+  assert.match(deepInstruction, /05 Ledger & Journal/);
+  assert.match(deepInstruction, /06 Mind Gym/);
+  assert.match(deepInstruction, /Obsidian Noir/);
+  assert.match(deepInstruction, /Warm Parchment/);
+  assert.match(deepInstruction, /Celebration Gala/);
+  assert.match(deepInstruction, /30-DAY 100% FREE USAGE EVENT/);
+  assert.match(deepInstruction, /Neon Serverless Postgres/);
+  assert.match(deepInstruction, /Never invent integrations/);
+  assert.doesNotMatch(deepInstruction, /OWNER-PROVIDED WEBSITE FACTS/);
+
+  const fastInstruction = buildMeridianSystemInstruction('fast', '  Owner: Pranta.\r\nSupport email: hello@meridian.studio  ');
+  assert.match(fastInstruction, /ONLY valid raw JSON/);
+  assert.match(fastInstruction, /home \(Command Center\)/);
+  assert.match(fastInstruction, /atelier \(Focus & Study Atelier\)/);
+  assert.match(fastInstruction, /OWNER-PROVIDED WEBSITE FACTS/);
+  assert.match(fastInstruction, /Owner: Pranta\.\nSupport email: hello@meridian\.studio/);
+
+  const oversized = 'A'.repeat(MAX_CUSTOM_KNOWLEDGE_CHARS + 500);
+  const sanitized = sanitizeCustomKnowledge(oversized);
+  assert.equal(sanitized.length, MAX_CUSTOM_KNOWLEDGE_CHARS);
+  assert.equal(sanitizeCustomKnowledge(null), '');
+  assert.equal(sanitizeCustomKnowledge(12345), '');
+});
+

@@ -1,5 +1,9 @@
 import { GoogleGenAI } from '@google/genai';
 import { verifyPasscodeHeader } from './auth.ts';
+import {
+  buildMeridianSystemInstruction,
+  sanitizeCustomKnowledge,
+} from './meridianKnowledge.ts';
 import type { HttpLikeRequest, HttpLikeResponse } from './syncCore.ts';
 
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
@@ -29,19 +33,8 @@ function parseBody(raw: unknown): Record<string, unknown> | null {
   return null;
 }
 
-function buildSystemInstruction(mode: AiMode): string {
-  if (mode === 'fast') {
-    return (
-      'You are Meridian Fast Command Parser for a quiet-luxury personal daily command center. ' +
-      'Respond with utmost precision, zero fluff, and zero emojis. ' +
-      'When the prompt requests JSON output, return ONLY valid raw JSON with no markdown fences or commentary.'
-    );
-  }
-  return (
-    'You are Meridian Concierge, a refined editorial executive assistant for a quiet-luxury personal daily command center. ' +
-    'Write with Swiss architectural restraint: concise, lucid, structured, and warm without filler, hype, or emojis. ' +
-    'Use plain text or clean typographic dashes (—) instead of ornate markdown or emojis.'
-  );
+function buildSystemInstruction(mode: AiMode, customKnowledge?: string): string {
+  return buildMeridianSystemInstruction(mode, customKnowledge);
 }
 
 function composeUserPrompt(prompt: string, context?: unknown): string {
@@ -62,7 +55,11 @@ function composeUserPrompt(prompt: string, context?: unknown): string {
   return `Workspace Context (JSON):\n${bounded}\n\nRequest:\n${prompt}`;
 }
 
-async function callGemini(mode: AiMode, userContent: string): Promise<string> {
+async function callGemini(
+  mode: AiMode,
+  userContent: string,
+  customKnowledge?: string
+): Promise<string> {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw new Error('GEMINI_API_KEY is not configured.');
@@ -79,7 +76,7 @@ async function callGemini(mode: AiMode, userContent: string): Promise<string> {
     model: GEMINI_MODEL,
     contents: userContent,
     config: {
-      systemInstruction: buildSystemInstruction(mode),
+      systemInstruction: buildSystemInstruction(mode, customKnowledge),
     },
   });
   const text = (response.text || '').trim();
@@ -89,7 +86,11 @@ async function callGemini(mode: AiMode, userContent: string): Promise<string> {
   return text;
 }
 
-async function callGroq(mode: AiMode, userContent: string): Promise<string> {
+async function callGroq(
+  mode: AiMode,
+  userContent: string,
+  customKnowledge?: string
+): Promise<string> {
   const apiKey = (process.env.GROQ_API_KEY || '').trim();
   if (!apiKey || apiKey === 'MY_GROQ_API_KEY') {
     throw new Error('GROQ_API_KEY is not configured.');
@@ -103,7 +104,7 @@ async function callGroq(mode: AiMode, userContent: string): Promise<string> {
     body: JSON.stringify({
       model: GROQ_MODEL,
       messages: [
-        { role: 'system', content: buildSystemInstruction(mode) },
+        { role: 'system', content: buildSystemInstruction(mode, customKnowledge) },
         { role: 'user', content: userContent },
       ],
       temperature: mode === 'fast' ? 0.15 : 0.45,
@@ -162,6 +163,7 @@ export async function handleAiRequest(req: HttpLikeRequest, res: HttpLikeRespons
     });
   }
 
+  const customKnowledge = sanitizeCustomKnowledge(body.customKnowledge);
   const userContent = composeUserPrompt(prompt, body.context);
 
   const order: AiEngine[] = mode === 'deep' ? ['gemini', 'groq'] : ['groq', 'gemini'];
@@ -171,8 +173,8 @@ export async function handleAiRequest(req: HttpLikeRequest, res: HttpLikeRespons
     try {
       const reply =
         engine === 'gemini'
-          ? await callGemini(mode, userContent)
-          : await callGroq(mode, userContent);
+          ? await callGemini(mode, userContent, customKnowledge)
+          : await callGroq(mode, userContent, customKnowledge);
       return res.status(200).json({ reply, engine, userId: auth.userId });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Upstream AI engine error';
