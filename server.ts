@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import syncHandler from './api/sync.ts';
 import aiHandler from './api/ai.ts';
+import leaderboardHandler from './api/leaderboard.ts';
 import type { HttpLikeRequest, HttpLikeResponse } from './api/_lib/syncCore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -23,6 +24,10 @@ async function startServer() {
 
   app.all('/api/ai', async (req, res) => {
     await aiHandler(req as unknown as HttpLikeRequest, res as unknown as HttpLikeResponse);
+  });
+
+  app.all('/api/leaderboard', async (req, res) => {
+    await leaderboardHandler(req as unknown as HttpLikeRequest, res as unknown as HttpLikeResponse);
   });
 
   if (!isProduction) {

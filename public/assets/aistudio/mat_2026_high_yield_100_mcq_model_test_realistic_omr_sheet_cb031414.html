@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এমবিবিএস ভর্তি পরীক্ষা ২০২৫-২৬ | ১০০ নম্বরের হাই-ইয়েল্ড মডেল টেস্ট ও OMR শীট</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri, Noto Serif Bengali, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --paper-bg: #f7f6f1;
+            --omr-crimson: #b91c4b;
+            --omr-crimson-light: #fdf2f5;
+            --omr-crimson-border: #e5a3b5;
+            --ink-black: #18181b;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #ebe9e1;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        .font-serif-bn {
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Authentic Exam Paper Styling */
+        .exam-paper {
+            background-color: var(--paper-bg);
+            background-image: radial-gradient(#dcd9ce 0.6px, transparent 0.6px);
+            background-size: 18px 18px;
+        }
+
+        /* DGME OMR Sheet Styling */
+        .omr-sheet-card {
+            background-color: #ffffff;
+            border: 2.5px solid var(--omr-crimson);
+            position: relative;
+            box-shadow: 0 8px 25px rgba(185, 28, 75, 0.12);
+        }
+
+        /* Black Optical Timing Marks along left and right edges */
+        .timing-marks-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 0;
+            width: 10px;
+            flex-shrink: 0;
+        }
+
+        .timing-mark {
+            width: 8px;
+            height: 4px;
+            background-color: #111111;
+            margin: 4px auto;
+        }
+
+        /* OMR Bubble Styling & Ballpoint Pen Ink Animation */
+        .omr-bubble {
+            width: 21px;
+            height: 21px;
+            border-radius: 9999px;
+            border: 1.5px solid var(--omr-crimson);
+            color: var(--omr-crimson);
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.1s ease, border-color 0.15s ease;
+            user-select: none;
+            background: #ffffff;
+        }
+
+        .omr-bubble:hover {
+            transform: scale(1.12);
+            background-color: #fce7ef;
+        }
+
+        .omr-bubble.filled {
+            background-color: var(--ink-black);
+            border-color: var(--ink-black);
+            color: transparent;
+            box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.9);
+            animation: inkFill 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Subtle glossy ballpoint pen texture inside filled bubble */
+        .omr-bubble.filled::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #3f3f46 0%, #111111 65%, #000000 100%);
+        }
+
+        @keyframes inkFill {
+            0% {
+                transform: scale(0.75);
+                background-color: #52525b;
+            }
+            60% {
+                transform: scale(1.12);
+            }
+            100% {
+                transform: scale(1);
+                background-color: var(--ink-black);
+            }
+        }
+
+        /* Evaluated OMR Bubble States */
+        .omr-bubble.eval-correct {
+            background-color: #15803d !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+        }
+        .omr-bubble.eval-correct::after { display: none; }
+
+        .omr-bubble.eval-wrong {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .omr-bubble.eval-wrong::after { display: none; }
+
+        .omr-bubble.eval-true-outline {
+            border: 2.5px solid #16a34a !important;
+            background-color: #dcfce7 !important;
+            color: #15803d !important;
+        }
+
+        .omr-bubble.eval-skipped-outline {
+            border: 2px dashed #d97706 !important;
+            background-color: #fef3c7 !important;
+            color: #b45309 !important;
+        }
+
+        /* Roll Number Mini Bubbles */
+        .roll-bubble {
+            width: 17px;
+            height: 17px;
+            border-radius: 9999px;
+            border: 1.2px solid var(--omr-crimson);
+            color: var(--omr-crimson);
+            font-size: 9px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: #fff;
+            transition: all 0.12s ease;
+        }
+        .roll-bubble.filled {
+            background-color: var(--ink-black);
+            border-color: var(--ink-black);
+            color: transparent;
+        }
+
+        /* Question Highlight Flash */
+        @keyframes highlightFlash {
+            0% { background-color: #fef08a; box-shadow: 0 0 0 3px #eab308; }
+            100% { background-color: transparent; box-shadow: none; }
+        }
+        .q-flash {
+            animation: highlightFlash 1.4s ease-out;
+        }
+
+        /* Custom Scrollbars for Split Panes */
+        .custom-scroll::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f0eb;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #c4b5b9;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--omr-crimson);
+        }
+
+        /* Timer Pulse */
+        @keyframes pulseDanger {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.78; transform: scale(1.03); }
+        }
+        .timer-danger {
+            animation: pulseDanger 1s infinite;
+        }
+
+        /* Print Styles for Authentic A4 OMR Sheet */
+        @media print {
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #exam-workspace, #result-screen {
+                display: block !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            #omr-panel {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .omr-sheet-card {
+                box-shadow: none !important;
+                border: 2px solid #b91c4b !important;
+                page-break-inside: avoid;
+            }
+            body.print-blank-omr #question-panel,
+            body.print-blank-omr #result-screen {
+                display: none !important;
+            }
+            body.print-blank-omr .omr-bubble.filled {
+                background-color: #ffffff !important;
+                border-color: #b91c4b !important;
+                color: #b91c4b !important;
+                box-shadow: none !important;
+            }
+            body.print-blank-omr .omr-bubble.filled::after {
+                display: none !important;
+            }
+            body.print-blank-omr .roll-bubble.filled {
+                background-color: #ffffff !important;
+                border-color: #b91c4b !important;
+                color: #b91c4b !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print pointer-events-none"></div>
+
+    <!-- ==================== START EXAM MODAL ==================== -->
+    <div id="start-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border-t-8 border-[#b91c4b] overflow-hidden my-auto">
+            <div class="bg-[#fdf2f5] px-6 py-5 border-b border-[#e5a3b5] text-center">
+                <p class="text-xs sm:text-sm font-semibold text-[#b91c4b] tracking-wide">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • স্বাস্থ্য শিক্ষা অধিদপ্তর (DGME) আদলে প্রণীত</p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1 font-serif-bn">এমবিবিএস ভর্তি পরীক্ষা ২০২৫-২৬</h1>
+                <p class="text-sm text-gray-700 mt-1 font-medium">১০০ নম্বরের হাই-ইয়েল্ড মডেল টেস্ট ও রিয়েলিস্টিক OMR উত্তরপত্র</p>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Exam Rules Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5">
+                        <div class="text-xs text-gray-500">মোট প্রশ্ন</div>
+                        <div class="text-lg font-bold text-gray-900 font-mono-num">100</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5">
+                        <div class="text-xs text-gray-500">মোট সময়</div>
+                        <div class="text-lg font-bold text-[#b91c4b] font-mono-num">60 মিনিট</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5">
+                        <div class="text-xs text-gray-500">সঠিক উত্তর</div>
+                        <div class="text-lg font-bold text-green-700 font-mono-num">+1.00</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5">
+                        <div class="text-xs text-gray-500">ভুল উত্তর</div>
+                        <div class="text-lg font-bold text-red-600 font-mono-num">-0.25</div>
+                    </div>
+                </div>
+
+                <!-- Subject Breakdown Pills -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs sm:text-sm text-amber-950">
+                    <div class="font-bold mb-1">বিষয়ভিত্তিক নম্বর বণ্টন (MAT স্ট্যান্ডার্ড):</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 bg-white border border-amber-300 rounded-md font-medium">জীববিজ্ঞান: ৩০</span>
+                        <span class="px-2 py-0.5 bg-white border border-amber-300 rounded-md font-medium">রসায়ন: ২৫</span>
+                        <span class="px-2 py-0.5 bg-white border border-amber-300 rounded-md font-medium">পদার্থবিজ্ঞান: ২০</span>
+                        <span class="px-2 py-0.5 bg-white border border-amber-300 rounded-md font-medium">ইংরেজি: ১৫</span>
+                        <span class="px-2 py-0.5 bg-white border border-amber-300 rounded-md font-medium">সাধারণ জ্ঞান: ১০</span>
+                    </div>
+                </div>
+
+                <!-- Candidate Info Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-700 mb-1">পরীক্ষার্থীর নাম (Candidate Name)</label>
+                        <input id="input-name" type="text" placeholder="যেমন: তানভীর আহমেদ" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:border-[#b91c4b] focus:ring-2 focus:ring-[#b91c4b]/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">রোল নম্বর (৬ ডিজিট)</label>
+                        <input id="input-roll" type="text" maxlength="6" value="261045" placeholder="261045" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:border-[#b91c4b] focus:ring-2 focus:ring-[#b91c4b]/20 outline-none text-sm font-mono-num tracking-widest">
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gray-50 p-3.5 rounded-xl border border-gray-200">
+                    <label class="flex items-start gap-2.5 cursor-pointer">
+                        <input id="input-strict-mode" type="checkbox" class="mt-1 w-4 h-4 accent-[#b91c4b] rounded">
+                        <div>
+                            <div class="text-sm font-bold text-gray-900">বলপেন মোড (Strict Pen Mode) চালু করুন</div>
+                            <div class="text-xs text-gray-600">আসল পরীক্ষার মতো একবার বৃত্ত ভরাট করলে আর পরিবর্তন করা যাবে না।</div>
+                        </div>
+                    </label>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs font-bold text-gray-700">সেট কোড:</span>
+                        <select id="input-set" class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-sm font-bold bg-white">
+                            <option value="ক">সেট - ক</option>
+                            <option value="খ">সেট - খ</option>
+                            <option value="গ">সেট - গ</option>
+                            <option value="ঘ">সেট - ঘ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <button onclick="startExam()" class="flex-1 bg-[#b91c4b] hover:bg-[#99153d] text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-[#b91c4b]/25 transition flex items-center justify-center gap-2 text-base">
+                        <span>পরীক্ষা শুরু করুন (Start Exam)</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+                    <button onclick="printBlankOMR()" class="bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 font-semibold py-3 px-4 rounded-xl transition text-sm flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>খালি OMR প্রিন্ট</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM SUBMIT CONFIRM MODAL ==================== -->
+    <div id="submit-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
+            <h3 class="text-xl font-bold text-gray-900">উত্তরপত্র জমা দিতে নিশ্চিত?</h3>
+            <p class="text-sm text-gray-600 mt-2" id="submit-modal-summary">আপনি এখন পর্যন্ত ০টি প্রশ্নের উত্তর ভরাট করেছেন।</p>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3 text-xs text-amber-900">
+                জমা দেওয়ার পর OMR স্ক্যানার আপনার উত্তরপত্র মূল্যায়ন করে ফলাফল, মেধাক্রম জোন এবং প্রতিটি প্রশ্নের ব্যাখ্যা দেখাবে।
+            </div>
+            <div class="flex gap-3 mt-5">
+                <button onclick="closeSubmitModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition">ফিরে যান</button>
+                <button onclick="finalizeSubmission()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#b91c4b] hover:bg-[#99153d] text-white font-bold shadow-md transition">জমা দিন (Submit)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY TOP EXAM BAR ==================== -->
+    <header class="sticky top-0 z-30 bg-[#18181b] text-white shadow-md border-b border-gray-800 no-print">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Left: Title & Answered Counter -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#b91c4b] flex items-center justify-center font-bold text-sm shrink-0 shadow">MAT</div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold leading-tight">MBBS ভর্তি পরীক্ষা ২০২৫-২৬</h1>
+                    <div class="flex items-center gap-2 text-xs text-gray-300">
+                        <span>ভরাটকৃত: <strong id="answered-count" class="text-emerald-400 font-mono-num">0/100</strong></span>
+                        <span class="hidden sm:inline text-gray-500">|</span>
+                        <button id="mode-toggle-btn" onclick="toggleStrictMode()" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 border border-gray-600 text-[11px] font-semibold transition">
+                            <span id="mode-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="mode-label">প্র্যাকটিস মোড</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Live 60:00 Countdown Timer -->
+            <div id="timer-box" class="flex items-center gap-2 bg-gray-900 border border-gray-700 px-3.5 py-1.5 rounded-xl">
+                <svg class="w-4 h-4 text-[#f43f5e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="timer-display" class="font-mono-num text-base sm:text-lg font-bold tracking-wider text-white">60:00</span>
+            </div>
+
+            <!-- Right: Print & Submit Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="printBlankOMR()" title="খালি OMR শীট প্রিন্ট করুন" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold border border-gray-700 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>খালি OMR</span>
+                </button>
+                <button id="submit-btn" onclick="openSubmitModal()" class="bg-[#b91c4b] hover:bg-[#99153d] text-white px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+                    <span>জমা দিন</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Tab Switcher (Only visible on < lg screens) -->
+        <div class="lg:hidden grid grid-cols-2 border-t border-gray-800 bg-gray-900 text-xs font-bold">
+            <button id="tab-q-btn" onclick="switchMobileTab('questions')" class="py-2.5 text-center border-b-2 border-[#f43f5e] text-white bg-gray-800/60">প্রশ্নপত্র (১-১০০)</button>
+            <button id="tab-omr-btn" onclick="switchMobileTab('omr')" class="py-2.5 text-center border-b-2 border-transparent text-gray-400">OMR উত্তরপত্র</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN SPLIT-SCREEN EXAM WORKSPACE ==================== -->
+    <main id="exam-workspace" class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col lg:flex-row lg:h-[calc(100vh-64px)] overflow-hidden">
+
+        <!-- LEFT PANEL (60%): AUTHENTIC PRINTED QUESTION BOOKLET -->
+        <section id="question-panel" class="w-full lg:w-[58%] xl:w-[60%] h-full flex flex-col border-r border-gray-300 bg-[#f7f6f1] no-print">
+            <!-- Subject Filter & Auto-Sync Bar -->
+            <div class="bg-white/95 backdrop-blur border-b border-gray-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex flex-wrap gap-1.5" id="subject-filters">
+                    <button onclick="filterQuestions('all')" data-sub="all" class="sub-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-[#18181b] text-white transition">সব (১০০)</button>
+                    <button onclick="filterQuestions('Biology')" data-sub="Biology" class="sub-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">জীববিজ্ঞান (৩০)</button>
+                    <button onclick="filterQuestions('Chemistry')" data-sub="Chemistry" class="sub-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">রসায়ন (২৫)</button>
+                    <button onclick="filterQuestions('Physics')" data-sub="Physics" class="sub-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">পদার্থবিজ্ঞান (২০)</button>
+                    <button onclick="filterQuestions('English')" data-sub="English" class="sub-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">ইংরেজি (১৫)</button>
+                    <button onclick="filterQuestions('GK')" data-sub="GK" class="sub-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">সাধারণ জ্ঞান (১০)</button>
+                </div>
+                <label class="flex items-center gap-1.5 text-xs font-semibold text-gray-700 cursor-pointer select-none bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">
+                    <input id="auto-sync-toggle" type="checkbox" checked class="accent-[#b91c4b] w-3.5 h-3.5">
+                    <span>প্রশ্নে ক্লিক করলে OMR ভরাট হবে</span>
+                </label>
+            </div>
+
+            <!-- Question Paper Scroll Area -->
+            <div id="question-scroll-area" class="flex-1 overflow-y-auto custom-scroll exam-paper p-3 sm:p-6">
+                <!-- Authentic Exam Booklet Header -->
+                <div class="border-2 border-gray-800 bg-white/80 p-4 mb-5 rounded-sm text-center font-serif-bn">
+                    <div class="flex justify-between items-center text-xs font-sans font-bold text-gray-700 border-b border-gray-300 pb-2 mb-2">
+                        <span>পূর্ণমান: ১০০</span>
+                        <span>সময়: ১ ঘণ্টা</span>
+                        <span>সেট কোড: <span id="booklet-set-code" class="px-1.5 py-0.5 bg-gray-900 text-white rounded">ক</span></span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold text-gray-900">এমবিবিএস (MBBS) ভর্তি পরীক্ষা ২০২৫-২৬ — প্রশ্নপত্র</h2>
+                    <p class="text-xs text-gray-600 mt-1 font-sans">প্রতিটি সঠিক উত্তরের জন্য ১ নম্বর এবং প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে।</p>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="questions-container" class="space-y-3.5 pb-16">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL (40%): REALISTIC DGME OMR SHEET -->
+        <section id="omr-panel" class="hidden lg:flex w-full lg:w-[42%] xl:w-[40%] h-full flex-col bg-[#e7e4dc] overflow-y-auto custom-scroll p-2.5 sm:p-4">
+            <div class="omr-sheet-card rounded-sm w-full max-w-[620px] mx-auto flex flex-col">
+                <!-- OMR Sheet Top Header -->
+                <div class="bg-[#fdf2f5] border-b-2 border-[#b91c4b] px-3 py-2.5 text-center">
+                    <div class="text-[10px] sm:text-[11px] font-bold text-[#b91c4b] tracking-wide">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • স্বাস্থ্য শিক্ষা অধিদপ্তর (DGME) আদলে প্রণীত</div>
+                    <div class="text-sm sm:text-base font-bold text-[#881337] font-serif-bn">এমবিবিএস ভর্তি পরীক্ষা ২০২৫-২৬ (OMR উত্তরপত্র)</div>
+                </div>
+
+                <!-- Candidate Info & Roll Number Grid -->
+                <div class="px-3 py-2.5 border-b-2 border-[#b91c4b] bg-white">
+                    <div class="grid grid-cols-12 gap-2 items-start">
+                        <!-- Name & Set Code -->
+                        <div class="col-span-6 space-y-2 text-xs">
+                            <div class="border border-[#e5a3b5] rounded p-1.5 bg-[#fdf2f5]/40">
+                                <div class="text-[10px] font-bold text-[#b91c4b]">পরীক্ষার্থীর নাম:</div>
+                                <div id="omr-display-name" class="font-bold text-gray-900 truncate text-xs">পরীক্ষার্থী</div>
+                            </div>
+                            <div class="border border-[#e5a3b5] rounded p-1.5 bg-[#fdf2f5]/40">
+                                <div class="text-[10px] font-bold text-[#b91c4b] mb-1">প্রশ্নপত্রের সেট কোড:</div>
+                                <div class="flex items-center justify-around" id="omr-set-bubbles">
+                                    <!-- ক খ গ ঘ -->
+                                </div>
+                            </div>
+                            <div class="text-[10px] text-gray-600 leading-tight">
+                                <span class="font-bold text-[#b91c4b]">নির্দেশনা:</span> কালো কালির বলপেন দিয়ে বৃত্তটি সম্পূর্ণ ভরাট করুন।
+                            </div>
+                        </div>
+
+                        <!-- Interactive 6-Digit Roll Number OMR Grid -->
+                        <div class="col-span-6 border border-[#e5a3b5] rounded p-1.5 bg-white">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-bold text-[#b91c4b]">রোল নম্বর (Roll No.)</span>
+                                <span id="omr-roll-text" class="font-mono-num text-[11px] font-bold text-gray-900 tracking-widest">261045</span>
+                            </div>
+                            <div id="omr-roll-grid" class="grid grid-cols-6 gap-0.5 text-center">
+                                <!-- 6 columns x 10 digits rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OMR 100-Bubble Answer Grid with Optical Timing Marks -->
+                <div class="flex items-stretch bg-white">
+                    <!-- Left Timing Marks -->
+                    <div class="timing-marks-col border-r border-[#f3d1dc]">
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                    </div>
+
+                    <!-- 4 Columns x 25 Rows -->
+                    <div id="omr-grid-container" class="flex-1 grid grid-cols-2 sm:grid-cols-4 divide-x divide-[#e5a3b5] text-xs">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                    <!-- Right Timing Marks -->
+                    <div class="timing-marks-col border-l border-[#f3d1dc]">
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                        <div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div><div class="timing-mark"></div>
+                    </div>
+                </div>
+
+                <!-- OMR Footer -->
+                <div class="bg-[#fdf2f5] border-t-2 border-[#b91c4b] px-3 py-2 flex items-center justify-between text-[10px] text-[#881337] font-semibold">
+                    <span>পরীক্ষার্থীর স্বাক্ষর: _______________</span>
+                    <span>কক্ষ পরিদর্শকের স্বাক্ষর: _______________</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== RESULT & OMR EVALUATION SCREEN ==================== -->
+    <section id="result-screen" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+        <!-- Top Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-200 no-print">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-serif-bn">OMR স্ক্যানার মূল্যায়ন রিপোর্ট</h2>
+                <p class="text-xs sm:text-sm text-gray-600" id="res-candidate-info">পরীক্ষার্থী • রোল: 261045</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-bold transition">ফলাফল প্রিন্ট</button>
+                <button onclick="retakeExam()" class="px-4 py-2 rounded-xl bg-[#b91c4b] hover:bg-[#99153d] text-white text-sm font-bold shadow transition">পুনরায় পরীক্ষা দিন</button>
+            </div>
+        </div>
+
+        <!-- Score Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-[#b91c4b] to-[#881337] text-white rounded-2xl p-5 shadow-lg flex flex-col justify-center items-center text-center">
+                <div class="text-xs uppercase tracking-wider text-rose-100 font-semibold">মোট প্রাপ্ত নম্বর</div>
+                <div id="res-net-score" class="text-4xl font-bold font-mono-num mt-1">0.00</div>
+                <div class="text-xs text-rose-200 mt-1">১০০ এর মধ্যে</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm text-center">
+                <div class="text-xs text-gray-500 font-semibold">সঠিক উত্তর (+১)</div>
+                <div id="res-correct" class="text-3xl font-bold text-green-600 font-mono-num mt-1">0</div>
+                <div class="text-xs text-green-700 mt-0.5" id="res-correct-marks">+0.00 নম্বর</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm text-center">
+                <div class="text-xs text-gray-500 font-semibold">ভুল উত্তর (-০.২৫)</div>
+                <div id="res-wrong" class="text-3xl font-bold text-red-600 font-mono-num mt-1">0</div>
+                <div class="text-xs text-red-700 mt-0.5" id="res-penalty">-0.00 কাটা গেছে</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm text-center">
+                <div class="text-xs text-gray-500 font-semibold">অনুত্তরিত (০)</div>
+                <div id="res-unanswered" class="text-3xl font-bold text-amber-600 font-mono-num mt-1">0</div>
+                <div class="text-xs text-gray-500 mt-0.5">সঠিকতা: <span id="res-accuracy" class="font-bold">0%</span></div>
+            </div>
+            <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 border border-gray-200 shadow-sm text-center flex flex-col justify-center">
+                <div class="text-xs text-gray-500 font-semibold">ব্যয়িত সময়</div>
+                <div id="res-time-taken" class="text-2xl font-bold text-gray-900 font-mono-num mt-1">00:00</div>
+                <div id="res-merit-badge" class="mt-2 inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-800">মেধাক্রম জোন</div>
+            </div>
+        </div>
+
+        <!-- Subject-wise Breakdown & Evaluated OMR Overlay -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Subject-wise Table -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+                <h3 class="text-base font-bold text-gray-900 mb-3">বিষয়ভিত্তিক পারফরম্যান্স</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left">
+                        <thead>
+                            <tr class="border-b border-gray-200 text-gray-500">
+                                <th class="py-2">বিষয়</th>
+                                <th class="py-2 text-center text-green-700">সঠিক</th>
+                                <th class="py-2 text-center text-red-600">ভুল</th>
+                                <th class="py-2 text-right">প্রাপ্ত নম্বর</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-subject-tbody" class="divide-y divide-gray-100">
+                            <!-- Filled via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Evaluated OMR Sheet Visual -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-base font-bold text-gray-900">মূল্যায়িত OMR উত্তরপত্র</h3>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-green-700 inline-block"></span> সঠিক</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span> ভুল</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-green-600 bg-green-100 inline-block"></span> সঠিক উত্তর</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-dashed border-amber-600 bg-amber-100 inline-block"></span> অনুত্তরিত</span>
+                    </div>
+                </div>
+                <div id="evaluated-omr-grid" class="grid grid-cols-2 sm:grid-cols-4 border border-[#e5a3b5] divide-x divide-[#e5a3b5] rounded-lg overflow-hidden text-xs">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Answer Key & Explanations -->
+        <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-gray-200 pb-3">
+                <h3 class="text-lg font-bold text-gray-900">বিস্তারিত উত্তরপত্র ও ব্যাখ্যা (১–১০০)</h3>
+                <div class="flex flex-wrap gap-1.5 no-print" id="review-filters">
+                    <button onclick="renderReviewList('all')" data-rf="all" class="rf-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#18181b] text-white">সবগুলো</button>
+                    <button onclick="renderReviewList('wrong')" data-rf="wrong" class="rf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100">শুধু ভুল</button>
+                    <button onclick="renderReviewList('unanswered')" data-rf="unanswered" class="rf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100">অনুত্তরিত</button>
+                    <button onclick="renderReviewList('correct')" data-rf="correct" class="rf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-green-50 text-green-700 hover:bg-green-100">শুধু সঠিক</button>
+                </div>
+            </div>
+            <div id="review-list-container" class="space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMPLETE 100-QUESTION BANK & APPLICATION LOGIC ==================== -->
+    <script>
+        /**
+         * Complete 100 High-Yield MAT 2026 Standard Questions
+         * Q1–30: Biology (15 Botany + 15 Zoology)
+         * Q31–55: Chemistry (25)
+         * Q56–75: Physics (20)
+         * Q76–90: English (15)
+         * Q91–100: General Knowledge (10)
+         */
+        const QUESTIONS = [
+            // ================= BIOLOGY: BOTANY (Q1 - Q15) =================
+            { id: 1, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "কোষের কোন অঙ্গাণুকে 'আত্মঘাতী থলিকা' (Suicidal bag) বলা হয়?", options: ["রাইবোসোম", "লাইসোসোম", "গলগি বডি", "পারঅক্সিসোম"], ans: 1, exp: "লাইসোসোমে প্রায় ৪০-৫০ ধরনের হাইড্রোলাইটিক এনজাইম থাকে। তীব্র খাদ্যাভাব বা কোষের ক্ষতি হলে এর প্রাচীর ফেটে গিয়ে পুরো কোষটিকে পরিপাক (অটোলাইসিস) করে ফেলে, তাই একে আত্মঘাতী থলিকা বলে।" },
+            { id: 2, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "DNA প্রতিলিপনের (Replication) সময় হাইড্রোজেন বন্ধন ভেঙে দুটি সূত্রককে পৃথক করে কোন এনজাইম?", options: ["DNA পলিমারেজ", "লাইগেজ", "হেলিকেজ", "প্রাইমেজ"], ans: 2, exp: "হেলিকেজ (Helicase) এনজাইম DNA ডাবল হেলিক্সের নাইট্রোজেন ক্ষারকগুলোর মধ্যকার হাইড্রোজেন বন্ধন ভেঙে দুটি সূত্রককে আলাদা করে।" },
+            { id: 3, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "মায়োসিস কোষ বিভাজনের কোন উপ-পর্যায়ে 'ক্রসিং ওভার' (Crossing Over) ঘটে?", options: ["লেপ্টোটিন", "জাইগোটিন", "প্যাকাইটিন", "ডিপ্লোটিন"], ans: 2, exp: "মায়োসিস-১ এর প্রোফেজ-১ এর প্যাকাইটিন (Pachytene) উপ-পর্যায়ে নন-সিস্টার ক্রোমাটিডের মধ্যে অংশের বিনিময় বা ক্রসিং ওভার ঘটে।" },
+            { id: 4, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "ম্যালেরিয়া পরজীবী (Plasmodium) কোন দশায় স্ত্রী অ্যানোফিলিস মশকীর মাধ্যমে মানবদেহে প্রবেশ করে?", options: ["মেরোজয়েট", "স্পোরোজয়েট", "ট্রফোজয়েট", "গ্যামেটোসাইট"], ans: 1, exp: "সংক্রমিত স্ত্রী অ্যানোফিলিস মশকী কামড়ালে এর লালার সাথে মাকু আকৃতির 'স্পোরোজয়েট' (Sporozoite) মানুষের রক্তে প্রবেশ করে।" },
+            { id: 5, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "নিচের কোনটি 'Poaceae' (ঘাস) গোত্রের উদ্ভিদের প্রধান শনাক্তকারী বৈশিষ্ট্য?", options: ["একগুচ্ছ পুংকেশর ও বৃক্কাকার পরাগধানী", "মঞ্জরীপত্র (গ্লুম) ও পালকের ন্যায় গর্ভমুণ্ড", "দ্বিপার্শ্বীয় প্রতিসম ফুল", "অমরাবিন্যাস অক্ষীয়"], ans: 1, exp: "Poaceae গোত্রের (যেমন: ধান, গম, ভুট্টা) পুষ্পবিন্যাস স্পাইকলেট, গর্ভমুণ্ড পালকের ন্যায় (Feathery) এবং ফল ক্যারিওপসিস ধরনের।" },
+            { id: 6, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "কোন উদ্ভিদে 'ক্র্যাঞ্জ অ্যানাটমি' (Kranz Anatomy) পাওয়া যায়?", options: ["ধান", "গম", "আখ ও ভুট্টা", "আম"], ans: 2, exp: "C4 উদ্ভিদের (যেমন: আখ, ভুট্টা, মুথা ঘাস) পাতার ভাস্কুলার বান্ডলকে ঘিরে বড় ক্লোরোপ্লাস্টযুক্ত বান্ডলশীথ কোষের বিশেষ বিন্যাসকে ক্র্যাঞ্জ অ্যানাটমি বলে।" },
+            { id: 7, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "গ্লুকোজের সবাত শ্বসনে শ্বসনিক হার (Respiratory Quotient বা RQ) এর মান কত?", options: ["0.7", "0.8", "1.0", "1.33"], ans: 2, exp: "গ্লুকোজ (কার্বোহাইড্রেট) এর সবাত শ্বসনে ৬ অণু CO2 নির্গত হয় এবং ৬ অণু O2 গৃহীত হয়। তাই RQ = 6/6 = 1.0।" },
+            { id: 8, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "রিকম্বিনেন্ট DNA প্রযুক্তিতে DNA অণুকে নির্দিষ্ট স্থানে কাটার জন্য 'আণবিক কাঁচি' হিসেবে ব্যবহৃত হয় কোনটি?", options: ["DNA লাইগেজ", "রেস্ট্রিকশন এন্ডোনিউক্লিয়েজ", "রিভার্স ট্রান্সক্রিপ্টেজ", "টপোআইসোমারেজ"], ans: 1, exp: "রেস্ট্রিকশন এন্ডোনিউক্লিয়েজ এনজাইম DNA-এর সুনির্দিষ্ট প্যালিনড্রোমিক সিকোয়েন্স চিনে কাটতে পারে, তাই একে আণবিক কাঁচি (Molecular Scissors) বলে।" },
+            { id: 9, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "রাইবোসোমের কোন দুটি উপ-একক (Subunit) প্রকৃতকোষী (Eukaryotic) জীবে 80S রাইবোসোম গঠন করে?", options: ["50S + 30S", "60S + 40S", "50S + 40S", "60S + 30S"], ans: 1, exp: "প্রকৃতকোষী জীবের 80S রাইবোসোম 60S ও 40S উপ-একক নিয়ে গঠিত। আর আদিকোষী জীবের 70S রাইবোসোম 50S ও 30S নিয়ে গঠিত।" },
+            { id: 10, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "কোনটি 'স্টপ কোডন' (Stop Codon) বা ননসেন্স কোডন নয়?", options: ["UAA", "UAG", "UGA", "AUG"], ans: 3, exp: "UAA, UAG এবং UGA হলো তিনটি স্টপ কোডন। অন্যদিকে AUG হলো স্টার্ট বা সূচনা কোডন যা মেথিওনিন অ্যামিনো অ্যাসিড নির্দেশ করে।" },
+            { id: 11, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "উদ্ভিদের প্রস্বেদন (Transpiration) প্রধানত কোন অংশের মাধ্যমে ঘটে?", options: ["কিউটিকল", "লেন্টিসেল", "পত্ররন্ধ্র (Stomata)", "মূলরোম"], ans: 2, exp: "উদ্ভিদের মোট প্রস্বেদনের প্রায় ৯০–৯৫% ঘটে পত্ররন্ধ্র বা স্টোমাটার মাধ্যমে।" },
+            { id: 12, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "Cycas উদ্ভিদের কোন বৈশিষ্ট্যটি ফার্নের (Pteridophyta) সাথে সাদৃশ্যপূর্ণ?", options: ["বীজ উৎপাদন", "কচি পাতার কুণ্ডলিত বিন্যাস (Circinate vernation)", "দ্বিনিষেক", "প্রকৃত ফল গঠন"], ans: 1, exp: "Cycas নগ্নবীজী উদ্ভিদ হলেও এর কচি পাতা ফার্নের মতো কুণ্ডলিত অবস্থায় থাকে (সার্সিনেট ভার্নেশন) এবং শুক্রাণু বহুফ্ল্যাজেলাযুক্ত।" },
+            { id: 13, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "দ্বিবীজপত্রী উদ্ভিদের কাণ্ডে ভাস্কুলার বান্ডল কোন ধরনের হয়?", options: ["অরীয় (Radial)", "সমপার্শ্বীয় ও বদ্ধ", "সমপার্শ্বীয় ও মুক্ত (Open)", "কেন্দ্রিক"], ans: 2, exp: "দ্বিবীজপত্রী কাণ্ডে জাইলেম ও ফ্লোয়েমের মাঝে ক্যাম্বিয়াম থাকে, তাই ভাস্কুলার বান্ডল সংযুক্ত, সমপার্শ্বীয় ও মুক্ত (Collateral & Open) হয়।" },
+            { id: 14, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "হ্যাচ ও স্ল্যাক (C4) চক্রে কার্বন ডাই-অক্সাইডের প্রথম স্থায়ী যৌগ কোনটি?", options: ["৩-ফসফোগ্লিসারিক অ্যাসিড", "অক্সালোঅ্যাসিটিক অ্যাসিড (OAA)", "ম্যালিক অ্যাসিড", "পাইরুভিক অ্যাসিড"], ans: 1, exp: "C4 চক্রে CO2 প্রথমে ফসফোইনল পাইরুভিক অ্যাসিডের সাথে যুক্ত হয়ে ৪-কার্বন বিশিষ্ট অক্সালোঅ্যাসিটিক অ্যাসিড (OAA) তৈরি করে।" },
+            { id: 15, subject: "Biology", subBn: "জীববিজ্ঞান (উদ্ভিদ)", q: "Malvaceae (জবা) গোত্রের পরাগধানী কোন আকৃতির হয়?", options: ["সর্বমুখ", "বৃক্কাকার (Reniform)", "রৈখিক", "গোলাকার"], ans: 1, exp: "Malvaceae গোত্রের (যেমন: জবা, ঢেঁড়স, কার্পাস) পুংকেশর একগুচ্ছ এবং পরাগধানী একপ্রকোষ্ঠী ও বৃক্কাকার (Reniform)।" },
+
+            // ================= BIOLOGY: ZOOLOGY (Q16 - Q30) =================
+            { id: 16, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "হাইড্রার কোন ধরনের নেমাটোসিস্ট শিকারের দেহে হিপনোটক্সিন (Hypnotoxin) প্রবেশ করায়?", options: ["ভলভেন্ট", "স্টেনোটিল (পেনিট্র্যান্ট)", "স্ট্রেপ্টোলিন গ্লুটিন্যান্ট", "স্টেরিওলিন গ্লুটিন্যান্ট"], ans: 1, exp: "স্টেনোটিল বা পেনিট্র্যান্ট হলো হাইড্রার বৃহত্তম নেমাটোসিস্ট, যা শিকারের দেহ বিদ্ধ করে বিষাক্ত হিপনোটক্সিন প্রবেশ করায়।" },
+            { id: 17, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "ঘাসফড়িং-এর পুঞ্জাক্ষির দর্শন একক 'ওমাটিডিয়াম'-এর কোন অংশটি আলোকরশ্মি গ্রহণ করে?", options: ["কর্নিয়া", "ক্রিস্টালাইন কোণ", "র‍্যাবডোম", "রেটিনুলার কোষ"], ans: 2, exp: "ওমাটিডিয়ামের কেন্দ্রে অবস্থিত র‍্যাবডোম (Rhabdom) কর্নিয়া ও ক্রিস্টালাইন কোণের মাধ্যমে আগত আলো গ্রহণ করে।" },
+            { id: 18, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "রুই মাছের হৃৎপিণ্ডকে 'ভেনাস হার্ট' (Venous Heart) বলা হয় কেন?", options: ["এতে ৪টি প্রকোষ্ঠ থাকে", "এতে কেবল CO2 সমৃদ্ধ রক্ত প্রবাহিত হয়", "এতে কেবল O2 সমৃদ্ধ রক্ত প্রবাহিত হয়", "এতে কোনো কপাটিকা থাকে না"], ans: 1, exp: "রুই মাছের ২-প্রকোষ্ঠ বিশিষ্ট হৃৎপিণ্ডের মধ্য দিয়ে কেবল কার্বন ডাই-অক্সাইড সমৃদ্ধ (অক্সিজেনবিহীন) রক্ত প্রবাহিত হয়, তাই একে ভেনাস হার্ট বলে।" },
+            { id: 19, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "ক্ষুদ্রান্ত্রের কোন এনজাইম নিষ্ক্রিয় ট্রিপসিনোজেনকে সক্রিয় ট্রিপসিনে পরিণত করে?", options: ["পেপসিন", "এন্টারোকাইনেজ", "অ্যামাইলেজ", "লাইপেজ"], ans: 1, exp: "ক্ষুদ্রান্ত্রের মিউকোসা থেকে নিঃসৃত এন্টারোকাইনেজ (Enterokinase) অগ্ন্যাশয় রসের নিষ্ক্রিয় ট্রিপসিনোজেনকে সক্রিয় ট্রিপসিনে রূপান্তরিত করে।" },
+            { id: 20, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "রক্ত তঞ্চনের (Blood Clotting) কোন ফ্যাক্টরটি 'ক্রিসমাস ফ্যাক্টর' (Christmas Factor) নামে পরিচিত?", options: ["ফ্যাক্টর VII", "ফ্যাক্টর VIII", "ফ্যাক্টর IX", "ফ্যাক্টর X"], ans: 2, exp: "রক্ত তঞ্চনের ফ্যাক্টর IX কে ক্রিসমাস ফ্যাক্টর বলে। এর অভাবে হিমোফিলিয়া-বি (Christmas disease) হয়।" },
+            { id: 21, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "মানব হৃৎপিণ্ডের 'প্রাকৃতিক পেসমেকার' (Natural Pacemaker) বলা হয় কোনটিকে?", options: ["AV নোড", "SA নোড", "হিজের বান্ডল", "পারকিনজি তন্তু"], ans: 1, exp: "ডান অলিন্দের প্রাচীরে অবস্থিত সাইনো-অ্যাট্রিয়াল নোড (SA Node) স্বয়ংক্রিয়ভাবে হৃৎস্পন্দনের উদ্দীপনা সৃষ্টি করে, তাই একে প্রাকৃতিক পেসমেকার বলে।" },
+            { id: 22, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "মানুষের ফুসফুসের অ্যালভিওলাসে নিঃসৃত 'সারফ্যাক্ট্যান্ট' (Surfactant) এর প্রধান কাজ কী?", options: ["অক্সিজেন পরিবহন করা", "অ্যালভিওলাসের পৃষ্ঠটান কমিয়ে চুপসে যাওয়া রোধ করা", "জীবাণু ধ্বংস করা", "মিউকাস তৈরি করা"], ans: 1, exp: "সেপ্টাল কোষ থেকে নিঃসৃত ডিটারজেন্টের মতো সারফ্যাক্ট্যান্ট তরল অ্যালভিওলাসের পৃষ্ঠটান কমিয়ে ফুসফুসকে চুপসে যাওয়া থেকে রক্ষা করে।" },
+            { id: 23, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "নেফ্রনের দূরবর্তী প্যাঁচানো নালিকা ও সংগ্রাহী নালিকা থেকে পানি পুনঃশোষণে সাহায্য করে কোন হরমোন?", options: ["ইনসুলিন", "অ্যাড্রেনালিন", "অ্যান্টিডাইইউরেটিক হরমোন (ADH)", "থাইরক্সিন"], ans: 2, exp: "পশ্চাৎ পিটুইটারি থেকে নিঃসৃত ADH (ভ্যাসোপ্রেসিন) বৃক্কীয় নালিকায় পানির ভেদ্যতা বাড়িয়ে পানি পুনঃশোষণ নিয়ন্ত্রণ করে।" },
+            { id: 24, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "পূর্ণবয়স্ক মানুষের কঙ্কালতন্ত্রে মোট অস্থির সংখ্যা কতটি?", options: ["200টি", "206টি", "212টি", "300টি"], ans: 1, exp: "একজন পূর্ণবয়স্ক মানুষের দেহে মোট ২০৬টি অস্থি থাকে (অক্ষীয় কঙ্কালে ৮০টি এবং উপাঙ্গীয় কঙ্কালে ১২৬টি)।" },
+            { id: 25, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "মানুষের ১০ম করোটিক স্নায়ু (10th Cranial Nerve) কোনটি?", options: ["অপটিক", "ফেসিয়াল", "ভেগাস (Vagus)", "হাইপোগ্লোসাল"], ans: 2, exp: "ভেগাস হলো ১০ম করোটিক স্নায়ু। এটি একটি মিশ্র স্নায়ু এবং মানবদেহের দীর্ঘতম করোটিক স্নায়ু।" },
+            { id: 26, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "মেন্ডেলের দ্বিতীয় সূত্রের ব্যতিক্রম 'প্রচ্ছন্ন এপিস্ট্যাসিস' (Recessive Epistasis)-এর ফিনোটাইপিক অনুপাত কত?", options: ["9:3:3:1", "9:7", "13:3", "9:3:4"], ans: 3, exp: "প্রচ্ছন্ন এপিস্ট্যাসিসের অনুপাত ৯:৩:৪ (যেমন: ইঁদুরের গায়ের রঙ)। ৯:৭ হলো দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিস এবং ১৩:৩ হলো প্রকট এপিস্ট্যাসিস।" },
+            { id: 27, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "কোন ইমিউনোগ্লোবিউলিন (অ্যান্টিবডি) মায়ের অমরা (Placenta) অতিক্রম করে ভ্রূণের দেহে প্রবেশ করতে পারে?", options: ["IgA", "IgM", "IgG", "IgE"], ans: 2, exp: "IgG হলো ক্ষুদ্রতম এবং রক্তে সর্বাধিক (প্রায় ৭৫-৮০%) উপস্থিত অ্যান্টিবডি, যা একমাত্র অমরা অতিক্রম করে ভ্রূণকে সুরক্ষা দেয়।" },
+            { id: 28, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "মায়ের বুকের শালদুধে (Colostrum) কোন অ্যান্টিবডি প্রচুর পরিমাণে থাকে?", options: ["IgG", "IgA", "IgD", "IgE"], ans: 1, exp: "শালদুধ, লালা ও অশ্রুতে প্রচুর পরিমাণে IgA (Secretory antibody) থাকে, যা নবজাতকের পরিপাকতন্ত্রকে সুরক্ষা দেয়।" },
+            { id: 29, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "মানুষের স্বাভাবিক রক্তচাপ (Blood Pressure) কত?", options: ["100/60 mmHg", "120/80 mmHg", "140/90 mmHg", "110/70 mmHg"], ans: 1, exp: "একজন সুস্থ পূর্ণবয়স্ক মানুষের স্বাভাবিক সিস্টোলিক চাপ ১২০ mmHg এবং ডায়াস্টোলিক চাপ ৮০ mmHg।" },
+            { id: 30, subject: "Biology", subBn: "জীববিজ্ঞান (প্রাণী)", q: "পাকস্থলীর কোন কোষ থেকে হাইড্রোক্লোরিক অ্যাসিড (HCl) নিঃসৃত হয়?", options: ["পেপটিক বা চিফ কোষ", "প্যারাইটাল বা অক্সিনটিক কোষ", "মিউকাস কোষ", "আর্জেন্টাফিন কোষ"], ans: 1, exp: "পাকস্থলীর গ্যাস্ট্রিক গ্রন্থির প্যারাইটাল (অক্সিনটিক) কোষ থেকে HCl এবং ক্যাসলস ইনট্রিনসিক ফ্যাক্টর নিঃসৃত হয়।" },
+
+            // ================= CHEMISTRY (Q31 - Q55) =================
+            { id: 31, subject: "Chemistry", subBn: "রসায়ন", q: "একটি অরবিটালের ত্রিমাত্রিক দিকবিন্যাস (Orientation) কোন কোয়ান্টাম সংখ্যা দ্বারা প্রকাশিত হয়?", options: ["প্রধান কোয়ান্টাম সংখ্যা (n)", "সহকারী কোয়ান্টাম সংখ্যা (l)", "চৌম্বকীয় কোয়ান্টাম সংখ্যা (m)", "স্পিন কোয়ান্টাম সংখ্যা (s)"], ans: 2, exp: "চৌম্বকীয় কোয়ান্টাম সংখ্যা (m) অরবিটালের ত্রিমাত্রিক দিকবিন্যাস নির্দেশ করে।" },
+            { id: 32, subject: "Chemistry", subBn: "রসায়ন", q: "হাইড্রোজেন পারমাণবিক বর্ণালীর কোন সিরিজটি দৃশ্যমান (Visible) অঞ্চলে পাওয়া যায়?", options: ["লাইম্যান সিরিজ", "বামার সিরিজ", "প্যাশ্চেন সিরিজ", "ব্র্যাকেট সিরিজ"], ans: 1, exp: "ইলেকট্রন উচ্চ শক্তিস্তর থেকে n = 2 স্তরে নেমে এলে বামার (Balmer) সিরিজ সৃষ্টি হয়, যা দৃশ্যমান আলোক অঞ্চলে থাকে।" },
+            { id: 33, subject: "Chemistry", subBn: "রসায়ন", q: "পর্যায় সারণিতে কোন মৌলটির ইলেকট্রন আসক্তি (Electron Affinity) সর্বাধিক?", options: ["ফ্লোরিন (F)", "ক্লোরিন (Cl)", "ব্রোমিন (Br)", "অক্সিজেন (O)"], ans: 1, exp: "ফ্লোরিনের আকার অত্যন্ত ছোট হওয়ায় এর ২p অরবিটালে ইলেকট্রন ঘনত্ব বেশি থাকে এবং আগত ইলেকট্রনকে বিকর্ষণ করে। ফলে ক্লোরিনের (Cl) ইলেকট্রন আসক্তি সর্বাধিক।" },
+            { id: 34, subject: "Chemistry", subBn: "রসায়ন", q: "অ্যামোনিয়া (NH3) অণুর কেন্দ্রীয় পরমাণু নাইট্রোজেনের সংকরায়ণ এবং বন্ধন কোণ কত?", options: ["sp2, 120°", "sp3, 109.5°", "sp3, 107°", "sp3, 104.5°"], ans: 2, exp: "NH3 অণুতে N পরমাণু sp3 সংকরিত, তবে ১ জোড়া মুক্তজোড় (lone pair) ইলেকট্রন থাকায় বিকর্ষণের ফলে বন্ধন কোণ ১০৯.৫° থেকে কমে ১০৭° হয়।" },
+            { id: 35, subject: "Chemistry", subBn: "রসায়ন", q: "ফাজানের নীতি (Fajan's Rule) অনুসারে নিচের কোন যৌগটির সমযোজী বৈশিষ্ট্য সবচেয়ে বেশি?", options: ["NaCl", "MgCl2", "AlCl3", "KCl"], ans: 2, exp: "ক্যাটায়নের চার্জ যত বেশি এবং আকার যত ছোট হয়, পোলারায়ন ক্ষমতা তত বেশি হয়। Al³⁺ এর চার্জ সর্বাধিক ও আকার ক্ষুদ্রতম হওয়ায় AlCl3 সবচেয়ে বেশি সমযোজী।" },
+            { id: 36, subject: "Chemistry", subBn: "রসায়ন", q: "মানুষের রক্তের স্বাভাবিক pH পরিসর কত?", options: ["6.80 – 7.00", "7.35 – 7.45", "7.80 – 8.00", "6.20 – 6.50"], ans: 1, exp: "মানুষের রক্ত সামান্য ক্ষারীয় এবং এর স্বাভাবিক pH ৭.৩৫ থেকে ৭.৪৫ (গড়ে ৭.৪০)। বাইকার্বনেট বাফার এটি নিয়ন্ত্রণ করে।" },
+            { id: 37, subject: "Chemistry", subBn: "রসায়ন", q: "কোন বিক্রিয়ার ক্ষেত্রে সাম্যধ্রুবক Kp = Kc হবে?", options: ["N2 + 3H2 ⇌ 2NH3", "PCl5 ⇌ PCl3 + Cl2", "H2 + I2 ⇌ 2HI", "2SO2 + O2 ⇌ 2SO3"], ans: 2, exp: "আমরা জানি Kp = Kc(RT)^Δn। H2 + I2 ⇌ 2HI বিক্রিয়ায় Δn = 2 - (1+1) = 0, তাই Kp = Kc।" },
+            { id: 38, subject: "Chemistry", subBn: "রসায়ন", q: "লুইস মতবাদ অনুসারে নিচের কোনটি 'লুইস অ্যাসিড' (Lewis Acid)?", options: ["NH3", "H2O", "BF3", "OH⁻"], ans: 2, exp: "যারা মুক্তজোড় ইলেকট্রন গ্রহণ করতে পারে তারা লুইস অ্যাসিড। BF3 অণুতে বোরনের অষ্টক অসম্পূর্ণ থাকায় এটি ইলেকট্রন জোড় গ্রহণ করে।" },
+            { id: 39, subject: "Chemistry", subBn: "রসায়ন", q: "1°, 2° এবং 3° অ্যালকোহলের মধ্যে পার্থক্য করার জন্য কোন বিকারক ব্যবহৃত হয়?", options: ["টলেন বিকারক", "লুকাস বিকারক (গাঢ় HCl + অনার্দ্র ZnCl2)", "ফেলিং দ্রবণ", "নেসলার বিকারক"], ans: 1, exp: "লুকাস বিকারকের সাথে 3° অ্যালকোহল তাৎক্ষণিক, 2° অ্যালকোহল ৫-১০ মিনিটে এবং 1° অ্যালকোহল সাধারণ তাপমাত্রায় কোনো অধঃক্ষেপ দেয় না।" },
+            { id: 40, subject: "Chemistry", subBn: "রসায়ন", q: "নিচের কোন যৌগটি 'ক্যানিজারো বিক্রিয়া' (Cannizzaro Reaction) প্রদর্শন করে?", options: ["CH3-CHO", "H-CHO (ফরমালডিহাইড)", "CH3-CO-CH3", "CH3-CH2-CHO"], ans: 1, exp: "আলফা-হাইড্রোজেন (α-H) বিহীন অ্যালডিহাইডসমূহ (যেমন: HCHO, C6H5CHO) গাঢ় NaOH এর সাথে ক্যানিজারো বিক্রিয়া দেয়।" },
+            { id: 41, subject: "Chemistry", subBn: "রসায়ন", q: "নিচের কোন যৌগটি 'আয়োডোফর্ম বিক্রিয়া' (Iodoform Test) দেয় না?", options: ["ইথানল (CH3CH2OH)", "অ্যাসিটোন (CH3COCH3)", "ইথান্যাল (CH3CHO)", "মিথানল (CH3OH)"], ans: 3, exp: "CH3-CO- বা CH3-CH(OH)- মূলকযুক্ত যৌগ আয়োডোফর্ম বিক্রিয়া দেয়। মিথানলে (CH3OH) এই মূলক না থাকায় এটি আয়োডোফর্ম পরীক্ষা দেয় না।" },
+            { id: 42, subject: "Chemistry", subBn: "রসায়ন", q: "টলেন বিকারক (Tollens' Reagent) কোনটি?", options: ["ক্ষারীয় CuSO4 দ্রবণ", "অ্যামোনিয়াক্যাল সিলভার নাইট্রেট [Ag(NH3)2]OH", "ক্ষারীয় K2HgI4", "অম্লীয় K2Cr2O7"], ans: 1, exp: "অ্যামোনিয়াক্যাল সিলভার নাইট্রেট দ্রবণকে টলেন বিকারক বলে। এটি অ্যালডিহাইডের সাথে বিক্রিয়া করে সিলভার দর্পণ (Silver mirror) সৃষ্টি করে।" },
+            { id: 43, subject: "Chemistry", subBn: "রসায়ন", q: "মারকনিকভের নীতি (Markovnikov's Rule) অনুসারে প্রোপিনের (CH3-CH=CH2) সাথে HBr এর সংযোজনে প্রধান উৎপাদ কোনটি?", options: ["1-ব্রোমোপ্রোপেন", "2-ব্রোমোপ্রোপেন", "1,2-ডাইব্রোমোপ্রোপেন", "প্রোপানল"], ans: 1, exp: "মারকনিকভের নীতি অনুযায়ী, বিকারকের ঋণাত্মক অংশ (Br⁻) দ্বিবন্ধনের সেই কার্বনে যুক্ত হয় যেখানে হাইড্রোজেন কম আছে। তাই প্রধান উৎপাদ 2-ব্রোমোপ্রোপেন।" },
+            { id: 44, subject: "Chemistry", subBn: "রসায়ন", q: "নিচের কোনটি একটি 'প্রাইমারি স্ট্যান্ডার্ড পদার্থ' (Primary Standard Substance)?", options: ["NaOH", "HCl", "KMnO4", "অনার্দ্র Na2CO3"], ans: 3, exp: "অনার্দ্র Na2CO3, অক্সালিক অ্যাসিড ও K2Cr2O7 বাতাসের জলীয় বাষ্প বা CO2 শোষণ করে না, তাই এরা প্রাইমারি স্ট্যান্ডার্ড পদার্থ।" },
+            { id: 45, subject: "Chemistry", subBn: "রসায়ন", q: "১ ফ্যারাডে (1 Faraday) সমান কত কুলম্ব বিদ্যুৎ?", options: ["9650 C", "96500 C", "6.023 × 10²³ C", "1.6 × 10⁻¹⁹ C"], ans: 1, exp: "১ মোল ইলেকট্রনের মোট চার্জকে ১ ফ্যারাডে বলে, যার মান প্রায় ৯৬,৫০০ কুলম্ব (96485 C)।" },
+            { id: 46, subject: "Chemistry", subBn: "রসায়ন", q: "পটাশিয়াম ডাইক্রোমেট (K2Cr2O7) যৌগে ক্রোমিয়াম (Cr)-এর জারণ সংখ্যা কত?", options: ["+3", "+5", "+6", "+7"], ans: 2, exp: "2(+1) + 2x + 7(-2) = 0 => 2x - 12 = 0 => x = +6।" },
+            { id: 47, subject: "Chemistry", subBn: "রসায়ন", q: "জীবাণুনাশক 'ডেটল' (Dettol)-এর মূল উপাদান কোনটি?", options: ["অ্যাসপিরিন", "ক্লোরোজাইলিনল (Chloroxylenol)", "প্যারাসিটামল", "ফেনল"], ans: 1, exp: "ডেটলের মূল জীবাণুনাশক উপাদান হলো ৪-ক্লোরো-৩,৫-ডাইমিথাইলফেনল বা ক্লোরোজাইলিনল (৪.৮%)।" },
+            { id: 48, subject: "Chemistry", subBn: "রসায়ন", q: "ব্যথানাশক 'অ্যাসপিরিন' (Aspirin)-এর রাসায়নিক নাম কী?", options: ["অ্যাসিটাইল স্যালিসাইলিক অ্যাসিড", "মিথাইল স্যালিসাইলেট", "প্যারা-অ্যামিনোফেনল", "বেনজোয়িক অ্যাসিড"], ans: 0, exp: "স্যালিসাইলিক অ্যাসিডের অ্যাসিটাইলেশনের মাধ্যমে অ্যাসিটাইল স্যালিসাইলিক অ্যাসিড বা অ্যাসপিরিন প্রস্তুত করা হয়।" },
+            { id: 49, subject: "Chemistry", subBn: "রসায়ন", q: "পানির বিশুদ্ধতার মানদণ্ডে কোনটির মান বেশি হলে পানি বেশি দূষিত বলে বিবেচিত হয়?", options: ["DO (দ্রবীভূত অক্সিজেন)", "BOD (জৈব রাসায়নিক অক্সিজেন চাহিদা)", "pH = 7", "তাপমাত্রা"], ans: 1, exp: "পানিতে জৈব বর্জ্য বেশি থাকলে অণুজীবের তা পচাতে বেশি অক্সিজেন লাগে, অর্থাৎ BOD (Biochemical Oxygen Demand) বেড়ে যায় এবং পানি দূষিত হয়।" },
+            { id: 50, subject: "Chemistry", subBn: "রসায়ন", q: "গ্যাসীয় অবস্থায় ১ মোল আদর্শ গ্যাসের জন্য মোলার গ্যাস ধ্রুবক (R)-এর মান SI এককে কত?", options: ["0.0821 J/mol·K", "8.314 J/mol·K", "1.987 J/mol·K", "8.314 L·atm/mol·K"], ans: 1, exp: "SI এককে সর্বজনীন গ্যাস ধ্রুবক R = 8.314 J·mol⁻¹·K⁻¹।" },
+            { id: 51, subject: "Chemistry", subBn: "রসায়ন", q: "কোন গ্যাসটি 'লাফিং গ্যাস' (Laughing Gas) নামে পরিচিত?", options: ["NO", "NO2", "N2O (নাইট্রাস অক্সাইড)", "NH3"], ans: 2, exp: "নাইট্রাস অক্সাইড (N2O) স্বল্প মাত্রায় শ্বাসের সাথে গ্রহণ করলে হাসির উদ্রেক হয়, তাই একে লাফিং গ্যাস বলে।" },
+            { id: 52, subject: "Chemistry", subBn: "রসায়ন", q: "অ্যালকেন প্রস্তুতির 'উর্টজ বিক্রিয়া' (Wurtz Reaction)-এ কোন ধাতু ব্যবহৃত হয়?", options: ["শুষ্ক ইথারে সোডিয়াম (Na)", "অনার্দ্র AlCl3", "নিকেল (Ni)", "জিংক (Zn)"], ans: 0, exp: "শুষ্ক ইথারে অ্যালকাইল হ্যালাইডের সাথে ধাতব সোডিয়ামের (Na) বিক্রিয়ায় উচ্চতর অ্যালকেন উৎপন্ন হয়।" },
+            { id: 53, subject: "Chemistry", subBn: "রসায়ন", q: "ভিনেগার হলো অ্যাসিটিক অ্যাসিডের কত শতাংশ জলীয় দ্রবণ?", options: ["1-2%", "6-10%", "30-40%", "99%"], ans: 1, exp: "অ্যাসিটিক অ্যাসিডের (CH3COOH) ৬% থেকে ১০% জলীয় দ্রবণকে ভিনেগার বলে, যা খাদ্য সংরক্ষণে ব্যবহৃত হয়।" },
+            { id: 54, subject: "Chemistry", subBn: "রসায়ন", q: "নিচের কোন মৌলটি সবচেয়ে বেশি তড়িৎ ঋণাত্মক (Most Electronegative)?", options: ["অক্সিজেন", "নাইট্রোজেন", "ক্লোরিন", "ফ্লোরিন"], ans: 3, exp: "পলিং স্কেলে ফ্লোরিনের (F) তড়িৎ ঋণাত্মকতার মান ৪.০, যা পর্যায় সারণির সকল মৌলের মধ্যে সর্বোচ্চ।" },
+            { id: 55, subject: "Chemistry", subBn: "রসায়ন", q: "ব্লু-ভিট্রিওল (Blue Vitriol) বা তুঁতের রাসায়নিক সংকেত কোনটি?", options: ["FeSO4·7H2O", "ZnSO4·7H2O", "CuSO4·5H2O", "MgSO4·7H2O"], ans: 2, exp: "কপার (II) সালফেট পেন্টাহাইড্রেট (CuSO4·5H2O) কে ব্লু-ভিট্রিওল বা তুঁতে বলে।" },
+
+            // ================= PHYSICS (Q56 - Q75) =================
+            { id: 56, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "কোনো ভেক্টর ক্ষেত্রের 'কার্ল' (Curl) শূন্য হলে ভেক্টর ক্ষেত্রটি কেমন হবে?", options: ["সলিডাল (Solenoidal)", "অঘূর্ণনশীল (Irrotational)", "ঘূর্ণনশীল", "অসংরক্ষণশীল"], ans: 1, exp: "কোনো ভেক্টর ক্ষেত্রের কার্ল (∇ × V = 0) শূন্য হলে ক্ষেত্রটি অঘূর্ণনশীল ও সংরক্ষণশীল হয়। আর ডাইভারজেন্স শূন্য হলে সলিনয়ডাল হয়।" },
+            { id: 57, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "একটি প্রাসকে (Projectile) আনুভূমিকের সাথে কত কোণে নিক্ষেপ করলে পাল্লা (Range) সর্বাধিক হবে?", options: ["30°", "45°", "60°", "90°"], ans: 1, exp: "পাল্লা R = (v₀² sin2θ)/g। θ = 45° হলে sin90° = 1 হয়, ফলে আনুভূমিক পাল্লা সর্বাধিক হয়।" },
+            { id: 58, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "পৃথিবীপৃষ্ঠ থেকে কোনো বস্তুর মুক্তিবেগের (Escape Velocity) মান কত?", options: ["7.9 km/s", "9.8 km/s", "11.2 km/s", "15.6 km/s"], ans: 2, exp: "পৃথিবীর মুক্তিবেগ ve = √(2gR) ≈ 11.2 km/s। এই বেগে নিক্ষেপ করলে বস্তু আর পৃথিবীতে ফিরে আসে না।" },
+            { id: 59, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "একটি ভূ-স্থির উপগ্রহের (Geostationary Satellite) পর্যায়কাল কত?", options: ["12 ঘণ্টা", "24 ঘণ্টা", "365 দিন", "1 ঘণ্টা"], ans: 1, exp: "ভূ-স্থির উপগ্রহ পৃথিবীর নিজ অক্ষের চারদিকে আবর্তনের সাথে তাল মিলিয়ে চলে, তাই এর পর্যায়কাল পৃথিবীর আহ্নিক গতির সমান অর্থাৎ ২৪ ঘণ্টা।" },
+            { id: 60, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "কোনো কঠিন পদার্থের পয়সনের অনুপাত (Poisson's Ratio, σ)-এর তাত্ত্বিক মানের সীমা কত?", options: ["0 থেকে 1", "-1 থেকে +0.5", "-0.5 থেকে +1", "0 থেকে 2"], ans: 1, exp: "পয়সনের অনুপাত (পার্শ্ব বিকৃতি / দৈর্ঘ্য বিকৃতি)-এর তাত্ত্বিক সীমা -1 < σ < 0.5। তবে বাস্তবে অধিকাংশ ধাতুর ক্ষেত্রে এটি 0 থেকে 0.5 এর মধ্যে থাকে।" },
+            { id: 61, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "একটি সেকেন্ড দোলকের (Second Pendulum) দোলনকাল কত?", options: ["1 সেকেন্ড", "2 সেকেন্ড", "0.5 সেকেন্ড", "4 সেকেন্ড"], ans: 1, exp: "যে সরল দোলকের একটি অর্ধদোলন সম্পন্ন করতে ১ সেকেন্ড সময় লাগে, তার পূর্ণ দোলনকাল বা পর্যায়কাল ২ সেকেন্ড। একে সেকেন্ড দোলক বলে।" },
+            { id: 62, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "একটি কার্নো ইঞ্জিন (Carnot Engine) 400 K ও 300 K তাপমাত্রার মধ্যে কাজ করলে এর কর্মদক্ষতা কত?", options: ["20%", "25%", "33.3%", "75%"], ans: 1, exp: "কর্মদক্ষতা η = (1 - T2/T1) × 100% = (1 - 300/400) × 100% = (1/4) × 100% = 25%।" },
+            { id: 63, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "রুদ্ধতাপীয় প্রক্রিয়ায় (Adiabatic Process) কোন ভৌত রাশিটি স্থির থাকে?", options: ["তাপমাত্রা", "চাপ", "এনট্রপি (Entropy)", "আয়তন"], ans: 2, exp: "রুদ্ধতাপীয় প্রক্রিয়ায় সিস্টেমে তাপের আদান-প্রদান শূন্য (dQ = 0), তাই এনট্রপির পরিবর্তন dS = dQ/T = 0; অর্থাৎ এনট্রপি স্থির থাকে।" },
+            { id: 64, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "কির্শফের প্রথম সূত্র (বিন্দু সূত্র) কোন সংরক্ষণশীলতা নীতি মেনে চলে?", options: ["শক্তির সংরক্ষণশীলতা", "চার্জের (আধানের) সংরক্ষণশীলতা", "ভরবেগের সংরক্ষণশীলতা", "ভরের সংরক্ষণশীলতা"], ans: 1, exp: "কির্শফের ১ম সূত্র (∑I = 0) চার্জের সংরক্ষণশীলতা এবং ২য় সূত্র (∑V = 0) শক্তির সংরক্ষণশীলতা নীতি অনুসরণ করে।" },
+            { id: 65, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "গ্যালভানোমিটারকে অ্যামিটারে (Ammeter) রূপান্তর করতে এর সাথে কীভাবে রোধ যুক্ত করতে হয়?", options: ["শ্রেণিতে উচ্চ রোধ", "সমান্তরালে স্বল্প মানের রোধ (শান্ট)", "শ্রেণিতে স্বল্প রোধ", "সমান্তরালে উচ্চ রোধ"], ans: 1, exp: "গ্যালভানোমিটারের সাথে সমান্তরালে একটি অতি ক্ষুদ্র রোধ (শান্ট) যুক্ত করলে তা অ্যামিটারে পরিণত হয়। আর শ্রেণিতে উচ্চ রোধ যুক্ত করলে ভোল্টমিটার হয়।" },
+            { id: 66, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "অপটিক্যাল ফাইবারে আলোর কোন ধর্মটি কাজে লাগানো হয়?", options: ["ব্যতিচার", "অপবর্তন", "পূর্ণ অভ্যন্তরীণ প্রতিফলন (Total Internal Reflection)", "সমবর্তন"], ans: 2, exp: "অপটিক্যাল ফাইবারে আলোক সংকেত বারবার পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে প্রায় কোনো শক্তির অপচয় ছাড়াই দীর্ঘ দূরত্ব অতিক্রম করে।" },
+            { id: 67, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "ইয়ং-এর দ্বি-চিড় পরীক্ষায় (Young's Double Slit Experiment) আলোর কোন ধর্ম প্রমাণিত হয়?", options: ["প্রতিসরণ", "ব্যতিচার (Interference)", "সমবর্তন", "আলোক তড়িৎ ক্রিয়া"], ans: 1, exp: "১৮০১ সালে থমাস ইয়ং দ্বি-চিড় পরীক্ষার মাধ্যমে আলোর তরঙ্গ ধর্ম ও ব্যতিচার (Interference) প্রমাণ করেন।" },
+            { id: 68, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "আলোক তড়িৎ ক্রিয়ায় (Photoelectric Effect) নিঃসৃত ফটোইলেকট্রনের সর্বোচ্চ গতিশক্তি নির্ভর করে আপতিত আলোর—", options: ["তীব্রতার উপর", "কম্পাঙ্কের (Frequency) উপর", "সময়ের উপর", "দিকের উপর"], ans: 1, exp: "আইনস্টাইনের আলোক তড়িৎ সমীকরণ অনুযায়ী, ফটোইলেকট্রনের সর্বোচ্চ গতিশক্তি আপতিত আলোর কম্পাঙ্কের সমানুপাতিক, তীব্রতার উপর নয়।" },
+            { id: 69, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "ডি ব্রগলির (de Broglie) তরঙ্গদৈর্ঘ্যের সমীকরণ কোনটি?", options: ["λ = h / p", "λ = h × p", "λ = p / h", "λ = hc / E²"], ans: 0, exp: "লুই ডি ব্রগলির মতে, p ভরবেগ সম্পন্ন যেকোনো গতিশীল কণার সাথে সংশ্লিষ্ট তরঙ্গদৈর্ঘ্য λ = h / p = h / mv।" },
+            { id: 70, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "একটি তেজস্ক্রিয় পদার্থের অর্ধায়ু (T½) এবং অবক্ষয় ধ্রুবক (λ)-এর মধ্যকার সঠিক সম্পর্ক কোনটি?", options: ["T½ = 0.693 × λ", "T½ = 0.693 / λ", "T½ = λ / 0.693", "T½ = 1 / λ"], ans: 1, exp: "তেজস্ক্রিয় পদার্থের অর্ধায়ু T½ = (ln 2) / λ = 0.693 / λ।" },
+            { id: 71, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "নিচের কোনগুলোকে 'সর্বজনীন লজিক গেট' (Universal Logic Gates) বলা হয়?", options: ["AND ও OR", "NOT ও XOR", "NAND ও NOR", "XNOR ও AND"], ans: 2, exp: "শুধুমাত্র NAND অথবা শুধুমাত্র NOR গেট ব্যবহার করে সকল মৌলিক ও যৌগিক গেট বাস্তবায়ন করা যায়, তাই এদের সর্বজনীন গেট বলে।" },
+            { id: 72, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "শব্দের তীব্রতা লেভেল (Intensity Level) পরিমাপের ব্যবহারিক একক কোনটি?", options: ["হার্জ (Hz)", "ডেসিবেল (dB)", "ওয়াট (W)", "প্যাসকেল (Pa)"], ans: 1, exp: "শব্দের তীব্রতা লেভেল পরিমাপের এসআই একক বেল (Bel) এবং ব্যবহারিক একক ডেসিবেল (dB)।" },
+            { id: 73, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "কৌণিক ভরবেগের (Angular Momentum) মাত্রা সমীকরণ কোনটি?", options: ["[MLT⁻¹]", "[ML²T⁻¹]", "[ML²T⁻²]", "[MLT⁻²]"], ans: 1, exp: "কৌণিক ভরবেগ L = r × p = r × mv। এর মাত্রা [L] × [M][LT⁻¹] = [ML²T⁻¹]।" },
+            { id: 74, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "কত তাপমাত্রায় সেলসিয়াস ও ফারেনহাইট স্কেলে একই পাঠ পাওয়া যায়?", options: ["0°", "-40°", "+40°", "-273°"], ans: 1, exp: "C/5 = (F-32)/9 সমীকরণে C = F = x বসালে পাওয়া যায় x = -40°।" },
+            { id: 75, subject: "Physics", subBn: "পদার্থবিজ্ঞান", q: "দৃশ্যমান আলোর কোন রঙের তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি?", options: ["বেগুনি", "নীল", "সবুজ", "লাল"], ans: 3, exp: "দৃশ্যমান আলোর বর্ণালীতে লাল রঙের তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি (প্রায় ৬২০-৭৫০ nm) এবং বেগুনি রঙের তরঙ্গদৈর্ঘ্য সবচেয়ে কম।" },
+
+            // ================= ENGLISH (Q76 - Q90) =================
+            { id: 76, subject: "English", subBn: "ইংরেজি", q: "Choose the correctly spelled word:", options: ["Diarrhoea", "Diarhoea", "Diarrheoa", "Diahorea"], ans: 0, exp: "ব্রিটিশ ইংরেজিতে সঠিক বানান 'Diarrhoea' (আমেরিকান ইংরেজিতে Diarrhea)। এটি মেডিকেল ভর্তি পরীক্ষায় বহুবার এসেছে।" },
+            { id: 77, subject: "English", subBn: "ইংরেজি", q: "Choose the correct spelling:", options: ["Lieutenent", "Lieutenant", "Leutenant", "Lietenent"], ans: 1, exp: "সঠিক বানান: Lie-u-ten-ant (Lieutenant)। মনে রাখার কৌশল: Lie + u + ten + ant।" },
+            { id: 78, subject: "English", subBn: "ইংরেজি", q: "He died _____ cholera, whereas his brother died _____ overeating.", options: ["from, of", "of, from", "by, of", "of, with"], ans: 1, exp: "কোনো রোগে মারা গেলে 'die of' এবং রোগ ছাড়া অন্য কারণে (যেমন: অতিভোজন, ক্ষুধা) মারা গেলে 'die from' বসে।" },
+            { id: 79, subject: "English", subBn: "ইংরেজি", q: "Neither Rina nor her friends _____ present in the meeting yesterday.", options: ["was", "were", "is", "has been"], ans: 1, exp: "Neither...nor দ্বারা দুটি Subject যুক্ত হলে নিকটবর্তী Subject (এখানে plural 'her friends') অনুযায়ী verb বসে। তাই past tense-এ 'were' হবে।" },
+            { id: 80, subject: "English", subBn: "ইংরেজি", q: "If I had known his address, I _____ him.", options: ["would visit", "will visit", "would have visited", "visited"], ans: 2, exp: "এটি 3rd Conditional: If + Past Perfect (had + V3), Subject + would have + V3।" },
+            { id: 81, subject: "English", subBn: "ইংরেজি", q: "What is the passive voice of 'Who taught you English?'", options: ["By whom were you taught English?", "By whom was you taught English?", "Who was taught you English?", "By whom you were taught English?"], ans: 0, exp: "Who যুক্ত Interrogative বাক্যের Passive করার নিয়ম: By whom + auxiliary verb (were) + subject (you) + V3 (taught) + বাকি অংশ?" },
+            { id: 82, subject: "English", subBn: "ইংরেজি", q: "The teacher said, 'The earth moves round the sun.' Its indirect speech is:", options: ["The teacher said that the earth moved round the sun.", "The teacher said that the earth moves round the sun.", "The teacher asked that the earth moves round the sun.", "The teacher told that the earth had moved round the sun."], ans: 1, exp: "Reported speech চিরন্তন সত্য (Universal truth) হলে Indirect speech-এ এর Tense-এর কোনো পরিবর্তন হয় না।" },
+            { id: 83, subject: "English", subBn: "ইংরেজি", q: "In the sentence 'He is a man of great wisdom', what part of speech is 'wisdom'?", options: ["Adjective", "Abstract Noun", "Adverb", "Verb"], ans: 1, exp: "'Wisdom' (প্রজ্ঞা) একটি গুণবাচক নাম, তাই এটি Abstract Noun।" },
+            { id: 84, subject: "English", subBn: "ইংরেজি", q: "What is the synonym of the word 'BENEVOLENT'?", options: ["Cruel", "Kind", "Selfish", "Hostile"], ans: 1, exp: "Benevolent অর্থ পরোপকারী বা দয়ালু, যার সমার্থক শব্দ (Synonym) হলো 'Kind' বা 'Generous'।" },
+            { id: 85, subject: "English", subBn: "ইংরেজি", q: "What is the antonym of the word 'EPHEMERAL'?", options: ["Short-lived", "Temporary", "Permanent", "Fragile"], ans: 2, exp: "Ephemeral অর্থ ক্ষণস্থায়ী। এর বিপরীত শব্দ (Antonym) হলো 'Permanent' (স্থায়ী)।" },
+            { id: 86, subject: "English", subBn: "ইংরেজি", q: "The idiom 'A white elephant' means:", options: ["A very rare animal", "A costly but useless possession", "An innocent person", "A great achievement"], ans: 1, exp: "'A white elephant' বাগধারাটির অর্থ হলো অত্যন্ত ব্যয়বহুল কিন্তু অকাজের কোনো সম্পদ।" },
+            { id: 87, subject: "English", subBn: "ইংরেজি", q: "A specialist who treats diseases of the heart is called a:", options: ["Neurologist", "Dermatologist", "Cardiologist", "Nephrologist"], ans: 2, exp: "হৃদ্‌রোগ বিশেষজ্ঞকে Cardiologist বলে। (Neurologist = স্নায়ুরোগ, Dermatologist = চর্মরোগ, Nephrologist = কিডনি রোগ)।" },
+            { id: 88, subject: "English", subBn: "ইংরেজি", q: "Which of the following sentences is grammatically correct?", options: ["He is senior than me.", "He is senior to me.", "He is more senior than me.", "He is senior from me."], ans: 1, exp: "Senior, junior, superior, inferior, prior ইত্যাদি লাতিন তুলনামূলক শব্দের পর 'than' না বসে 'to' বসে।" },
+            { id: 89, subject: "English", subBn: "ইংরেজি", q: "It is high time we _____ our bad habits.", options: ["change", "changed", "have changed", "will change"], ans: 1, exp: "'It is time' বা 'It is high time'-এর পর Subject থাকলে পরবর্তী Verb-টি Past Indefinite (V2) হয়।" },
+            { id: 90, subject: "English", subBn: "ইংরেজি", q: "The phrase 'At sixes and sevens' means:", options: ["In perfect order", "In a state of confusion or disorder", "At a fixed time", "Very early"], ans: 1, exp: "'At sixes and sevens' অর্থ এলোমেলো বা বিশৃঙ্খল অবস্থা (In disorder)।" },
+
+            // ================= GENERAL KNOWLEDGE (Q91 - Q100) =================
+            { id: 91, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "১৯৭১ সালের মহান মুক্তিযুদ্ধে সমগ্র বাংলাদেশকে কয়টি সেক্টরে বিভক্ত করা হয়েছিল?", options: ["৯টি", "১০টি", "১১টি", "১২টি"], ans: 2, exp: "১৯৭১ সালের মুক্তিযুদ্ধে রণকৌশলগত সুবিধার জন্য বাংলাদেশকে ১১টি সেক্টর এবং ৬৪টি সাব-সেক্টরে ভাগ করা হয়েছিল।" },
+            { id: 92, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "বাংলাদেশের মহান মুক্তিযুদ্ধে সর্বোচ্চ বীরত্বসূচক খেতাব 'বীরশ্রেষ্ঠ' লাভ করেন কতজন?", options: ["৫ জন", "৭ জন", "৬৮ জন", "১৭৫ জন"], ans: 1, exp: "মুক্তিযুদ্ধে অসামান্য বীরত্বের জন্য ৭ জনকে 'বীরশ্রেষ্ঠ' খেতাবে ভূষিত করা হয়।" },
+            { id: 93, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "মুজিবনগর সরকার (বাংলাদেশের প্রথম অস্থায়ী সরকার) কবে শপথ গ্রহণ করে?", options: ["১০ এপ্রিল ১৯৭১", "১৭ এপ্রিল ১৯৭১", "২৬ মার্চ ১৯৭১", "১৬ ডিসেম্বর ১৯৭১"], ans: 1, exp: "মুজিবনগর সরকার গঠিত হয় ১০ এপ্রিল ১৯৭১ এবং শপথ গ্রহণ করে ১৭ এপ্রিল ১৯৭১ মেহেরপুরের বৈদ্যনাথতলায়।" },
+            { id: 94, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে ২১শে ফেব্রুয়ারিকে ইউনেস্কো (UNESCO) কবে স্বীকৃতি দেয়?", options: ["১৭ নভেম্বর ১৯৯৯", "২১ ফেব্রুয়ারি ২০০০", "১৬ ডিসেম্বর ১৯৯৯", "১৭ নভেম্বর ১৯৯৮"], ans: 0, exp: "১৯৯৯ সালের ১৭ নভেম্বর প্যারিসে অনুষ্ঠিত ইউনেস্কোর ৩০তম সাধারণ সম্মেলনে ২১শে ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস ঘোষণা করা হয়।" },
+            { id: 95, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান কবে থেকে কার্যকর হয়?", options: ["৪ নভেম্বর ১৯৭২", "১৬ ডিসেম্বর ১৯৭২", "২৬ মার্চ ১৯৭২", "১৭ এপ্রিল ১৯৭২"], ans: 1, exp: "বাংলাদেশের সংবিধান গণপরিষদে গৃহীত হয় ৪ নভেম্বর ১৯৭২ এবং কার্যকর হয় ১৬ ডিসেম্বর ১৯৭২।" },
+            { id: 96, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "স্বপ্নের পদ্মা বহুমুখী সেতুর মূল সেতুর দৈর্ঘ্য কত কিলোমিটার?", options: ["4.80 কিমি", "5.50 কিমি", "6.15 কিমি", "6.50 কিমি"], ans: 2, exp: "পদ্মা বহুমুখী সেতুর মূল দৈর্ঘ্য ৬.১৫ কিলোমিটার এবং প্রস্থ ১৮.১০ মিটার। এতে ৪১টি স্প্যান ও ৪২টি পিলার রয়েছে।" },
+            { id: 97, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "ঢাকা মেডিকেল কলেজ (DMC) কত সালে প্রতিষ্ঠিত হয়?", options: ["১৯২১ সালে", "১৯৪৬ সালে", "১৯৫২ সালে", "১৯৭১ সালে"], ans: 1, exp: "ঢাকা মেডিকেল কলেজ ১০ জুলাই ১৯৪৬ সালে প্রতিষ্ঠিত হয়।" },
+            { id: 98, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর সদর দপ্তর কোথায় অবস্থিত?", options: ["নিউইয়র্ক, যুক্তরাষ্ট্র", "জেনেভা, সুইজারল্যান্ড", "প্যারিস, ফ্রান্স", "রোম, ইতালি"], ans: 1, exp: "বিশ্ব স্বাস্থ্য সংস্থা (WHO) ৭ এপ্রিল ১৯৪৮ সালে প্রতিষ্ঠিত হয় এবং এর সদর দপ্তর সুইজারল্যান্ডের জেনেভায়।" },
+            { id: 99, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "প্রতি বছর 'বিশ্ব স্বাস্থ্য দিবস' (World Health Day) পালিত হয় কোন তারিখে?", options: ["৭ এপ্রিল", "১ ডিসেম্বর", "২৪ অক্টোবর", "৮ মে"], ans: 0, exp: "WHO-এর প্রতিষ্ঠাবার্ষিকী উপলক্ষে প্রতি বছর ৭ এপ্রিল বিশ্ব স্বাস্থ্য দিবস পালিত হয়।" },
+            { id: 100, subject: "GK", subBn: "সাধারণ জ্ঞান", q: "পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন 'সুন্দরবন' বাংলাদেশের কোন জেলায় সবচেয়ে বেশি বিস্তৃত?", options: ["খুলনা", "সাতক্ষীরা", "বাগেরহাট", "বরগুনা"], ans: 2, exp: "বাংলাদেশের অংশে সুন্দরবনের মোট আয়তনের সর্বাধিক অংশ (প্রায় ৩৮%) বাগেরহাট জেলায় অবস্থিত।" }
+        ];
+
+        // ================= APPLICATION STATE =================
+        const state = {
+            answers: {},           // { qId: optionIndex (0..3) }
+            strictMode: false,     // Ballpoint pen lock mode
+            submitted: false,
+            started: false,
+            totalSeconds: 3600,    // 60 minutes
+            remainingSeconds: 3600,
+            timerInterval: null,
+            activeSubject: 'all',
+            candidateName: 'পরীক্ষার্থী',
+            rollDigits: ['2', '6', '1', '0', '4', '5'],
+            setCode: 'ক',
+            warned10m: false,
+            warned5m: false
+        };
+
+        const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+        const SET_CODES = ['ক', 'খ', 'গ', 'ঘ'];
+
+        // ================= WEB AUDIO API (SUBTLE PEN CLICK & TIMER BEEP) =================
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            return audioCtx;
+        }
+
+        function playPenClick() {
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(90, ctx.currentTime + 0.045);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        function playWarningBeep() {
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.36);
+            } catch (e) {}
+        }
+
+        // ================= TOAST NOTIFICATIONS =================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-gray-900 text-white border-gray-700',
+                warn: 'bg-amber-600 text-white border-amber-700',
+                danger: 'bg-red-700 text-white border-red-800',
+                success: 'bg-emerald-700 text-white border-emerald-800'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        // ================= INITIALIZATION & RENDERING =================
+        function initApp() {
+            renderQuestions();
+            renderOMRSheet();
+            renderRollGrid();
+            renderSetBubbles();
+            updateModeUI();
+        }
+
+        function startExam() {
+            const nameVal = document.getElementById('input-name').value.trim();
+            const rollVal = document.getElementById('input-roll').value.replace(/\D/g, '').padEnd(6, '0').slice(0, 6);
+            state.candidateName = nameVal || 'পরীক্ষার্থী';
+            state.rollDigits = rollVal.split('');
+            state.setCode = document.getElementById('input-set').value;
+            state.strictMode = document.getElementById('input-strict-mode').checked;
+            state.started = true;
+
+            document.getElementById('omr-display-name').textContent = state.candidateName;
+            document.getElementById('booklet-set-code').textContent = state.setCode;
+            renderRollGrid();
+            renderSetBubbles();
+            updateModeUI();
+
+            document.getElementById('start-modal').classList.add('hidden');
+            startTimer();
+            showToast('পরীক্ষা শুরু হয়েছে! শুভকামনা।', 'success');
+        }
+
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.submitted) {
+                    clearInterval(state.timerInterval);
+                    return;
+                }
+                state.remainingSeconds--;
+                updateTimerDisplay();
+
+                if (state.remainingSeconds === 600 && !state.warned10m) {
+                    state.warned10m = true;
+                    playWarningBeep();
+                    showToast('সতর্কতা: আর মাত্র ১০ মিনিট বাকি আছে!', 'warn');
+                }
+                if (state.remainingSeconds === 300 && !state.warned5m) {
+                    state.warned5m = true;
+                    playWarningBeep();
+                    showToast('জরুরি সতর্কতা: আর মাত্র ৫ মিনিট বাকি আছে!', 'danger');
+                }
+                if (state.remainingSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    playWarningBeep();
+                    showToast('সময় শেষ! আপনার OMR উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা দেওয়া হয়েছে।', 'danger');
+                    finalizeSubmission();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, state.remainingSeconds) / 60);
+            const secs = Math.max(0, state.remainingSeconds) % 60;
+            const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const el = document.getElementById('timer-display');
+            const box = document.getElementById('timer-box');
+            el.textContent = display;
+
+            if (state.remainingSeconds <= 300) {
+                el.className = 'font-mono-num text-base sm:text-lg font-bold tracking-wider text-red-400';
+                box.classList.add('border-red-500', 'timer-danger');
+            } else if (state.remainingSeconds <= 600) {
+                el.className = 'font-mono-num text-base sm:text-lg font-bold tracking-wider text-amber-400';
+                box.classList.add('border-amber-500');
+            }
+        }
+
+        // ================= QUESTION BOOKLET RENDERING =================
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            const filtered = state.activeSubject === 'all'
+                ? QUESTIONS
+                : QUESTIONS.filter(q => q.subject === state.activeSubject);
+
+            filtered.forEach(q => {
+                const card = document.createElement('div');
+                card.id = `q-card-${q.id}`;
+                card.className = 'bg-white/90 border border-gray-200/90 rounded-xl p-3.5 sm:p-4 shadow-xs transition';
+
+                const selectedOpt = state.answers[q.id];
+
+                let optionsHtml = '';
+                q.options.forEach((optText, idx) => {
+                    const isSelected = selectedOpt === idx;
+                    optionsHtml += `
+                        <button type="button"
+                            onclick="handleQuestionOptionClick(${q.id}, ${idx})"
+                            id="q-opt-${q.id}-${idx}"
+                            class="text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition flex items-start gap-2 ${
+                                isSelected
+                                    ? 'bg-rose-50 border-[#b91c4b] text-gray-900 font-semibold ring-1 ring-[#b91c4b]/30'
+                                    : 'bg-gray-50/70 border-gray-200 hover:bg-gray-100 text-gray-800'
+                            }">
+                            <span class="font-mono-num font-bold text-xs px-1.5 py-0.5 rounded ${
+                                isSelected ? 'bg-[#b91c4b] text-white' : 'bg-gray-200 text-gray-700'
+                            }">${OPTION_LABELS[idx]}</span>
+                            <span class="leading-snug">${optText}</span>
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2.5">
+                        <div class="flex items-start gap-2">
+                            <span class="font-mono-num font-bold text-xs sm:text-sm bg-gray-900 text-white px-2 py-0.5 rounded shrink-0">${String(q.id).padStart(2, '0')}</span>
+                            <h3 class="text-sm sm:text-[15px] font-semibold text-gray-900 leading-snug font-serif-bn">${q.q}</h3>
+                        </div>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 border border-gray-200 shrink-0">${q.subBn}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${optionsHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterQuestions(sub) {
+            state.activeSubject = sub;
+            document.querySelectorAll('.sub-tab').forEach(btn => {
+                if (btn.dataset.sub === sub) {
+                    btn.className = 'sub-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-[#18181b] text-white transition';
+                } else {
+                    btn.className = 'sub-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition';
+                }
+            });
+            renderQuestions();
+        }
+
+        function handleQuestionOptionClick(qId, optIdx) {
+            if (state.submitted) return;
+            const autoSync = document.getElementById('auto-sync-toggle').checked;
+            if (autoSync) {
+                bubbleOMR(qId, optIdx);
+            } else {
+                // Visual pencil tick only on question paper if Auto-Sync is OFF
+                for (let i = 0; i < 4; i++) {
+                    const btn = document.getElementById(`q-opt-${qId}-${i}`);
+                    if (btn) {
+                        btn.classList.remove('bg-amber-50', 'border-amber-500');
+                    }
+                }
+                const target = document.getElementById(`q-opt-${qId}-${optIdx}`);
+                if (target) target.classList.add('bg-amber-50', 'border-amber-500');
+                showToast(`প্রশ্ন ${qId}: এবার ডানপাশের OMR শীটে বৃত্ত ভরাট করুন।`, 'info');
+            }
+        }
+
+        // ================= REALISTIC OMR SHEET RENDERING =================
+        function renderOMRSheet() {
+            const container = document.getElementById('omr-grid-container');
+            container.innerHTML = '';
+
+            // 4 Columns: 1-25, 26-50, 51-75, 76-100
+            for (let col = 0; col < 4; col++) {
+                const colDiv = document.createElement('div');
+                colDiv.className = 'flex flex-col';
+
+                const start = col * 25 + 1;
+                const end = start + 24;
+
+                for (let qNum = start; qNum <= end; qNum++) {
+                    const row = document.createElement('div');
+                    row.className = `flex items-center justify-between px-1.5 py-[3.5px] ${qNum % 2 === 0 ? 'bg-[#fdf2f5]/70' : 'bg-white'}`;
+
+                    let bubblesHtml = '';
+                    for (let optIdx = 0; optIdx < 4; optIdx++) {
+                        const isFilled = state.answers[qNum] === optIdx;
+                        bubblesHtml += `
+                            <button type="button"
+                                id="omr-b-${qNum}-${optIdx}"
+                                onclick="bubbleOMR(${qNum}, ${optIdx})"
+                                aria-label="Question ${qNum} Option ${OPTION_LABELS[optIdx]}"
+                                class="omr-bubble ${isFilled ? 'filled' : ''}">${OPTION_LABELS[optIdx]}</button>
+                        `;
+                    }
+
+                    row.innerHTML = `
+                        <button type="button" onclick="scrollToQuestion(${qNum})" title="প্রশ্ন ${qNum}-এ যান" class="font-mono-num text-[10px] font-bold text-[#881337] hover:underline w-5 text-right pr-1 shrink-0">${String(qNum).padStart(2, '0')}</button>
+                        <div class="flex items-center gap-1">${bubblesHtml}</div>
+                    `;
+                    colDiv.appendChild(row);
+                }
+                container.appendChild(colDiv);
+            }
+        }
+
+        function bubbleOMR(qId, optIdx) {
+            if (state.submitted) return;
+
+            const currentAns = state.answers[qId];
+
+            // Strict Ballpoint Pen Mode check
+            if (state.strictMode && currentAns !== undefined) {
+                if (currentAns === optIdx) {
+                    showToast('বলপেন মোড: ভরাটকৃত বৃত্ত মুছে ফেলা যায় না!', 'warn');
+                } else {
+                    showToast('সতর্কতা: বলপেন মোডে একবার বৃত্ত ভরাট করলে পরিবর্তন করা যায় না! একাধিক বৃত্ত ভরাট করলে উত্তর বাতিল হবে।', 'danger');
+                }
+                return;
+            }
+
+            playPenClick();
+
+            // Practice Mode: toggle off if clicking the same bubble
+            if (!state.strictMode && currentAns === optIdx) {
+                delete state.answers[qId];
+            } else {
+                state.answers[qId] = optIdx;
+            }
+
+            updateSingleQuestionUI(qId);
+            updateAnsweredCounter();
+        }
+
+        function updateSingleQuestionUI(qId) {
+            const selected = state.answers[qId];
+
+            // Update OMR bubbles for this row
+            for (let i = 0; i < 4; i++) {
+                const b = document.getElementById(`omr-b-${qId}-${i}`);
+                if (b) {
+                    if (selected === i) b.classList.add('filled');
+                    else b.classList.remove('filled');
+                }
+
+                // Update Question Booklet option highlight if currently visible
+                const qOpt = document.getElementById(`q-opt-${qId}-${i}`);
+                if (qOpt) {
+                    const badge = qOpt.querySelector('span:first-child');
+                    if (selected === i) {
+                        qOpt.className = 'text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition flex items-start gap-2 bg-rose-50 border-[#b91c4b] text-gray-900 font-semibold ring-1 ring-[#b91c4b]/30';
+                        if (badge) badge.className = 'font-mono-num font-bold text-xs px-1.5 py-0.5 rounded bg-[#b91c4b] text-white';
+                    } else {
+                        qOpt.className = 'text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition flex items-start gap-2 bg-gray-50/70 border-gray-200 hover:bg-gray-100 text-gray-800';
+                        if (badge) badge.className = 'font-mono-num font-bold text-xs px-1.5 py-0.5 rounded bg-gray-200 text-gray-700';
+                    }
+                }
+            }
+        }
+
+        function updateAnsweredCounter() {
+            const count = Object.keys(state.answers).length;
+            document.getElementById('answered-count').textContent = `${count}/100`;
+        }
+
+        function scrollToQuestion(qNum) {
+            // Ensure 'all' filter is active if question isn't visible
+            if (!document.getElementById(`q-card-${qNum}`)) {
+                filterQuestions('all');
+            }
+            // On mobile, switch to Questions tab automatically
+            if (window.innerWidth < 1024) {
+                switchMobileTab('questions');
+            }
+            setTimeout(() => {
+                const card = document.getElementById(`q-card-${qNum}`);
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.classList.remove('q-flash');
+                    void card.offsetWidth;
+                    card.classList.add('q-flash');
+                }
+            }, 60);
+        }
+
+        // ================= ROLL NUMBER & SET CODE BUBBLES =================
+        function renderRollGrid() {
+            const grid = document.getElementById('omr-roll-grid');
+            const textEl = document.getElementById('omr-roll-text');
+            textEl.textContent = state.rollDigits.join('');
+            grid.innerHTML = '';
+
+            for (let col = 0; col < 6; col++) {
+                const colDiv = document.createElement('div');
+                colDiv.className = 'flex flex-col items-center gap-[2px]';
+                // Top digit box
+                colDiv.innerHTML = `<div class="w-5 h-5 border border-[#b91c4b] rounded-xs font-mono-num text-[11px] font-bold flex items-center justify-center bg-[#fdf2f5] text-gray-900 mb-0.5">${state.rollDigits[col]}</div>`;
+                for (let digit = 0; digit <= 9; digit++) {
+                    const isFilled = state.rollDigits[col] === String(digit);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `roll-bubble ${isFilled ? 'filled' : ''}`;
+                    btn.textContent = digit;
+                    btn.onclick = () => {
+                        if (state.submitted) return;
+                        state.rollDigits[col] = String(digit);
+                        playPenClick();
+                        renderRollGrid();
+                    };
+                    colDiv.appendChild(btn);
+                }
+                grid.appendChild(colDiv);
+            }
+        }
+
+        function renderSetBubbles() {
+            const container = document.getElementById('omr-set-bubbles');
+            container.innerHTML = '';
+            SET_CODES.forEach(code => {
+                const isFilled = state.setCode === code;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `omr-bubble ${isFilled ? 'filled' : ''}`;
+                btn.textContent = code;
+                btn.onclick = () => {
+                    if (state.submitted) return;
+                    state.setCode = code;
+                    document.getElementById('booklet-set-code').textContent = code;
+                    playPenClick();
+                    renderSetBubbles();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // ================= MODE TOGGLE & MOBILE TABS =================
+        function toggleStrictMode() {
+            if (state.submitted) return;
+            state.strictMode = !state.strictMode;
+            updateModeUI();
+            showToast(
+                state.strictMode
+                    ? 'বলপেন মোড চালু: একবার বৃত্ত ভরাট করলে পরিবর্তন করা যাবে না।'
+                    : 'প্র্যাকটিস মোড চালু: উত্তর পরিবর্তন বা মুছে ফেলা যাবে।',
+                state.strictMode ? 'warn' : 'info'
+            );
+        }
+
+        function updateModeUI() {
+            const dot = document.getElementById('mode-dot');
+            const label = document.getElementById('mode-label');
+            if (state.strictMode) {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                label.textContent = 'বলপেন মোড';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                label.textContent = 'প্র্যাকটিস মোড';
+            }
+        }
+
+        function switchMobileTab(tab) {
+            const qPanel = document.getElementById('question-panel');
+            const omrPanel = document.getElementById('omr-panel');
+            const qBtn = document.getElementById('tab-q-btn');
+            const omrBtn = document.getElementById('tab-omr-btn');
+
+            if (tab === 'questions') {
+                qPanel.classList.remove('hidden');
+                omrPanel.classList.add('hidden');
+                qBtn.className = 'py-2.5 text-center border-b-2 border-[#f43f5e] text-white bg-gray-800/60';
+                omrBtn.className = 'py-2.5 text-center border-b-2 border-transparent text-gray-400';
+            } else {
+                qPanel.classList.add('hidden');
+                omrPanel.classList.remove('hidden');
+                omrPanel.classList.add('flex');
+                omrBtn.className = 'py-2.5 text-center border-b-2 border-[#f43f5e] text-white bg-gray-800/60';
+                qBtn.className = 'py-2.5 text-center border-b-2 border-transparent text-gray-400';
+            }
+        }
+
+        function printBlankOMR() {
+            document.body.classList.add('print-blank-omr');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('print-blank-omr');
+            }, 500);
+        }
+
+        // ================= SUBMISSION & OMR EVALUATION =================
+        function openSubmitModal() {
+            if (state.submitted) return;
+            const answered = Object.keys(state.answers).length;
+            document.getElementById('submit-modal-summary').textContent =
+                `আপনি এখন পর্যন্ত ১০০টি প্রশ্নের মধ্যে ${answered}টি প্রশ্নের উত্তর ভরাট করেছেন (${100 - answered}টি অনুত্তরিত)।`;
+            const modal = document.getElementById('submit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function finalizeSubmission() {
+            closeSubmitModal();
+            state.submitted = true;
+            if (state.timerInterval) clearInterval(state.timerInterval);
+
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+
+            const subStats = {
+                Biology: { name: 'জীববিজ্ঞান', total: 30, correct: 0, wrong: 0, unanswered: 0 },
+                Chemistry: { name: 'রসায়ন', total: 25, correct: 0, wrong: 0, unanswered: 0 },
+                Physics: { name: 'পদার্থবিজ্ঞান', total: 20, correct: 0, wrong: 0, unanswered: 0 },
+                English: { name: 'ইংরেজি', total: 15, correct: 0, wrong: 0, unanswered: 0 },
+                GK: { name: 'সাধারণ জ্ঞান', total: 10, correct: 0, wrong: 0, unanswered: 0 }
+            };
+
+            QUESTIONS.forEach(q => {
+                const userAns = state.answers[q.id];
+                const st = subStats[q.subject];
+                if (userAns === undefined) {
+                    unanswered++;
+                    st.unanswered++;
+                } else if (userAns === q.ans) {
+                    correct++;
+                    st.correct++;
+                } else {
+                    wrong++;
+                    st.wrong++;
+                }
+            });
+
+            const penalty = wrong * 0.25;
+            const netScore = correct - penalty;
+            const attempted = correct + wrong;
+            const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+            // Time taken
+            const elapsed = state.totalSeconds - state.remainingSeconds;
+            const eMins = Math.floor(elapsed / 60);
+            const eSecs = elapsed % 60;
+
+            // Update Score Cards
+            document.getElementById('res-candidate-info').textContent =
+                `পরীক্ষার্থী: ${state.candidateName} • রোল: ${state.rollDigits.join('')} • সেট: ${state.setCode}`;
+            document.getElementById('res-net-score').textContent = netScore.toFixed(2);
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-correct-marks').textContent = `+${correct.toFixed(2)} নম্বর`;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-penalty').textContent = `-${penalty.toFixed(2)} কাটা গেছে`;
+            document.getElementById('res-unanswered').textContent = unanswered;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('res-time-taken').textContent =
+                `${String(eMins).padStart(2, '0')}:${String(eSecs).padStart(2, '0')}`;
+
+            // Merit Zone Badge
+            const badge = document.getElementById('res-merit-badge');
+            if (netScore >= 80) {
+                badge.textContent = 'DMC / SSMC মেধাক্রম জোন';
+                badge.className = 'mt-2 inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+            } else if (netScore >= 72) {
+                badge.textContent = 'শীর্ষ সরকারি মেডিকেল জোন';
+                badge.className = 'mt-2 inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800';
+            } else if (netScore >= 65) {
+                badge.textContent = 'সরকারি মেডিকেল প্রতিদ্বন্দ্বী জোন';
+                badge.className = 'mt-2 inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+            } else {
+                badge.textContent = 'আরও অনুশীলন প্রয়োজন';
+                badge.className = 'mt-2 inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+            }
+
+            // Subject Table
+            const tbody = document.getElementById('res-subject-tbody');
+            tbody.innerHTML = '';
+            Object.values(subStats).forEach(st => {
+                const subNet = st.correct - st.wrong * 0.25;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-2.5 font-semibold text-gray-800">${st.name} <span class="text-xs text-gray-400">(${st.total})</span></td>
+                    <td class="py-2.5 text-center font-mono-num font-bold text-green-700">${st.correct}</td>
+                    <td class="py-2.5 text-center font-mono-num font-bold text-red-600">${st.wrong}</td>
+                    <td class="py-2.5 text-right font-mono-num font-bold text-gray-900">${subNet.toFixed(2)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            renderEvaluatedOMR();
+            renderReviewList('all');
+
+            // Hide workspace, show result screen
+            document.getElementById('exam-workspace').classList.add('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderEvaluatedOMR() {
+            const container = document.getElementById('evaluated-omr-grid');
+            container.innerHTML = '';
+
+            for (let col = 0; col < 4; col++) {
+                const colDiv = document.createElement('div');
+                colDiv.className = 'flex flex-col';
+                const start = col * 25 + 1;
+                const end = start + 24;
+
+                for (let qNum = start; qNum <= end; qNum++) {
+                    const q = QUESTIONS[qNum - 1];
+                    const userAns = state.answers[qNum];
+                    const row = document.createElement('div');
+                    row.className = `flex items-center justify-between px-1.5 py-[3px] ${qNum % 2 === 0 ? 'bg-[#fdf2f5]/60' : 'bg-white'}`;
+
+                    let bubblesHtml = '';
+                    for (let idx = 0; idx < 4; idx++) {
+                        let extraClass = '';
+                        if (userAns === idx && idx === q.ans) {
+                            extraClass = 'eval-correct';
+                        } else if (userAns === idx && idx !== q.ans) {
+                            extraClass = 'eval-wrong';
+                        } else if (userAns !== undefined && idx === q.ans) {
+                            extraClass = 'eval-true-outline';
+                        } else if (userAns === undefined && idx === q.ans) {
+                            extraClass = 'eval-skipped-outline';
+                        }
+                        bubblesHtml += `<span class="omr-bubble !cursor-default ${extraClass}">${OPTION_LABELS[idx]}</span>`;
+                    }
+
+                    row.innerHTML = `
+                        <span class="font-mono-num text-[10px] font-bold text-gray-700 w-5 text-right pr-1">${String(qNum).padStart(2, '0')}</span>
+                        <div class="flex items-center gap-1">${bubblesHtml}</div>
+                    `;
+                    colDiv.appendChild(row);
+                }
+                container.appendChild(colDiv);
+            }
+        }
+
+        function renderReviewList(filterType) {
+            document.querySelectorAll('.rf-btn').forEach(btn => {
+                if (btn.dataset.rf === filterType) {
+                    btn.classList.add('ring-2', 'ring-gray-900');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-gray-900');
+                }
+            });
+
+            const container = document.getElementById('review-list-container');
+            container.innerHTML = '';
+
+            const filtered = QUESTIONS.filter(q => {
+                const u = state.answers[q.id];
+                if (filterType === 'correct') return u === q.ans;
+                if (filterType === 'wrong') return u !== undefined && u !== q.ans;
+                if (filterType === 'unanswered') return u === undefined;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">এই ক্যাটাগরিতে কোনো প্রশ্ন নেই।</div>`;
+                return;
+            }
+
+            filtered.forEach(q => {
+                const u = state.answers[q.id];
+                const isCorrect = u === q.ans;
+                const isUnanswered = u === undefined;
+
+                const statusBadge = isCorrect
+                    ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-800">সঠিক (+১)</span>'
+                    : isUnanswered
+                        ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">অনুত্তরিত (০)</span>'
+                        : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800">ভুল (-০.২৫)</span>';
+
+                const card = document.createElement('div');
+                card.className = 'border border-gray-200 rounded-xl p-4 bg-gray-50/50';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                        <div class="flex items-start gap-2">
+                            <span class="font-mono-num font-bold text-xs bg-gray-900 text-white px-2 py-0.5 rounded">${String(q.id).padStart(2, '0')}</span>
+                            <h4 class="text-sm sm:text-base font-bold text-gray-900 font-serif-bn">${q.q}</h4>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-gray-200 text-gray-600">${q.subBn}</span>
+                            ${statusBadge}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm my-2.5">
+                        ${q.options.map((opt, idx) => {
+                            let cls = 'bg-white border-gray-200 text-gray-700';
+                            if (idx === q.ans) cls = 'bg-green-50 border-green-500 text-green-900 font-bold';
+                            else if (idx === u && u !== q.ans) cls = 'bg-red-50 border-red-400 text-red-900 font-semibold line-through';
+                            return `<div class="px-3 py-1.5 rounded-lg border ${cls}"><strong class="font-mono-num mr-1.5">${OPTION_LABELS[idx]}.</strong>${opt}</div>`;
+                        }).join('')}
+                    </div>
+                    <div class="text-xs sm:text-sm bg-blue-50/80 border border-blue-200 rounded-lg p-2.5 text-blue-950">
+                        <strong class="text-blue-800">ব্যাখ্যা:</strong> ${q.exp}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function retakeExam() {
+            state.answers = {};
+            state.submitted = false;
+            state.remainingSeconds = state.totalSeconds;
+            state.warned10m = false;
+            state.warned5m = false;
+
+            document.getElementById('timer-box').classList.remove('border-red-500', 'border-amber-500', 'timer-danger');
+            document.getElementById('timer-display').className = 'font-mono-num text-base sm:text-lg font-bold tracking-wider text-white';
+            updateTimerDisplay();
+            updateAnsweredCounter();
+
+            renderQuestions();
+            renderOMRSheet();
+
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('exam-workspace').classList.remove('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('start-modal').classList.remove('hidden');
+        }
+
+        // Boot app
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
