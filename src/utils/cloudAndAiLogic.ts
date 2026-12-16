@@ -19,7 +19,7 @@ export type QuickCommandAction =
   | { action: 'add_journal'; text: string; message?: string }
   | { action: 'append_scratchpad'; text: string; message?: string }
   | { action: 'switch_view'; view: 'home' | 'focus' | 'rituals' | 'vault' | 'ledger' | 'gym' | 'curations'; message?: string }
-  | { action: 'set_theme'; theme: 'noir' | 'parchment' | 'celebration'; message?: string }
+  | { action: 'set_theme'; theme: 'noir' | 'parchment' | 'celebration' | 'victory'; message?: string }
   | { action: 'answer'; message: string };
 
 export function normalizeExpenseCategory(raw: string | undefined): ExpenseCategory {
@@ -125,7 +125,7 @@ export function parseQuickCommandResponse(rawReply: string): QuickCommandAction 
 
   if (action === 'set_theme') {
     const theme = typeof parsed.theme === 'string' ? parsed.theme.trim() : '';
-    if (theme === 'noir' || theme === 'parchment' || theme === 'celebration') {
+    if (theme === 'noir' || theme === 'parchment' || theme === 'celebration' || theme === 'victory') {
       return { action: 'set_theme', theme, message };
     }
   }

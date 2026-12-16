@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="noir">
+<html lang="en" data-theme="victory">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -87,6 +87,180 @@
         --heat-3: rgba(226, 190, 121, 0.76);
         --heat-4: #e2be79;
         --backdrop: rgba(12, 6, 9, 0.76);
+      }
+
+      [data-theme="victory"] {
+        --bg: #070d0a;
+        --surface: rgba(11, 18, 15, 0.72);
+        --surface-hover: rgba(18, 28, 23, 0.82);
+        --surface-subtle: rgba(9, 15, 12, 0.64);
+        --border: rgba(232, 220, 196, 0.17);
+        --border-strong: rgba(232, 220, 196, 0.32);
+        --text: #f2ece0;
+        --text-muted: #ada99d;
+        --accent: #d4b078;
+        --accent-soft: rgba(212, 176, 120, 0.16);
+        --accent-fg: #070d0a;
+        --danger: #d46b6b;
+        --heat-0: rgba(242, 236, 224, 0.07);
+        --heat-1: rgba(212, 176, 120, 0.28);
+        --heat-2: rgba(212, 176, 120, 0.52);
+        --heat-3: rgba(212, 176, 120, 0.76);
+        --heat-4: #d4b078;
+        --backdrop: rgba(6, 11, 9, 0.78);
+      }
+
+      /* =====================================================================
+         REAL ARCHIVAL PHOTO BACKGROUND THEME LAYER (VICTORY '71)
+         ===================================================================== */
+      .heritage-bg-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        background: #070d0a;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      [data-theme="victory"] .heritage-bg-layer {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .heritage-photo-left {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 55%;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 66%, transparent 100%);
+        mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 66%, transparent 100%);
+      }
+
+      .heritage-photo-left img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 56% 24%;
+        transform: scale(1.18) translate(3%, -4%);
+        filter: grayscale(100%) contrast(1.1) brightness(0.76) sepia(0.14);
+        opacity: 0.48;
+        user-select: none;
+      }
+
+      .heritage-photo-right {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 62%;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 66%, transparent 100%);
+        mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.92) 66%, transparent 100%);
+      }
+
+      .heritage-photo-right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+        transform: scale(1.24) translateY(-6%);
+        filter: grayscale(100%) contrast(1.14) brightness(0.72) sepia(0.12);
+        opacity: 0.5;
+        user-select: none;
+      }
+
+      .heritage-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 56% 48% at 78% 18%, rgba(168, 28, 46, 0.16) 0%, transparent 66%),
+          radial-gradient(ellipse 64% 58% at 18% 84%, rgba(12, 64, 42, 0.24) 0%, transparent 72%),
+          linear-gradient(180deg, rgba(6, 11, 9, 0.52) 0%, rgba(7, 12, 10, 0.36) 46%, rgba(6, 11, 9, 0.64) 100%);
+      }
+
+      .heritage-vignette {
+        position: absolute;
+        inset: 0;
+        box-shadow: inset 0 0 140px rgba(4, 8, 6, 0.72);
+      }
+
+      [data-theme="victory"] .app-shell {
+        background: transparent;
+      }
+
+      [data-theme="victory"] .rail {
+        background-color: rgba(7, 13, 10, 0.64);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      [data-theme="victory"] .topbar {
+        background-color: rgba(7, 13, 10, 0.68);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      [data-theme="victory"] .study-hub-hero,
+      [data-theme="victory"] .study-hub-card,
+      [data-theme="victory"] .lb-kpi,
+      [data-theme="victory"] .lb-table-wrap,
+      [data-theme="victory"] .offer-banner,
+      [data-theme="victory"] .metric-card,
+      [data-theme="victory"] .panel,
+      [data-theme="victory"] .card,
+      [data-theme="victory"] .modal-card,
+      [data-theme="victory"] .floating-concierge-pill,
+      [data-theme="victory"] .floating-concierge-window,
+      [data-theme="victory"] .cur-card,
+      [data-theme="victory"] .gym-panel,
+      [data-theme="victory"] .ritual-card,
+      [data-theme="victory"] .vault-panel,
+      [data-theme="victory"] .atelier-panel {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      [data-theme="victory"] .nav-btn[aria-current="page"] {
+        background-color: rgba(212, 176, 120, 0.14);
+        border-color: rgba(212, 176, 120, 0.34);
+      }
+
+      [data-theme="victory"] .floating-concierge-pill {
+        background: rgba(9, 15, 12, 0.84);
+        border-color: rgba(212, 176, 120, 0.36);
+      }
+
+      [data-theme="victory"] .floating-concierge-window {
+        background: rgba(9, 15, 12, 0.92);
+        border-color: rgba(212, 176, 120, 0.28);
+      }
+
+      @media (max-width: 900px) {
+        .heritage-photo-left {
+          width: 100%;
+          height: 52%;
+          bottom: auto;
+          -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 68%, transparent 100%);
+          mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 68%, transparent 100%);
+        }
+        .heritage-photo-right {
+          width: 100%;
+          height: 58%;
+          top: auto;
+          -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 68%, transparent 100%);
+          mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 68%, transparent 100%);
+        }
+      }
+
+      @media print {
+        .heritage-bg-layer {
+          display: none !important;
+        }
       }
 
       :root {
@@ -210,6 +384,8 @@
          ARCHITECTURAL APP SHELL
          ===================================================================== */
       .app-shell {
+        position: relative;
+        z-index: 1;
         display: flex;
         min-height: 100vh;
         width: 100%;
@@ -5599,6 +5775,18 @@
     </style>
   </head>
   <body>
+    <!-- REAL ARCHIVAL BACKGROUND THEME LAYER (VICTORY '71) -->
+    <div id="heritage-bg-layer" class="heritage-bg-layer no-print" aria-hidden="true">
+      <div class="heritage-photo-left">
+        <img src="/assets/aistudio/image_f9c4ceca.png" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="heritage-photo-right">
+        <img src="/assets/aistudio/image_9111a865.png" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="heritage-scrim"></div>
+      <div class="heritage-vignette"></div>
+    </div>
+
     <div id="app-shell" class="app-shell">
       <div id="rail-mobile-backdrop" class="rail-mobile-backdrop" aria-hidden="true"></div>
 
@@ -8232,7 +8420,7 @@
 
           return {
             version: 1,
-            theme: "noir",
+            theme: "victory",
             railCollapsed: false,
             priorities: [
               {
@@ -8492,10 +8680,19 @@
         function mergeWithDefaults(parsed) {
           const def = buildDefaultState();
           const merged = Object.assign({}, def, parsed || {});
+          const validThemes = ["victory", "noir", "parchment", "celebration"];
           merged.theme =
-            parsed && (parsed.theme === "parchment" || parsed.theme === "celebration")
+            parsed && validThemes.indexOf(parsed.theme) !== -1
               ? parsed.theme
-              : "noir";
+              : "victory";
+          try {
+            if (!localStorage.getItem("meridian.theme.victory71.v1")) {
+              merged.theme = "victory";
+              localStorage.setItem("meridian.theme.victory71.v1", "1");
+            }
+          } catch (_err) {
+            // ignore storage errors
+          }
           merged.railCollapsed = Boolean(parsed && parsed.railCollapsed);
           // Enforce strictly 3 priority slots
           const rawPriorities = Array.isArray(parsed && parsed.priorities) ? parsed.priorities : def.priorities;
@@ -8601,8 +8798,15 @@
           document.documentElement.setAttribute("data-theme", state.theme);
           const label = document.getElementById("theme-label");
           const icon = document.getElementById("theme-icon");
-          if (state.theme === "noir") {
+          const toggleBtn = document.getElementById("theme-toggle-btn");
+          if (state.theme === "victory") {
+            label.textContent = "Obsidian";
+            if (toggleBtn) toggleBtn.title = "Active Theme: Victory '71 · Click to switch to Obsidian Noir";
+            icon.innerHTML =
+              '<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"></path>';
+          } else if (state.theme === "noir") {
             label.textContent = "Parchment";
+            if (toggleBtn) toggleBtn.title = "Active Theme: Obsidian Noir · Click to switch to Warm Parchment";
             icon.innerHTML =
               '<circle cx="12" cy="12" r="4.5"></circle>' +
               '<line x1="12" y1="2.5" x2="12" y2="5"></line>' +
@@ -8611,12 +8815,16 @@
               '<line x1="19" y1="12" x2="21.5" y2="12"></line>';
           } else if (state.theme === "parchment") {
             label.textContent = "Celebration";
+            if (toggleBtn) toggleBtn.title = "Active Theme: Warm Parchment · Click to switch to Celebration Gala";
             icon.innerHTML =
               '<polygon points="12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5"></polygon>';
           } else {
-            label.textContent = "Obsidian";
+            label.textContent = "Victory ’71";
+            if (toggleBtn) toggleBtn.title = "Active Theme: Celebration Gala · Click to switch to Victory '71";
             icon.innerHTML =
-              '<path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"></path>';
+              '<rect x="3" y="4.5" width="18" height="15" rx="1.5"></rect>' +
+              '<circle cx="9.5" cy="10" r="1.5"></circle>' +
+              '<path d="M21 15.5l-4.5-4.5-6.5 6.5"></path>';
           }
           const offerThemeBtn = document.getElementById("offer-theme-btn");
           if (offerThemeBtn) {
@@ -10229,11 +10437,12 @@
           }
           if (
             "theme" in raw &&
+            raw.theme !== "victory" &&
             raw.theme !== "noir" &&
             raw.theme !== "parchment" &&
             raw.theme !== "celebration"
           ) {
-            return { valid: false, reason: 'Theme must be "noir", "parchment", or "celebration".' };
+            return { valid: false, reason: 'Theme must be "victory", "noir", "parchment", or "celebration".' };
           }
           return { valid: true };
         }
@@ -12639,9 +12848,9 @@
             switchView("atelier");
           });
 
-          // Theme cycle (Obsidian Noir -> Warm Parchment -> Celebration Gala)
+          // Theme cycle (Victory '71 -> Obsidian Noir -> Warm Parchment -> Celebration Gala)
           document.getElementById("theme-toggle-btn").addEventListener("click", function () {
-            const order = ["noir", "parchment", "celebration"];
+            const order = ["victory", "noir", "parchment", "celebration"];
             const nextIdx = (order.indexOf(state.theme) + 1) % order.length;
             state.theme = order[nextIdx];
             persist();
@@ -13728,6 +13937,7 @@
           { id: "view:ledger", label: "Ledger & Journal", group: "Navigate", hint: "05", keywords: "expenses spending money budget one line journal" },
           { id: "view:gym", label: "Mind Gym", group: "Navigate", hint: "06", keywords: "games spatial matrix sequence arithmetic schulte brain" },
           { id: "view:curations", label: "Curations", group: "Navigate", hint: "07", keywords: "curations cinema movies theaters music playlists youtube spotify hotels travel stays" },
+          { id: "theme:victory", label: "Victory ’71 Archival Theme", group: "Appearance", hint: "Photo", keywords: "theme victory 1971 bangladesh bijoy archival photo background" },
           { id: "theme:noir", label: "Obsidian Noir Theme", group: "Appearance", hint: "Dark", keywords: "theme obsidian dark black gold" },
           { id: "theme:parchment", label: "Warm Parchment Theme", group: "Appearance", hint: "Light", keywords: "theme parchment light paper bronze" },
           { id: "theme:celebration", label: "Celebration Gala Theme", group: "Appearance", hint: "Edition", keywords: "theme celebration burgundy champagne foil offer" },
@@ -13987,7 +14197,7 @@
               }
             } else if (
               parsed.action === "set_theme" &&
-              (parsed.theme === "noir" || parsed.theme === "parchment" || parsed.theme === "celebration")
+              (parsed.theme === "victory" || parsed.theme === "noir" || parsed.theme === "parchment" || parsed.theme === "celebration")
             ) {
               state.theme = parsed.theme;
               persist();
