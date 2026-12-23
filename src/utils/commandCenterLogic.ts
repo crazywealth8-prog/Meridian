@@ -299,10 +299,9 @@ export function validateBackupPayload(raw: unknown): { valid: boolean; reason?: 
     'theme' in obj &&
     obj.theme !== 'noir' &&
     obj.theme !== 'parchment' &&
-    obj.theme !== 'celebration' &&
-    obj.theme !== 'victory'
+    obj.theme !== 'celebration'
   ) {
-    return { valid: false, reason: 'Theme must be "victory", "noir", "parchment", or "celebration".' };
+    return { valid: false, reason: 'Theme must be "noir", "parchment", or "celebration".' };
   }
   return { valid: true };
 }
