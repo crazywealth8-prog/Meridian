@@ -645,6 +645,42 @@
         flex: 0 0 18px;
       }
 
+      .auth-nopopup-row {
+        margin-top: 9px;
+        text-align: center;
+      }
+
+      .auth-nopopup-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        min-height: 32px;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 11.5px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+      }
+
+      .auth-nopopup-action:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+        background: var(--surface-hover);
+      }
+
+      .auth-nopopup-action.highlighted {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
       .auth-inbox-banner {
         display: flex;
         align-items: flex-start;
@@ -4962,6 +4998,26 @@
                   <span class="gsi-material-button-contents">Sign in with Google</span>
                 </div>
               </button>
+              <div class="auth-nopopup-row">
+                <button
+                  id="auth-google-redirect-btn"
+                  class="auth-nopopup-action"
+                  type="button"
+                  style="display: none"
+                >
+                  Pop-ups blocked? Continue without pop-up →
+                </button>
+                <a
+                  id="auth-google-fulltab-link"
+                  class="auth-nopopup-action"
+                  href="/?gmail_redirect=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="display: none"
+                >
+                  Pop-ups blocked by Chrome? Continue in Full Tab (No Pop-ups) →
+                </a>
+              </div>
             </div>
 
             <div id="auth-gmail-connected" style="display: none">
@@ -13788,10 +13844,19 @@
           const connectedEl = document.getElementById("auth-gmail-connected");
           const connectedLabel = document.getElementById("auth-gmail-connected-label");
           const serverReadyEl = document.getElementById("auth-server-mail-ready");
+          const redirectBtn = document.getElementById("auth-google-redirect-btn");
+          const fullTabLink = document.getElementById("auth-google-fulltab-link");
           if (!panel) return;
 
-          const stillChecking = !serverMailChecked && gmailBridgeState.isCheckingAuth;
-          if (checkingEl) checkingEl.style.display = stillChecking ? "block" : "none";
+          const stillChecking =
+            gmailBridgeState.isRedirecting ||
+            (!serverMailChecked && gmailBridgeState.isCheckingAuth);
+          if (checkingEl) {
+            checkingEl.style.display = stillChecking ? "block" : "none";
+            checkingEl.textContent = gmailBridgeState.isRedirecting
+              ? "Opening Google sign-in without pop-ups..."
+              : "Checking email delivery channel...";
+          }
 
           if (stillChecking) {
             if (disconnectedEl) disconnectedEl.style.display = "none";
@@ -13807,6 +13872,9 @@
             if (connectedEl) connectedEl.style.display = "block";
             if (connectedLabel) {
               connectedLabel.textContent = "Gmail connected · " + (gmailBridgeState.email || "Ready");
+            }
+            if (gmailBridgeState.notice) {
+              setAuthAlert("auth-cred-alert", gmailBridgeState.notice, "info");
             }
             // Convenience pre-fill if user hasn't typed an email/name yet
             const loginEmailEl = document.getElementById("auth-login-email");
@@ -13833,6 +13901,17 @@
           if (connectedEl) connectedEl.style.display = "none";
           if (serverReadyEl) serverReadyEl.style.display = "none";
           if (disconnectedEl) disconnectedEl.style.display = "block";
+
+          const inIframe = Boolean(gmailBridgeState.inIframe);
+          if (redirectBtn) {
+            redirectBtn.style.display = inIframe ? "none" : "inline-flex";
+          }
+          if (fullTabLink) {
+            fullTabLink.style.display = inIframe ? "inline-flex" : "none";
+            if (gmailBridgeState.fullTabUrl) {
+              fullTabLink.setAttribute("href", gmailBridgeState.fullTabUrl);
+            }
+          }
         }
 
         function attachGmailBridge() {
@@ -14057,32 +14136,67 @@
             }
           });
 
+          const googleRedirectBtn = document.getElementById("auth-google-redirect-btn");
+          const googleFullTabLink = document.getElementById("auth-google-fulltab-link");
+
           if (googleConnectBtn) {
-            googleConnectBtn.addEventListener("click", async function () {
+            googleConnectBtn.addEventListener("click", function () {
               const bridge = getGmailBridge();
               if (!bridge) {
                 setAuthAlert("auth-cred-alert", "Google sign-in is still loading. Please try again in a moment.", "error");
                 return;
               }
+              // Start popup synchronously inside the click gesture BEFORE toggling DOM disabled state
+              const connectPromise = bridge.connectGmail();
               setAuthAlert("auth-cred-alert", "");
               googleConnectBtn.disabled = true;
+
+              connectPromise
+                .then(function (connected) {
+                  if (connected && connected.connected) {
+                    gmailBridgeState = connected;
+                    renderGmailDeliveryPanel();
+                    setAuthAlert(
+                      "auth-cred-alert",
+                      "Gmail connected (" + connected.email + "). Your 6-digit verification code will be sent to your inbox.",
+                      "info"
+                    );
+                  }
+                })
+                .catch(function (err) {
+                  const guidance =
+                    (err && err.guidance) ||
+                    (bridge && typeof bridge.classifyError === "function"
+                      ? bridge.classifyError(err)
+                      : {
+                          message:
+                            "Could not complete Google sign-in. Use the no-popup option below to connect Gmail.",
+                          highlightNoPopupOption: true,
+                        });
+                  setAuthAlert("auth-cred-alert", guidance.message, "error");
+                  if (guidance.highlightNoPopupOption) {
+                    if (googleRedirectBtn) googleRedirectBtn.classList.add("highlighted");
+                    if (googleFullTabLink) googleFullTabLink.classList.add("highlighted");
+                  }
+                })
+                .finally(function () {
+                  googleConnectBtn.disabled = false;
+                });
+            });
+          }
+
+          if (googleRedirectBtn) {
+            googleRedirectBtn.addEventListener("click", async function () {
+              const bridge = getGmailBridge();
+              if (!bridge || typeof bridge.connectGmailViaRedirect !== "function") return;
+              setAuthAlert("auth-cred-alert", "Redirecting to Google sign-in (no pop-ups needed)...", "info");
+              googleRedirectBtn.disabled = true;
               try {
-                const connected = await bridge.connectGmail();
-                gmailBridgeState = connected;
-                renderGmailDeliveryPanel();
-                setAuthAlert(
-                  "auth-cred-alert",
-                  "Gmail connected (" + connected.email + "). Your 6-digit verification code will be sent to your inbox.",
-                  "info"
-                );
+                await bridge.connectGmailViaRedirect();
               } catch (err) {
-                const msg =
-                  err && err.code === "auth/popup-closed-by-user"
-                    ? "Google sign-in was cancelled. Click Sign in with Google to connect Gmail."
-                    : "Could not complete Google sign-in. Allow pop-ups for this site and try again.";
-                setAuthAlert("auth-cred-alert", msg, "error");
-              } finally {
-                googleConnectBtn.disabled = false;
+                const guidance = bridge.classifyError(err);
+                setAuthAlert("auth-cred-alert", guidance.message, "error");
+                googleRedirectBtn.disabled = false;
               }
             });
           }
