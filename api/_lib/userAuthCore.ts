@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import nodemailer from 'nodemailer';
 import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
 import type { HttpLikeRequest, HttpLikeResponse } from './syncCore.ts';
 
@@ -532,48 +533,302 @@ function getDefaultAuthStore(): AuthStore {
   return createLocalAuthStore();
 }
 
-export interface CodeDeliveryResult {
-  deliveryMode: 'email' | 'preview-channel';
-  previewCode?: string;
+export type DeliveryMode = 'gmail' | 'email';
+
+export interface CodeDeliveryContext {
+  gmailAccessToken?: string;
+  fetchImpl?: typeof fetch;
 }
 
-async function dispatchVerificationCode(
+export interface CodeDeliveryResult {
+  deliveryMode: DeliveryMode;
+  provider: 'gmail' | 'resend' | 'brevo' | 'smtp';
+  messageId?: string;
+}
+
+export class MailDeliveryError extends Error {
+  statusCode: number;
+  code: 'EMAIL_NOT_CONFIGURED' | 'GMAIL_UNAUTHORIZED' | 'DELIVERY_FAILED';
+
+  constructor(
+    statusCode: number,
+    code: 'EMAIL_NOT_CONFIGURED' | 'GMAIL_UNAUTHORIZED' | 'DELIVERY_FAILED',
+    message: string
+  ) {
+    super(message);
+    this.name = 'MailDeliveryError';
+    this.statusCode = statusCode;
+    this.code = code;
+  }
+}
+
+export function sanitizeHeaderValue(value: string): string {
+  return String(value || '')
+    .replace(/[\r\n\0-\x1f\x7f]+/g, ' ')
+    .trim()
+    .slice(0, 200);
+}
+
+function escapeHtmlBasic(value: string): string {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function buildGmailRawMessage(params: {
+  toEmail: string;
+  recipientName: string;
+  code: string;
+  purpose: 'signup' | 'login';
+}): string {
+  const safeTo = sanitizeHeaderValue(params.toEmail);
+  if (!isValidEmail(safeTo)) {
+    throw new MailDeliveryError(400, 'DELIVERY_FAILED', 'Invalid recipient email address.');
+  }
+  const safeCode = String(params.code || '').replace(/\D/g, '').slice(0, 6);
+  const safeName = sanitizeHeaderValue(params.recipientName) || 'Member';
+  const actionLabel = params.purpose === 'signup' ? 'account verification' : 'sign-in verification';
+  const subject = sanitizeHeaderValue(
+    params.purpose === 'signup'
+      ? `Meridian Verification Code: ${safeCode}`
+      : `Meridian Sign-In Code: ${safeCode}`
+  );
+  const boundary = `meridian_${crypto.randomBytes(12).toString('hex')}`;
+
+  const plainText = [
+    `Hello ${safeName},`,
+    '',
+    `Your single-use Meridian ${actionLabel} code is: ${safeCode}`,
+    '',
+    'This code expires in 5 minutes and can only be used once.',
+    'If you did not request this verification code, you can safely ignore this email.',
+  ].join('\r\n');
+
+  const htmlBody = [
+    '<!DOCTYPE html><html><body style="margin:0;padding:24px;background:#0b0b0d;color:#f3f3f1;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">',
+    '<div style="max-width:460px;margin:0 auto;padding:28px;border:1px solid #26262a;border-radius:10px;background:#121215;">',
+    '<div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#c9a96e;margin-bottom:10px;">MERIDIAN SECURITY</div>',
+    `<h2 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#ffffff;">${params.purpose === 'signup' ? 'Verify Your Account' : 'Sign-In Verification'}</h2>`,
+    `<p style="margin:0 0 18px;font-size:14px;line-height:1.55;color:#a1a1aa;">Hello ${escapeHtmlBasic(safeName)}, enter the single-use 6-digit code below to unlock Meridian:</p>`,
+    `<div style="padding:16px 20px;border:1px solid rgba(201,169,110,0.4);border-radius:8px;background:#19181c;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:32px;font-weight:700;letter-spacing:0.32em;color:#e5c88c;">${safeCode}</div>`,
+    '<p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#71717a;">This code expires in 5 minutes and is valid for one attempt session only. If you did not request it, ignore this message.</p>',
+    '</div></body></html>',
+  ].join('');
+
+  const mime = [
+    `To: ${safeTo}`,
+    `Subject: ${subject}`,
+    'MIME-Version: 1.0',
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    '',
+    `--${boundary}`,
+    'Content-Type: text/plain; charset="UTF-8"',
+    'Content-Transfer-Encoding: 7bit',
+    '',
+    plainText,
+    '',
+    `--${boundary}`,
+    'Content-Type: text/html; charset="UTF-8"',
+    'Content-Transfer-Encoding: 7bit',
+    '',
+    htmlBody,
+    '',
+    `--${boundary}--`,
+  ].join('\r\n');
+
+  return Buffer.from(mime, 'utf8').toString('base64url');
+}
+
+export function getServerMailProvider(): 'resend' | 'brevo' | 'smtp' | null {
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  if (resendKey && !resendKey.startsWith('MY_')) return 'resend';
+
+  const brevoKey = (process.env.BREVO_API_KEY || '').trim();
+  if (brevoKey && !brevoKey.startsWith('MY_')) return 'brevo';
+
+  const gmailUser = (process.env.GMAIL_USER || '').trim();
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
+  if (gmailUser && gmailPass && !gmailPass.startsWith('MY_')) return 'smtp';
+
+  const smtpHost = (process.env.SMTP_HOST || '').trim();
+  const smtpUser = (process.env.SMTP_USER || '').trim();
+  const smtpPass = (process.env.SMTP_PASS || '').trim();
+  if (smtpHost && smtpUser && smtpPass && !smtpPass.startsWith('MY_')) return 'smtp';
+
+  return null;
+}
+
+function extractGmailAccessToken(req: HttpLikeRequest): string {
+  const customHeader = req.headers['x-gmail-access-token'];
+  const customVal = Array.isArray(customHeader) ? customHeader[0] || '' : customHeader || '';
+  const candidate = customVal.trim() || extractBearerToken(req);
+  if (!candidate || candidate.length > 4096 || /[\r\n\s]/.test(candidate)) {
+    return '';
+  }
+  return candidate;
+}
+
+export async function dispatchVerificationCode(
   email: string,
   name: string,
   code: string,
-  purpose: 'signup' | 'login'
+  purpose: 'signup' | 'login',
+  context: CodeDeliveryContext = {}
 ): Promise<CodeDeliveryResult> {
-  const resendKey = (process.env.RESEND_API_KEY || '').trim();
-  const fromEmail = (process.env.RESEND_FROM_EMAIL || 'Meridian Security <onboarding@resend.dev>').trim();
+  const fetchFn = context.fetchImpl || fetch;
+  const safeName = sanitizeHeaderValue(name) || 'Member';
+  const subject = sanitizeHeaderValue(
+    purpose === 'signup'
+      ? `Meridian Verification Code: ${code}`
+      : `Meridian Sign-In Code: ${code}`
+  );
+  const plainText = `Hello ${safeName},\n\nYour single-use Meridian verification code is: ${code}\n\nThis code expires in 5 minutes. If you did not request this sign-in, ignore this email.`;
 
+  // 1. Real delivery via user's connected Gmail account (Gmail API)
+  const gmailToken = (context.gmailAccessToken || '').trim();
+  if (gmailToken) {
+    const raw = buildGmailRawMessage({
+      toEmail: email,
+      recipientName: safeName,
+      code,
+      purpose,
+    });
+    const response = await fetchFn('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${gmailToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ raw }),
+    });
+    if (response.status === 401 || response.status === 403) {
+      throw new MailDeliveryError(
+        401,
+        'GMAIL_UNAUTHORIZED',
+        'Your Gmail connection expired or lacks send permission. Please click "Sign in with Google" again.'
+      );
+    }
+    if (!response.ok) {
+      let detail = '';
+      try {
+        const errJson = (await response.json()) as { error?: { message?: string } };
+        detail = errJson?.error?.message ? ` (${errJson.error.message})` : '';
+      } catch {
+        // ignore JSON parse failure
+      }
+      throw new MailDeliveryError(
+        502,
+        'DELIVERY_FAILED',
+        `Gmail could not deliver the verification email${detail}. Please try again.`
+      );
+    }
+    let messageId: string | undefined;
+    try {
+      const okJson = (await response.json()) as { id?: string };
+      if (okJson && typeof okJson.id === 'string') {
+        messageId = okJson.id;
+      }
+    } catch {
+      // optional metadata
+    }
+    return { deliveryMode: 'gmail', provider: 'gmail', messageId };
+  }
+
+  // 2. Server-side Resend API
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  const resendFrom = (process.env.RESEND_FROM_EMAIL || 'Meridian Security <onboarding@resend.dev>').trim();
   if (resendKey && !resendKey.startsWith('MY_')) {
-    const subject =
-      purpose === 'signup'
-        ? `Meridian Verification Code: ${code}`
-        : `Meridian Sign-In Verification Code: ${code}`;
-    const response = await fetch('https://api.resend.com/emails', {
+    const response = await fetchFn('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${resendKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: fromEmail,
+        from: resendFrom,
         to: [email],
         subject,
-        text: `Hello ${name || 'Member'},\n\nYour single-use Meridian verification code is: ${code}\n\nThis code expires in 5 minutes. If you did not request this sign-in, ignore this email.`,
+        text: plainText,
       }),
     });
     if (!response.ok) {
-      throw new Error('Could not send verification email via configured mail provider.');
+      throw new MailDeliveryError(
+        502,
+        'DELIVERY_FAILED',
+        'Could not send verification email via configured Resend provider.'
+      );
     }
-    return { deliveryMode: 'email' };
+    return { deliveryMode: 'email', provider: 'resend' };
   }
 
-  return {
-    deliveryMode: 'preview-channel',
-    previewCode: code,
-  };
+  // 3. Server-side Brevo API
+  const brevoKey = (process.env.BREVO_API_KEY || '').trim();
+  const brevoFrom = (process.env.BREVO_FROM_EMAIL || '').trim();
+  if (brevoKey && !brevoKey.startsWith('MY_')) {
+    const response = await fetchFn('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': brevoKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: 'Meridian Security', email: brevoFrom || email },
+        to: [{ email, name: safeName }],
+        subject,
+        textContent: plainText,
+      }),
+    });
+    if (!response.ok) {
+      throw new MailDeliveryError(
+        502,
+        'DELIVERY_FAILED',
+        'Could not send verification email via configured Brevo provider.'
+      );
+    }
+    return { deliveryMode: 'email', provider: 'brevo' };
+  }
+
+  // 4. Server-side Gmail App Password or generic SMTP via Nodemailer
+  const gmailUser = (process.env.GMAIL_USER || '').trim();
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
+  const smtpHost = (process.env.SMTP_HOST || '').trim();
+  const smtpPort = Number(process.env.SMTP_PORT || 587);
+  const smtpUser = (process.env.SMTP_USER || '').trim();
+  const smtpPass = (process.env.SMTP_PASS || '').trim();
+  const smtpFrom = (process.env.SMTP_FROM || gmailUser || smtpUser).trim();
+
+  if ((gmailUser && gmailPass && !gmailPass.startsWith('MY_')) || (smtpHost && smtpUser && smtpPass && !smtpPass.startsWith('MY_'))) {
+    const transporter =
+      gmailUser && gmailPass
+        ? nodemailer.createTransport({
+            service: 'gmail',
+            auth: { user: gmailUser, pass: gmailPass },
+          })
+        : nodemailer.createTransport({
+            host: smtpHost,
+            port: smtpPort,
+            secure: smtpPort === 465,
+            auth: { user: smtpUser, pass: smtpPass },
+          });
+
+    const info = await transporter.sendMail({
+      from: smtpFrom.includes('<') ? smtpFrom : `Meridian Security <${smtpFrom}>`,
+      to: email,
+      subject,
+      text: plainText,
+    });
+    return { deliveryMode: 'email', provider: 'smtp', messageId: info?.messageId };
+  }
+
+  // 5. Fail closed: never leak a fake on-screen OTP when no real email transport is active
+  throw new MailDeliveryError(
+    503,
+    'EMAIL_NOT_CONFIGURED',
+    'No email delivery channel is active. Click "Sign in with Google" to send real 6-digit verification codes via Gmail.'
+  );
 }
 
 export function maskEmailAddress(email: string): string {
@@ -589,6 +844,7 @@ export interface HandleUserAuthOptions {
   store?: AuthStore;
   now?: () => number;
   deliverCode?: typeof dispatchVerificationCode;
+  fetchImpl?: typeof fetch;
 }
 
 export async function handleUserAuthRequest(
@@ -608,15 +864,17 @@ export async function handleUserAuthRequest(
   }
 
   try {
-    // GET /api/auth -> Verify active Bearer session token
+    // GET /api/auth -> Verify active Bearer session token + report server email provider readiness
     if (method === 'GET') {
+      const serverProvider = getServerMailProvider();
       const token = extractBearerToken(req);
       if (!token) {
         res.status(200).json({
           ok: true,
           authenticated: false,
           storage: store.mode,
-          emailConfigured: Boolean((process.env.RESEND_API_KEY || '').trim()),
+          emailConfigured: Boolean(serverProvider),
+          emailProvider: serverProvider,
         });
         return;
       }
@@ -646,6 +904,8 @@ export async function handleUserAuthRequest(
         ok: true,
         authenticated: true,
         storage: store.mode,
+        emailConfigured: Boolean(serverProvider),
+        emailProvider: serverProvider,
         user: {
           id: session.userId,
           email: session.email,
@@ -666,7 +926,7 @@ export async function handleUserAuthRequest(
     const action = typeof body.action === 'string' ? body.action.trim().toLowerCase() : '';
     const now = nowFn();
 
-    // 1. REGISTER (Creates unverified account + sends mandatory 6-digit verification code)
+    // 1. REGISTER (Creates unverified account + sends mandatory 6-digit verification email)
     if (action === 'register') {
       const email = normalizeEmail(body.email);
       const name = sanitizeDisplayName(body.name);
@@ -712,6 +972,14 @@ export async function handleUserAuthRequest(
 
       const challengeId = crypto.randomBytes(18).toString('hex');
       const code = String(crypto.randomInt(100000, 1000000));
+      const gmailAccessToken = extractGmailAccessToken(req);
+
+      // Dispatch real email BEFORE persisting challenge so failed delivery leaves no orphan state
+      const delivery = await deliverFn(user.email, user.name, code, 'signup', {
+        gmailAccessToken,
+        fetchImpl: options.fetchImpl,
+      });
+
       const challenge: AuthChallengeRecord = {
         challengeId,
         userId: user.id,
@@ -725,7 +993,6 @@ export async function handleUserAuthRequest(
       };
       await store.saveChallenge(challenge);
 
-      const delivery = await deliverFn(user.email, user.name, code, 'signup');
       res.status(200).json({
         ok: true,
         step: 'verify',
@@ -735,12 +1002,12 @@ export async function handleUserAuthRequest(
         expiresInSeconds: Math.floor(CHALLENGE_TTL_MS / 1000),
         resendCooldownSeconds: Math.floor(CHALLENGE_RESEND_COOLDOWN_MS / 1000),
         deliveryMode: delivery.deliveryMode,
-        ...(delivery.previewCode ? { previewCode: delivery.previewCode } : {}),
+        provider: delivery.provider,
       });
       return;
     }
 
-    // 2. LOGIN (Strict password check + brute-force lockout + mandatory 6-digit verification challenge)
+    // 2. LOGIN (Strict password check + brute-force lockout + mandatory 6-digit email verification)
     if (action === 'login') {
       const email = normalizeEmail(body.email);
       const password = typeof body.password === 'string' ? body.password : '';
@@ -794,7 +1061,7 @@ export async function handleUserAuthRequest(
         return;
       }
 
-      // Reset failure counter on valid password, then require Step 2 verification code
+      // Reset failure counter on valid password, then require Step 2 email verification code
       await store.saveUser({
         ...user,
         failedAttempts: 0,
@@ -804,6 +1071,13 @@ export async function handleUserAuthRequest(
       const purpose: 'signup' | 'login' = user.verified ? 'login' : 'signup';
       const challengeId = crypto.randomBytes(18).toString('hex');
       const code = String(crypto.randomInt(100000, 1000000));
+      const gmailAccessToken = extractGmailAccessToken(req);
+
+      const delivery = await deliverFn(user.email, user.name, code, purpose, {
+        gmailAccessToken,
+        fetchImpl: options.fetchImpl,
+      });
+
       const challenge: AuthChallengeRecord = {
         challengeId,
         userId: user.id,
@@ -817,7 +1091,6 @@ export async function handleUserAuthRequest(
       };
       await store.saveChallenge(challenge);
 
-      const delivery = await deliverFn(user.email, user.name, code, purpose);
       res.status(200).json({
         ok: true,
         step: 'verify',
@@ -827,7 +1100,7 @@ export async function handleUserAuthRequest(
         expiresInSeconds: Math.floor(CHALLENGE_TTL_MS / 1000),
         resendCooldownSeconds: Math.floor(CHALLENGE_RESEND_COOLDOWN_MS / 1000),
         deliveryMode: delivery.deliveryMode,
-        ...(delivery.previewCode ? { previewCode: delivery.previewCode } : {}),
+        provider: delivery.provider,
       });
       return;
     }
@@ -944,7 +1217,7 @@ export async function handleUserAuthRequest(
       return;
     }
 
-    // 4. RESEND (Issues fresh 6-digit code after cooldown)
+    // 4. RESEND (Issues fresh 6-digit code via real email after cooldown)
     if (action === 'resend') {
       const challengeId = typeof body.challengeId === 'string' ? body.challengeId.trim() : '';
       if (!challengeId) {
@@ -977,6 +1250,13 @@ export async function handleUserAuthRequest(
       }
 
       const newCode = String(crypto.randomInt(100000, 1000000));
+      const gmailAccessToken = extractGmailAccessToken(req);
+
+      const delivery = await deliverFn(user.email, user.name, newCode, existing.purpose, {
+        gmailAccessToken,
+        fetchImpl: options.fetchImpl,
+      });
+
       const updated: AuthChallengeRecord = {
         ...existing,
         codeHash: hashChallengeCode(existing.challengeId, newCode),
@@ -986,7 +1266,6 @@ export async function handleUserAuthRequest(
       };
       await store.saveChallenge(updated);
 
-      const delivery = await deliverFn(user.email, user.name, newCode, existing.purpose);
       res.status(200).json({
         ok: true,
         challengeId: existing.challengeId,
@@ -994,7 +1273,7 @@ export async function handleUserAuthRequest(
         expiresInSeconds: Math.floor(CHALLENGE_TTL_MS / 1000),
         resendCooldownSeconds: Math.floor(CHALLENGE_RESEND_COOLDOWN_MS / 1000),
         deliveryMode: delivery.deliveryMode,
-        ...(delivery.previewCode ? { previewCode: delivery.previewCode } : {}),
+        provider: delivery.provider,
       });
       return;
     }
@@ -1012,6 +1291,15 @@ export async function handleUserAuthRequest(
 
     res.status(400).json({ ok: false, error: 'Unsupported auth action.' });
   } catch (err) {
+    if (err instanceof MailDeliveryError) {
+      res.status(err.statusCode).json({
+        ok: false,
+        error: err.message,
+        emailNotConfigured: err.code === 'EMAIL_NOT_CONFIGURED',
+        gmailReauthRequired: err.code === 'GMAIL_UNAUTHORIZED',
+      });
+      return;
+    }
     console.error('Meridian /api/auth error:', err);
     res.status(500).json({
       ok: false,
@@ -1019,3 +1307,4 @@ export async function handleUserAuthRequest(
     });
   }
 }
+

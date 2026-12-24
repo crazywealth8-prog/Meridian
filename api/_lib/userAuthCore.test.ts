@@ -4,6 +4,8 @@ import {
   handleUserAuthRequest,
   validatePasswordStrength,
   maskEmailAddress,
+  buildGmailRawMessage,
+  sanitizeHeaderValue,
   CHALLENGE_RESEND_COOLDOWN_MS,
   LOCKOUT_DURATION_MS,
   type AuthStore,
@@ -84,6 +86,127 @@ test('validatePasswordStrength enforces 10+ chars, upper, lower, number, and sym
   assert.equal(maskEmailAddress('tanvir.ahmed@example.com'), 'ta*****@example.com');
 });
 
+test('buildGmailRawMessage encodes RFC 2822 MIME message and strips header injection attempts', () => {
+  assert.equal(sanitizeHeaderValue('Hello\r\nBcc: evil@attacker.com'), 'Hello Bcc: evil@attacker.com');
+
+  const raw = buildGmailRawMessage({
+    toEmail: 'crazywealth8@gmail.com',
+    recipientName: 'Pranta\r\nBcc: attacker@evil.test',
+    code: '482910',
+    purpose: 'signup',
+  });
+
+  const decoded = Buffer.from(raw, 'base64url').toString('utf8');
+  assert.match(decoded, /^To: crazywealth8@gmail\.com\r\n/);
+  assert.match(decoded, /Subject: Meridian Verification Code: 482910\r\n/);
+  assert.ok(decoded.includes('482910'));
+  // Ensure no injected Bcc header line exists
+  assert.equal(/^Bcc:/im.test(decoded), false);
+});
+
+test('real Gmail API dispatch sends OTP email without leaking code to HTTP response and handles 401/503 cleanly', async () => {
+  const store = createMemoryStore();
+  let capturedUrl = '';
+  let capturedAuth = '';
+  let capturedRaw = '';
+
+  const mockFetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    capturedUrl = String(input);
+    const headers = (init?.headers || {}) as Record<string, string>;
+    capturedAuth = headers.Authorization || headers.authorization || '';
+    const parsed = JSON.parse(String(init?.body || '{}')) as { raw?: string };
+    capturedRaw = parsed.raw || '';
+    return new Response(JSON.stringify({ id: 'gmail_msg_123' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }) as typeof fetch;
+
+  // 1. Without Gmail token and without server mail env vars -> fail closed 503
+  {
+    const req: HttpLikeRequest = {
+      method: 'POST',
+      headers: {},
+      body: {
+        action: 'register',
+        name: 'Pranta',
+        email: 'crazywealth8@gmail.com',
+        password: 'Meridian@2026',
+      },
+    };
+    const { res, state } = createMockRes();
+    await handleUserAuthRequest(req, res, { store, fetchImpl: mockFetch });
+    assert.equal(state.statusCode, 503);
+    assert.equal(state.body?.emailNotConfigured, true);
+    assert.equal('previewCode' in (state.body || {}), false);
+  }
+
+  // 2. With valid Gmail Bearer token -> sends real Gmail API request and NEVER returns previewCode
+  let challengeId = '';
+  {
+    const req: HttpLikeRequest = {
+      method: 'POST',
+      headers: { authorization: 'Bearer ya29.test-gmail-token' },
+      body: {
+        action: 'register',
+        name: 'Pranta',
+        email: 'crazywealth8@gmail.com',
+        password: 'Meridian@2026',
+      },
+    };
+    const { res, state } = createMockRes();
+    await handleUserAuthRequest(req, res, { store, fetchImpl: mockFetch });
+    assert.equal(state.statusCode, 200);
+    assert.equal(state.body?.deliveryMode, 'gmail');
+    assert.equal(state.body?.provider, 'gmail');
+    assert.equal('previewCode' in (state.body || {}), false);
+    assert.equal(capturedUrl, 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send');
+    assert.equal(capturedAuth, 'Bearer ya29.test-gmail-token');
+    challengeId = String(state.body?.challengeId || '');
+
+    // Extract the real 6-digit OTP from the outgoing Gmail MIME email and verify it unlocks the account
+    const decodedEmail = Buffer.from(capturedRaw, 'base64url').toString('utf8');
+    const codeMatch = decodedEmail.match(/code is:\s*(\d{6})/);
+    assert.ok(codeMatch && codeMatch[1]);
+
+    const verifyRes = createMockRes();
+    await handleUserAuthRequest(
+      {
+        method: 'POST',
+        headers: {},
+        body: { action: 'verify', challengeId, code: codeMatch[1] },
+      },
+      verifyRes.res,
+      { store }
+    );
+    assert.equal(verifyRes.state.statusCode, 200);
+    assert.equal(verifyRes.state.body?.authenticated, true);
+  }
+
+  // 3. Expired Gmail token (401 from Gmail API) returns 401 with gmailReauthRequired
+  {
+    const unauthorizedFetch = (async () =>
+      new Response(JSON.stringify({ error: { code: 401, message: 'Invalid Credentials' } }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      })) as typeof fetch;
+
+    const req: HttpLikeRequest = {
+      method: 'POST',
+      headers: { authorization: 'Bearer ya29.expired-token' },
+      body: {
+        action: 'login',
+        email: 'crazywealth8@gmail.com',
+        password: 'Meridian@2026',
+      },
+    };
+    const { res, state } = createMockRes();
+    await handleUserAuthRequest(req, res, { store, fetchImpl: unauthorizedFetch });
+    assert.equal(state.statusCode, 401);
+    assert.equal(state.body?.gmailReauthRequired, true);
+  }
+});
+
 test('strict registration, 6-digit verification, session check, login 2FA, and logout work end-to-end', async () => {
   const store = createMemoryStore();
   let clock = 1_700_000_000_000;
@@ -94,7 +217,7 @@ test('strict registration, 6-digit verification, session check, login 2FA, and l
     now: () => clock,
     deliverCode: async (_email: string, _name: string, code: string) => {
       lastDispatchedCode = code;
-      return { deliveryMode: 'preview-channel' as const, previewCode: code };
+      return { deliveryMode: 'gmail' as const, provider: 'gmail' as const };
     },
   };
 
@@ -248,7 +371,7 @@ test('strict brute-force lockout engages after 5 failed password attempts and cl
     now: () => clock,
     deliverCode: async (_email: string, _name: string, c: string) => {
       code = c;
-      return { deliveryMode: 'preview-channel' as const, previewCode: c };
+      return { deliveryMode: 'gmail' as const, provider: 'gmail' as const };
     },
   };
 

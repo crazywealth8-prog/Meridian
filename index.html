@@ -227,9 +227,9 @@
         z-index: 200;
         min-height: 100vh;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        padding: 28px 20px;
+        padding: 24px 16px;
         overflow-y: auto;
         background:
           radial-gradient(ellipse 60% 45% at 50% 0%, rgba(197, 168, 128, 0.1) 0%, transparent 68%),
@@ -240,10 +240,11 @@
       .auth-card {
         width: 100%;
         max-width: 448px;
+        margin: auto;
         background: var(--surface);
         border: 1px solid var(--border-strong);
         border-radius: 6px;
-        padding: 32px 30px 28px;
+        padding: 28px 26px 24px;
         box-shadow: 0 32px 72px rgba(0, 0, 0, 0.56);
       }
 
@@ -533,40 +534,211 @@
         white-space: nowrap;
       }
 
-      .auth-preview-box {
-        display: none;
+      .auth-gmail-panel {
         padding: 12px 14px;
         margin-bottom: 16px;
-        border: 1px dashed rgba(197, 168, 128, 0.5);
-        border-radius: 4px;
-        background: var(--accent-soft);
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        background: var(--surface-subtle);
+        transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
       }
 
-      .auth-preview-box.visible {
-        display: block;
+      .auth-gmail-panel.needs-attention {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.18);
       }
 
-      .auth-preview-head {
+      .auth-gmail-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        margin-bottom: 6px;
+        gap: 10px;
       }
 
-      .auth-preview-code {
-        font-family: var(--font-mono);
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: 0.28em;
-        color: var(--accent);
-      }
-
-      .auth-preview-note {
-        font-size: 11px;
-        color: var(--text-muted);
-        margin: 6px 0 0;
+      .auth-gmail-copy {
+        font-size: 12px;
         line-height: 1.45;
+        color: var(--text-muted);
+        margin: 0 0 10px;
+      }
+
+      .auth-gmail-copy strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .auth-gmail-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text);
+        min-width: 0;
+      }
+
+      .auth-gmail-status-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .auth-gmail-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #34a853;
+        flex: 0 0 auto;
+        box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.18);
+      }
+
+      /* Official-style Sign in with Google button */
+      .gsi-material-button {
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        user-select: none;
+        background-color: #ffffff;
+        border: 1px solid #dadce0;
+        border-radius: 4px;
+        box-sizing: border-box;
+        color: #1f1f1f;
+        cursor: pointer;
+        font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13.5px;
+        font-weight: 500;
+        height: 40px;
+        letter-spacing: 0.015em;
+        outline: none;
+        overflow: hidden;
+        padding: 0 14px;
+        position: relative;
+        text-align: center;
+        transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        vertical-align: middle;
+        white-space: nowrap;
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .gsi-material-button:hover:not(:disabled) {
+        background-color: #f8f9fa;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      }
+
+      .gsi-material-button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      .gsi-material-button-content-wrapper {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .gsi-material-button-icon {
+        height: 18px;
+        width: 18px;
+        flex: 0 0 18px;
+      }
+
+      .auth-inbox-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(52, 168, 83, 0.35);
+        border-radius: 6px;
+        background: rgba(52, 168, 83, 0.08);
+      }
+
+      .auth-inbox-banner-title {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0 0 3px;
+      }
+
+      .auth-inbox-banner-note {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .auth-confirm-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(7, 7, 9, 0.78);
+        backdrop-filter: blur(6px);
+      }
+
+      .auth-confirm-backdrop.visible {
+        display: flex;
+      }
+
+      .auth-confirm-dialog {
+        width: 100%;
+        max-width: 410px;
+        padding: 22px 24px;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        background: var(--surface);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      .auth-confirm-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+
+      .auth-confirm-title {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .auth-confirm-body {
+        margin: 0 0 14px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--text-muted);
+      }
+
+      .auth-confirm-meta {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface-subtle);
+        margin-bottom: 18px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .auth-confirm-meta strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .auth-confirm-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
       }
 
       .auth-otp-grid {
@@ -4766,6 +4938,52 @@
             Sign in with your verified credentials. Every session requires a single-use 6-digit verification code.
           </p>
 
+          <!-- GMAIL EMAIL OTP DELIVERY PANEL -->
+          <div id="auth-gmail-panel" class="auth-gmail-panel" aria-live="polite">
+            <div id="auth-gmail-checking" style="font-size: 12px; color: var(--text-muted)">
+              Checking email delivery channel...
+            </div>
+
+            <div id="auth-gmail-disconnected" style="display: none">
+              <p class="auth-gmail-copy">
+                Connect <strong>Gmail</strong> to send real 6-digit verification codes directly to your email inbox.
+              </p>
+              <button id="auth-google-connect-btn" class="gsi-material-button" type="button">
+                <div class="gsi-material-button-content-wrapper">
+                  <div class="gsi-material-button-icon" aria-hidden="true">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block">
+                      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                      <path fill="none" d="M0 0h48v48H0z"></path>
+                    </svg>
+                  </div>
+                  <span class="gsi-material-button-contents">Sign in with Google</span>
+                </div>
+              </button>
+            </div>
+
+            <div id="auth-gmail-connected" style="display: none">
+              <div class="auth-gmail-row">
+                <div class="auth-gmail-status">
+                  <span class="auth-gmail-dot" aria-hidden="true"></span>
+                  <span id="auth-gmail-connected-label" class="auth-gmail-status-text">Gmail ready</span>
+                </div>
+                <button id="auth-google-disconnect-btn" class="btn btn-ghost" type="button" style="height: 26px; padding: 0 9px; font-size: 11px">
+                  Disconnect
+                </button>
+              </div>
+            </div>
+
+            <div id="auth-server-mail-ready" style="display: none">
+              <div class="auth-gmail-status">
+                <span class="auth-gmail-dot" aria-hidden="true"></span>
+                <span class="auth-gmail-status-text">Email verification delivery active</span>
+              </div>
+            </div>
+          </div>
+
           <div class="auth-tabs" role="tablist" aria-label="Account mode">
             <button
               id="auth-tab-login"
@@ -4921,17 +5139,14 @@
             <span id="auth-verify-timer" class="auth-verify-timer">05:00</span>
           </div>
 
-          <div id="auth-preview-box" class="auth-preview-box" aria-live="polite">
-            <div class="auth-preview-head">
-              <span class="micro-label" style="color: var(--accent)">Verification Code Dispatch</span>
-              <button id="auth-preview-fill-btn" class="btn btn-ghost" type="button" style="height: 24px; padding: 0 8px; font-size: 11px;">
-                Auto-Fill
-              </button>
+          <div id="auth-inbox-banner" class="auth-inbox-banner" aria-live="polite">
+            <span class="auth-gmail-dot" style="margin-top: 4px" aria-hidden="true"></span>
+            <div>
+              <p id="auth-inbox-banner-title" class="auth-inbox-banner-title">6-digit verification code sent via Gmail</p>
+              <p class="auth-inbox-banner-note">
+                Check your inbox (and Spam or Promotions folder) for the single-use code from Meridian Security.
+              </p>
             </div>
-            <div id="auth-preview-code" class="auth-preview-code">000000</div>
-            <p class="auth-preview-note">
-              Preview dispatch active. Configure <code>RESEND_API_KEY</code> on the server to deliver codes exclusively via email.
-            </p>
           </div>
 
           <div id="auth-verify-alert" class="auth-alert" role="alert" aria-live="polite"></div>
@@ -4958,6 +5173,37 @@
             </button>
             <button id="auth-resend-btn" class="btn" type="button" disabled>
               Resend in 30s
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANDATORY USER CONFIRMATION DIALOG BEFORE SENDING EMAIL VIA GMAIL -->
+      <div
+        id="auth-gmail-confirm-modal"
+        class="auth-confirm-backdrop"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="auth-gmail-confirm-title"
+        aria-describedby="auth-gmail-confirm-body"
+      >
+        <div class="auth-confirm-dialog">
+          <div class="auth-confirm-eyebrow">Gmail Dispatch Confirmation</div>
+          <h3 id="auth-gmail-confirm-title" class="auth-confirm-title">Send verification code email?</h3>
+          <p id="auth-gmail-confirm-body" class="auth-confirm-body">
+            Confirm that you want Meridian to send a single-use 6-digit verification code email using your connected Gmail account.
+          </p>
+          <div class="auth-confirm-meta">
+            <div>From: <strong id="auth-confirm-from">—</strong></div>
+            <div>To: <strong id="auth-confirm-to">—</strong></div>
+            <div>Action: <strong id="auth-confirm-action">Send 6-digit verification code</strong></div>
+          </div>
+          <div class="auth-confirm-actions">
+            <button id="auth-gmail-confirm-cancel" class="btn btn-ghost" type="button">
+              Cancel
+            </button>
+            <button id="auth-gmail-confirm-send" class="btn btn-primary" type="button">
+              Send Verification Email
             </button>
           </div>
         </div>
@@ -13368,10 +13614,19 @@
         let authCurrentUser = null;
         let authMode = "login"; // login | register
         let authChallengeId = "";
-        let authPreviewCode = "";
+        let authPendingEmail = "";
         let authExpiresAtMs = 0;
         let authResendAtMs = 0;
         let authTimerHandle = null;
+        let serverMailConfigured = false;
+        let serverMailChecked = false;
+        let gmailBridgeState = {
+          isCheckingAuth: true,
+          connected: false,
+          email: "",
+          displayName: "",
+        };
+        let gmailConfirmResolver = null;
 
         function clearAuthTimers() {
           if (authTimerHandle) {
@@ -13522,16 +13777,125 @@
           }
         }
 
+        function getGmailBridge() {
+          return window.__MERIDIAN_GMAIL_AUTH__ || null;
+        }
+
+        function renderGmailDeliveryPanel() {
+          const panel = document.getElementById("auth-gmail-panel");
+          const checkingEl = document.getElementById("auth-gmail-checking");
+          const disconnectedEl = document.getElementById("auth-gmail-disconnected");
+          const connectedEl = document.getElementById("auth-gmail-connected");
+          const connectedLabel = document.getElementById("auth-gmail-connected-label");
+          const serverReadyEl = document.getElementById("auth-server-mail-ready");
+          if (!panel) return;
+
+          const stillChecking = !serverMailChecked && gmailBridgeState.isCheckingAuth;
+          if (checkingEl) checkingEl.style.display = stillChecking ? "block" : "none";
+
+          if (stillChecking) {
+            if (disconnectedEl) disconnectedEl.style.display = "none";
+            if (connectedEl) connectedEl.style.display = "none";
+            if (serverReadyEl) serverReadyEl.style.display = "none";
+            return;
+          }
+
+          if (gmailBridgeState.connected) {
+            panel.classList.remove("needs-attention");
+            if (disconnectedEl) disconnectedEl.style.display = "none";
+            if (serverReadyEl) serverReadyEl.style.display = "none";
+            if (connectedEl) connectedEl.style.display = "block";
+            if (connectedLabel) {
+              connectedLabel.textContent = "Gmail connected · " + (gmailBridgeState.email || "Ready");
+            }
+            // Convenience pre-fill if user hasn't typed an email/name yet
+            const loginEmailEl = document.getElementById("auth-login-email");
+            const regEmailEl = document.getElementById("auth-reg-email");
+            const regNameEl = document.getElementById("auth-reg-name");
+            if (gmailBridgeState.email) {
+              if (loginEmailEl && !loginEmailEl.value.trim()) loginEmailEl.value = gmailBridgeState.email;
+              if (regEmailEl && !regEmailEl.value.trim()) regEmailEl.value = gmailBridgeState.email;
+            }
+            if (gmailBridgeState.displayName && regNameEl && !regNameEl.value.trim()) {
+              regNameEl.value = gmailBridgeState.displayName;
+            }
+            return;
+          }
+
+          if (serverMailConfigured) {
+            panel.classList.remove("needs-attention");
+            if (disconnectedEl) disconnectedEl.style.display = "none";
+            if (connectedEl) connectedEl.style.display = "none";
+            if (serverReadyEl) serverReadyEl.style.display = "block";
+            return;
+          }
+
+          if (connectedEl) connectedEl.style.display = "none";
+          if (serverReadyEl) serverReadyEl.style.display = "none";
+          if (disconnectedEl) disconnectedEl.style.display = "block";
+        }
+
+        function attachGmailBridge() {
+          const bridge = getGmailBridge();
+          if (!bridge) return;
+          bridge.subscribe(function (nextState) {
+            gmailBridgeState = nextState;
+            renderGmailDeliveryPanel();
+          });
+        }
+
+        async function refreshAuthEmailCapabilities() {
+          try {
+            const res = await fetch("/api/auth", { method: "GET" });
+            const data = await res.json().catch(function () {
+              return {};
+            });
+            serverMailConfigured = Boolean(data && data.emailConfigured);
+          } catch (_err) {
+            serverMailConfigured = false;
+          } finally {
+            serverMailChecked = true;
+            renderGmailDeliveryPanel();
+          }
+        }
+
+        function closeGmailConfirmModal(confirmed) {
+          const modal = document.getElementById("auth-gmail-confirm-modal");
+          if (modal) modal.classList.remove("visible");
+          const resolver = gmailConfirmResolver;
+          gmailConfirmResolver = null;
+          if (typeof resolver === "function") {
+            resolver(Boolean(confirmed));
+          }
+        }
+
+        function requestGmailSendConfirmation(recipientEmail, actionLabel) {
+          const modal = document.getElementById("auth-gmail-confirm-modal");
+          const fromEl = document.getElementById("auth-confirm-from");
+          const toEl = document.getElementById("auth-confirm-to");
+          const actionEl = document.getElementById("auth-confirm-action");
+          const sendBtn = document.getElementById("auth-gmail-confirm-send");
+          if (!modal) return Promise.resolve(false);
+
+          if (fromEl) fromEl.textContent = gmailBridgeState.email || "Your connected Gmail account";
+          if (toEl) toEl.textContent = recipientEmail || "your email";
+          if (actionEl) actionEl.textContent = actionLabel || "Send 6-digit verification code";
+          modal.classList.add("visible");
+          if (sendBtn) sendBtn.focus();
+
+          return new Promise(function (resolve) {
+            gmailConfirmResolver = resolve;
+          });
+        }
+
         function enterVerificationStep(payload) {
           authChallengeId = String(payload.challengeId || "");
-          authPreviewCode = payload.deliveryMode === "preview-channel" ? String(payload.previewCode || "") : "";
           authExpiresAtMs = Date.now() + Number(payload.expiresInSeconds || 300) * 1000;
           authResendAtMs = Date.now() + Number(payload.resendCooldownSeconds || 30) * 1000;
 
           const titleEl = document.getElementById("auth-verify-title");
           const emailEl = document.getElementById("auth-verify-email");
-          const previewBox = document.getElementById("auth-preview-box");
-          const previewCodeEl = document.getElementById("auth-preview-code");
+          const bannerTitleEl = document.getElementById("auth-inbox-banner-title");
 
           if (titleEl) {
             titleEl.textContent =
@@ -13540,14 +13904,11 @@
           if (emailEl) {
             emailEl.textContent = payload.maskedEmail || "your email";
           }
-          if (previewBox && previewCodeEl) {
-            if (authPreviewCode) {
-              previewCodeEl.textContent = authPreviewCode;
-              previewBox.classList.add("visible");
-            } else {
-              previewCodeEl.textContent = "";
-              previewBox.classList.remove("visible");
-            }
+          if (bannerTitleEl) {
+            bannerTitleEl.textContent =
+              payload.deliveryMode === "gmail"
+                ? "6-digit verification code emailed via Gmail"
+                : "6-digit verification code sent to your email";
           }
 
           setAuthAlert("auth-verify-alert", "");
@@ -13562,7 +13923,7 @@
           authSessionToken = token;
           authCurrentUser = user;
           authChallengeId = "";
-          authPreviewCode = "";
+          authPendingEmail = "";
           clearAuthTimers();
 
           const userNameEl = document.getElementById("auth-user-name");
@@ -13597,7 +13958,7 @@
           authSessionToken = null;
           authCurrentUser = null;
           authChallengeId = "";
-          authPreviewCode = "";
+          authPendingEmail = "";
           clearAuthTimers();
 
           // Close any open overlays
@@ -13636,15 +13997,24 @@
           }
         }
 
-        async function postAuthApi(payload) {
+        async function postAuthApi(payload, options) {
+          const headers = { "Content-Type": "application/json" };
+          if (options && options.gmailAccessToken) {
+            headers["Authorization"] = "Bearer " + options.gmailAccessToken;
+          }
           const res = await fetch("/api/auth", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: headers,
             body: JSON.stringify(payload),
           });
           const data = await res.json().catch(function () {
             return {};
           });
+          if (data && data.gmailReauthRequired) {
+            const bridge = getGmailBridge();
+            if (bridge) bridge.invalidateToken();
+            renderGmailDeliveryPanel();
+          }
           return { ok: res.ok, status: res.status, data: data };
         }
 
@@ -13657,8 +14027,75 @@
           const regPwInput = document.getElementById("auth-reg-password");
           const backBtn = document.getElementById("auth-back-btn");
           const resendBtn = document.getElementById("auth-resend-btn");
-          const fillPreviewBtn = document.getElementById("auth-preview-fill-btn");
           const logoutBtn = document.getElementById("auth-logout-btn");
+          const googleConnectBtn = document.getElementById("auth-google-connect-btn");
+          const googleDisconnectBtn = document.getElementById("auth-google-disconnect-btn");
+          const confirmCancelBtn = document.getElementById("auth-gmail-confirm-cancel");
+          const confirmSendBtn = document.getElementById("auth-gmail-confirm-send");
+          const confirmBackdrop = document.getElementById("auth-gmail-confirm-modal");
+
+          if (confirmCancelBtn) {
+            confirmCancelBtn.addEventListener("click", function () {
+              closeGmailConfirmModal(false);
+            });
+          }
+          if (confirmSendBtn) {
+            confirmSendBtn.addEventListener("click", function () {
+              closeGmailConfirmModal(true);
+            });
+          }
+          if (confirmBackdrop) {
+            confirmBackdrop.addEventListener("click", function (e) {
+              if (e.target === confirmBackdrop) {
+                closeGmailConfirmModal(false);
+              }
+            });
+          }
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && gmailConfirmResolver) {
+              closeGmailConfirmModal(false);
+            }
+          });
+
+          if (googleConnectBtn) {
+            googleConnectBtn.addEventListener("click", async function () {
+              const bridge = getGmailBridge();
+              if (!bridge) {
+                setAuthAlert("auth-cred-alert", "Google sign-in is still loading. Please try again in a moment.", "error");
+                return;
+              }
+              setAuthAlert("auth-cred-alert", "");
+              googleConnectBtn.disabled = true;
+              try {
+                const connected = await bridge.connectGmail();
+                gmailBridgeState = connected;
+                renderGmailDeliveryPanel();
+                setAuthAlert(
+                  "auth-cred-alert",
+                  "Gmail connected (" + connected.email + "). Your 6-digit verification code will be sent to your inbox.",
+                  "info"
+                );
+              } catch (err) {
+                const msg =
+                  err && err.code === "auth/popup-closed-by-user"
+                    ? "Google sign-in was cancelled. Click Sign in with Google to connect Gmail."
+                    : "Could not complete Google sign-in. Allow pop-ups for this site and try again.";
+                setAuthAlert("auth-cred-alert", msg, "error");
+              } finally {
+                googleConnectBtn.disabled = false;
+              }
+            });
+          }
+
+          if (googleDisconnectBtn) {
+            googleDisconnectBtn.addEventListener("click", async function () {
+              const bridge = getGmailBridge();
+              if (bridge) {
+                await bridge.disconnectGmail();
+              }
+              setAuthAlert("auth-cred-alert", "Gmail disconnected. Connect again to email verification codes.", "info");
+            });
+          }
 
           if (loginTab) {
             loginTab.addEventListener("click", function () {
@@ -13722,12 +14159,27 @@
             });
           });
 
-          if (fillPreviewBtn) {
-            fillPreviewBtn.addEventListener("click", function () {
-              if (authPreviewCode) {
-                fillOtpBoxes(authPreviewCode);
+          async function resolveEmailDeliveryToken(recipientEmail, actionLabel, alertId) {
+            const bridge = getGmailBridge();
+            const gmailToken = bridge ? bridge.getAccessToken() : null;
+            if (gmailToken) {
+              const confirmed = await requestGmailSendConfirmation(recipientEmail, actionLabel);
+              if (!confirmed) {
+                return { cancelled: true, gmailAccessToken: null };
               }
-            });
+              return { cancelled: false, gmailAccessToken: gmailToken };
+            }
+            if (serverMailConfigured) {
+              return { cancelled: false, gmailAccessToken: null };
+            }
+            const panel = document.getElementById("auth-gmail-panel");
+            if (panel) panel.classList.add("needs-attention");
+            setAuthAlert(
+              alertId,
+              'Connect Gmail with "Sign in with Google" above so Meridian can email your real 6-digit verification code.',
+              "error"
+            );
+            return { cancelled: true, gmailAccessToken: null };
           }
 
           if (loginForm) {
@@ -13743,18 +14195,29 @@
                 return;
               }
 
+              const delivery = await resolveEmailDeliveryToken(
+                email,
+                "Send 6-digit sign-in verification code",
+                "auth-cred-alert"
+              );
+              if (delivery.cancelled) return;
+
               submitBtn.disabled = true;
-              submitBtn.textContent = "Checking Credentials...";
+              submitBtn.textContent = "Sending Verification Email...";
               try {
-                const res = await postAuthApi({
-                  action: "login",
-                  email: email,
-                  password: password,
-                });
+                const res = await postAuthApi(
+                  {
+                    action: "login",
+                    email: email,
+                    password: password,
+                  },
+                  { gmailAccessToken: delivery.gmailAccessToken }
+                );
                 if (!res.ok || !res.data.ok) {
                   setAuthAlert("auth-cred-alert", res.data.error || "Sign-in failed.", "error");
                   return;
                 }
+                authPendingEmail = email;
                 enterVerificationStep(res.data);
               } catch (_err) {
                 setAuthAlert("auth-cred-alert", "Could not reach authentication server. Please retry.", "error");
@@ -13796,19 +14259,30 @@
                 return;
               }
 
+              const delivery = await resolveEmailDeliveryToken(
+                email,
+                "Send 6-digit account verification code",
+                "auth-cred-alert"
+              );
+              if (delivery.cancelled) return;
+
               submitBtn.disabled = true;
-              submitBtn.textContent = "Creating Account...";
+              submitBtn.textContent = "Sending Verification Email...";
               try {
-                const res = await postAuthApi({
-                  action: "register",
-                  name: name,
-                  email: email,
-                  password: password,
-                });
+                const res = await postAuthApi(
+                  {
+                    action: "register",
+                    name: name,
+                    email: email,
+                    password: password,
+                  },
+                  { gmailAccessToken: delivery.gmailAccessToken }
+                );
                 if (!res.ok || !res.data.ok) {
                   setAuthAlert("auth-cred-alert", res.data.error || "Registration failed.", "error");
                   return;
                 }
+                authPendingEmail = email;
                 enterVerificationStep(res.data);
               } catch (_err) {
                 setAuthAlert("auth-cred-alert", "Could not reach authentication server. Please retry.", "error");
@@ -13858,20 +14332,30 @@
             resendBtn.addEventListener("click", async function () {
               if (!authChallengeId || resendBtn.disabled) return;
               setAuthAlert("auth-verify-alert", "");
+              const delivery = await resolveEmailDeliveryToken(
+                authPendingEmail || "your email",
+                "Resend fresh 6-digit verification code",
+                "auth-verify-alert"
+              );
+              if (delivery.cancelled) return;
+
               resendBtn.disabled = true;
               resendBtn.textContent = "Sending...";
               try {
-                const res = await postAuthApi({
-                  action: "resend",
-                  challengeId: authChallengeId,
-                });
+                const res = await postAuthApi(
+                  {
+                    action: "resend",
+                    challengeId: authChallengeId,
+                  },
+                  { gmailAccessToken: delivery.gmailAccessToken }
+                );
                 if (!res.ok || !res.data.ok) {
                   setAuthAlert("auth-verify-alert", res.data.error || "Could not resend code.", "error");
                   updateAuthCountdownUI();
                   return;
                 }
                 enterVerificationStep(res.data);
-                setAuthAlert("auth-verify-alert", "A fresh 6-digit single-use verification code has been issued.", "info");
+                setAuthAlert("auth-verify-alert", "A fresh 6-digit verification code has been emailed to your inbox.", "info");
               } catch (_err) {
                 setAuthAlert("auth-verify-alert", "Could not resend verification code.", "error");
                 updateAuthCountdownUI();
@@ -13883,7 +14367,6 @@
             backBtn.addEventListener("click", function () {
               clearAuthTimers();
               authChallengeId = "";
-              authPreviewCode = "";
               setAuthAlert("auth-verify-alert", "");
               setAuthStage("credentials");
             });
@@ -13894,6 +14377,13 @@
               lockAndSignOutWorkspace();
             });
           }
+
+          if (getGmailBridge()) {
+            attachGmailBridge();
+          } else {
+            window.addEventListener("meridian:gmail-bridge-ready", attachGmailBridge, { once: true });
+          }
+          refreshAuthEmailCapabilities();
         }
 
         /* -------------------------------------------------------------------
@@ -13925,5 +14415,6 @@
         }
       })();
     </script>
+    <script type="module" src="/src/gmailAuthBridge.ts"></script>
   </body>
 </html>
