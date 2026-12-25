@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -5341,11 +5341,11 @@
         border: 1px solid #232b20;
         background: #111410;
         color: #d8e2d5;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 11px;
-        font-weight: 500;
+        font-family: 'Silkscreen', 'Chakra Petch', 'JetBrains Mono', monospace;
+        font-size: 10px;
+        font-weight: 400;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.04em;
         padding: 5px 9px;
         border-radius: 6px;
         cursor: pointer;
@@ -5353,6 +5353,7 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
+        white-space: nowrap;
         transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
       }
 
@@ -5456,9 +5457,9 @@
       }
 
       .pdf-thumb-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 10px;
-        letter-spacing: 0.1em;
+        font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
         color: #7a8677;
       }
 
@@ -5530,7 +5531,7 @@
       }
 
       /* =====================================================================
-         NEO-TERMINAL (TUI DARK DEVTOOLS) AESTHETIC OVERRIDE SYSTEM
+         NEO-TERMINAL (TUI DARK DEVTOOLS) + BLOCKY CODE WORD FONTS
          Preserves all layout, text, links, and JS logic verbatim
          ===================================================================== */
       :root,
@@ -5557,19 +5558,26 @@
         --heat-3: rgba(132, 204, 22, 0.72);
         --heat-4: #84cc16;
         --backdrop: rgba(6, 8, 5, 0.82);
-        --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        --font-serif: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-sans: 'Chakra Petch', 'JetBrains Mono', ui-monospace, monospace;
+        --font-serif: 'Silkscreen', 'Chakra Petch', monospace;
         --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         --font-kpi: 'Silkscreen', 'JetBrains Mono', monospace;
       }
 
       html,
-      body,
-      button,
+      body {
+        font-family: 'Chakra Petch', 'JetBrains Mono', ui-monospace, monospace !important;
+        letter-spacing: 0.02em;
+      }
+
       input,
       textarea,
       select {
-        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+        font-family: 'JetBrains Mono', 'Chakra Petch', ui-monospace, monospace !important;
+      }
+
+      button {
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
       }
 
       body {
@@ -5595,23 +5603,38 @@
         background: #3d5a2e;
       }
 
-      /* Headings: Bold 700, tight tracking -0.02em, off-white #F0F5EE */
+      /* Blocky Code Display Fonts (Silkscreen) for Headings & Titles */
       h1,
       h2,
       h3,
       h4,
       .page-title,
       .brand-title,
+      .auth-brand-title,
+      .auth-heading,
       .notes-stage-title,
       .auth-title,
       .curations-section-title,
       .modal-title,
       .concierge-title,
-      .offer-banner-title {
-        font-family: 'JetBrains Mono', monospace !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.02em !important;
+      .offer-banner-title,
+      .topbar-view-name,
+      .shortcut-name,
+      .quick-tile-title {
+        font-family: 'Silkscreen', 'Chakra Petch', 'JetBrains Mono', monospace !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.02em !important;
         color: #f0f5ee;
+      }
+
+      .offer-banner-title {
+        font-size: 16px !important;
+        line-height: 1.45 !important;
+      }
+
+      .notes-stage-title {
+        font-size: 20px !important;
+        line-height: 1.4 !important;
       }
 
       [data-theme="parchment"] h1,
@@ -5619,38 +5642,48 @@
       [data-theme="parchment"] h3,
       [data-theme="parchment"] .page-title,
       [data-theme="parchment"] .brand-title,
-      [data-theme="parchment"] .notes-stage-title {
+      [data-theme="parchment"] .notes-stage-title,
+      [data-theme="parchment"] .topbar-view-name {
         color: var(--text);
       }
 
-      /* Small labels, badges, table headers & buttons: 10-12px uppercase wide tracking */
+      /* Blocky Code Small Labels, Badges, Table Headers & Controls */
       .micro-label,
       .rail-group-label,
       .nav-index,
       .auth-pill,
+      .auth-lock-pill,
       .note-kind-badge,
       .notes-subject-chip,
       .theme-popover-title,
       .curations-field-label,
       .palette-group-label,
       .concierge-sub,
+      .topbar-date,
+      .auth-user-chip,
+      .rail-footer-hint,
+      .rail-footer-text,
+      .kbd-hint,
       th {
-        font-size: 11px;
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
+        font-size: 10px;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.06em;
       }
 
-      /* Silkscreen ONLY for large standalone numeric scores, counters, or key KPI numbers */
+      /* Silkscreen for standalone numeric scores, counters, clock & KPIs */
       .clock-main,
+      .clock-sub,
       .home-metric-value,
       .timer-readout,
       .heatmap-stat-num,
       .calc-result,
       .gym-stat-value,
       .gym-score-val,
-      .offer-countdown-num {
+      .offer-countdown-num,
+      .offer-countdown-inline {
         font-family: 'Silkscreen', 'JetBrains Mono', monospace !important;
-        letter-spacing: -0.01em;
+        letter-spacing: 0.01em;
       }
 
       .clock-main {
@@ -5719,7 +5752,10 @@
 
       .nav-btn {
         border-radius: 8px;
-        font-size: 12px;
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
+        font-size: 10.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
 
       .nav-btn:hover {
@@ -5738,7 +5774,7 @@
         color: #84cc16;
       }
 
-      /* Neo-Terminal Buttons: solid dark olive #3F6212 + 1px #84CC16 + #ECFCCB uppercase monospace */
+      /* Neo-Terminal Buttons: solid dark olive #3F6212 + 1px #84CC16 + blocky Silkscreen text */
       .btn,
       .btn-primary,
       .offer-claim-btn {
@@ -5746,11 +5782,12 @@
         border: 1px solid #84cc16 !important;
         color: #ecfccb !important;
         border-radius: 8px !important;
-        font-family: 'JetBrains Mono', monospace !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
+        font-size: 10px !important;
+        font-weight: 400 !important;
         text-transform: uppercase;
-        letter-spacing: 0.09em;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
         transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
       }
 
@@ -5764,16 +5801,20 @@
       }
 
       .btn-ghost {
+        background: transparent !important;
+        border-color: transparent !important;
         border-radius: 8px;
-        font-size: 11px;
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
+        font-size: 9.5px !important;
         text-transform: uppercase;
-        letter-spacing: 0.09em;
-        color: var(--text-muted);
+        letter-spacing: 0.05em;
+        color: var(--text-muted) !important;
       }
 
       .btn-ghost:hover {
-        color: #a3e635;
-        background: var(--surface-hover);
+        color: #a3e635 !important;
+        background: var(--surface-hover) !important;
+        box-shadow: none !important;
       }
 
       .topbar .btn,
@@ -5782,10 +5823,11 @@
         border: 1px solid #232b20 !important;
         background: #111410 !important;
         color: #d8e2d5 !important;
-        font-size: 11px !important;
-        font-weight: 500 !important;
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
+        font-size: 9.5px !important;
+        font-weight: 400 !important;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.04em;
       }
 
       .topbar .btn:hover,
@@ -5831,7 +5873,7 @@
         border: 1px solid #232b20 !important;
         border-radius: 8px !important;
         color: #d8e2d5 !important;
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'JetBrains Mono', 'Chakra Petch', monospace !important;
       }
 
       .input:focus,
