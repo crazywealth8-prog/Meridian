@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -4907,6 +4907,371 @@
         }
       }
 
+      /* =====================================================================
+         MODULE 8: STUDY NOTES & PDF LIBRARY
+         ===================================================================== */
+      .notes-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .notes-feedback {
+        font-size: 12px;
+        color: var(--accent);
+        min-height: 18px;
+        margin-bottom: 12px;
+      }
+
+      .notes-feedback.error {
+        color: var(--danger);
+      }
+
+      .notes-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+
+      .notes-sidebar {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .notes-subject-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .notes-subject-chip {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 9px;
+        cursor: pointer;
+        transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+      }
+
+      .notes-subject-chip:hover {
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .notes-subject-chip.active {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .notes-dropzone {
+        border: 1px dashed var(--border-strong);
+        background: rgba(255, 255, 255, 0.015);
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color var(--t-fast), background var(--t-fast);
+      }
+
+      .notes-dropzone:hover,
+      .notes-dropzone.dragover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .notes-dropzone-title {
+        font-size: 12px;
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+
+      .notes-dropzone-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+
+      .notes-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 62vh;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .note-list-item {
+        width: 100%;
+        text-align: left;
+        border: 1px solid var(--border);
+        border-left: 2px solid transparent;
+        background: var(--surface-elevated);
+        padding: 12px 13px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: border-color var(--t-fast), background var(--t-fast);
+      }
+
+      .note-list-item:hover {
+        border-color: var(--border-strong);
+      }
+
+      .note-list-item.active {
+        border-color: var(--border-strong);
+        border-left-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .note-list-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .note-kind-badge {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 2px 6px;
+        border: 1px solid var(--border-strong);
+        color: var(--accent);
+      }
+
+      .note-subject-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        letter-spacing: 0.04em;
+      }
+
+      .note-list-title {
+        font-size: 13.5px;
+        line-height: 1.4;
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+
+      .note-list-sub {
+        font-size: 11.5px;
+        color: var(--text-secondary);
+        line-height: 1.35;
+      }
+
+      .notes-stage {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 20px 22px;
+        min-height: 640px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .notes-stage-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .notes-stage-title {
+        font-family: var(--font-serif);
+        font-size: clamp(22px, 2.3vw, 29px);
+        font-weight: 500;
+        color: var(--text-primary);
+        line-height: 1.25;
+        margin: 4px 0 6px;
+      }
+
+      .notes-stage-sub {
+        font-size: 12.5px;
+        color: var(--text-secondary);
+      }
+
+      .notes-stage-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .notes-mode-tabs {
+        display: inline-flex;
+        border: 1px solid var(--border);
+      }
+
+      .notes-mode-tab {
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 12px;
+        padding: 7px 13px;
+        cursor: pointer;
+        transition: background var(--t-fast), color var(--t-fast);
+      }
+
+      .notes-mode-tab.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .notes-pdf-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        background: var(--surface-elevated);
+      }
+
+      .notes-pdf-zoom-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .notes-pdf-canvas-scroller {
+        width: 100%;
+        max-height: 76vh;
+        min-height: 540px;
+        overflow: auto;
+        border: 1px solid var(--border);
+        background: #141413;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .notes-pdf-sheet {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+      }
+
+      .notes-pdf-sheet-label {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .notes-pdf-canvas {
+        display: block;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        max-width: 100%;
+        height: auto !important;
+      }
+
+      .notes-pdf-status {
+        margin: auto;
+        font-size: 13px;
+        color: var(--text-secondary);
+        padding: 40px 16px;
+      }
+
+      .notes-pdf-hint {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .notes-outline-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .notes-outline-box {
+        border: 1px solid var(--border);
+        background: var(--surface-elevated);
+        padding: 16px 18px;
+      }
+
+      .notes-outline-body {
+        margin-top: 10px;
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--text-primary);
+        white-space: pre-wrap;
+        max-height: 58vh;
+        overflow-y: auto;
+      }
+
+      .notes-annotations-textarea {
+        width: 100%;
+        min-height: 360px;
+        resize: vertical;
+        margin-top: 10px;
+      }
+
+      .notes-editor-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 180px;
+        gap: 12px;
+      }
+
+      .notes-editor-textarea {
+        width: 100%;
+        min-height: 460px;
+        resize: vertical;
+        line-height: 1.7;
+        font-size: 13.5px;
+      }
+
+      .notes-empty-state {
+        margin: auto;
+        text-align: center;
+        max-width: 380px;
+        color: var(--text-secondary);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+
+      @media (max-width: 960px) {
+        .notes-layout,
+        .notes-outline-grid {
+          grid-template-columns: 1fr;
+        }
+        .notes-list {
+          max-height: 260px;
+        }
+        .notes-pdf-canvas-scroller {
+          max-height: 64vh;
+          min-height: 400px;
+          padding: 10px;
+        }
+      }
+
       @media (max-width: 760px) {
         .curations-selector {
           grid-template-columns: 1fr;
@@ -4914,9 +5279,584 @@
         .music-grid,
         .hotel-grid,
         .curations-form-grid,
-        .music-form-grid {
+        .music-form-grid,
+        .notes-editor-fields {
           grid-template-columns: 1fr;
         }
+      }
+
+      /* =====================================================================
+         FULL INTERACTIVE PDF READER STYLES
+         ===================================================================== */
+      .pdf-reader-shell {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #3d5a2e;
+        border-radius: 10px;
+        background: #0d100c;
+        overflow: hidden;
+      }
+
+      .pdf-reader-shell:fullscreen {
+        border-radius: 0;
+        border: 0;
+        background: #0a0c09;
+      }
+
+      .pdf-reader-shell:fullscreen .pdf-reader-body {
+        height: calc(100vh - 94px);
+        max-height: none;
+      }
+
+      .pdf-reader-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        border-bottom: 1px solid #232b20;
+        background: #111410;
+      }
+
+      .pdf-reader-bar-secondary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 7px 10px;
+        border-bottom: 1px solid #232b20;
+        background: #0d100c;
+      }
+
+      .pdf-reader-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+
+      .pdf-tool-btn {
+        border: 1px solid #232b20;
+        background: #111410;
+        color: #d8e2d5;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 5px 9px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .pdf-tool-btn:hover {
+        border-color: #84cc16;
+        background: #171c15;
+        color: #ecfccb;
+        box-shadow: 0 0 12px rgba(132, 204, 22, 0.15);
+      }
+
+      .pdf-tool-btn.active {
+        border-color: #84cc16;
+        background: #3f6212;
+        color: #ecfccb;
+      }
+
+      .pdf-page-input {
+        width: 48px;
+        padding: 4px 6px !important;
+        text-align: center;
+        font-size: 11px !important;
+        border-radius: 6px !important;
+      }
+
+      .pdf-zoom-select {
+        width: auto !important;
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+        border-radius: 6px !important;
+      }
+
+      .pdf-search-input {
+        width: 190px !important;
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+        border-radius: 6px !important;
+      }
+
+      .pdf-reader-body {
+        display: grid;
+        grid-template-columns: 152px minmax(0, 1fr);
+        height: 76vh;
+        min-height: 560px;
+        background: #0a0c09;
+      }
+
+      .pdf-reader-body.thumbs-hidden {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pdf-reader-body.thumbs-hidden .pdf-thumbs-rail {
+        display: none;
+      }
+
+      .pdf-thumbs-rail {
+        border-right: 1px solid #232b20;
+        background: #0d100c;
+        padding: 12px 10px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .pdf-thumb-btn {
+        width: 100%;
+        border: 1px solid #232b20;
+        border-radius: 8px;
+        background: #111410;
+        padding: 6px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .pdf-thumb-btn:hover {
+        border-color: #3d5a2e;
+        background: #171c15;
+      }
+
+      .pdf-thumb-btn.active {
+        border-color: #84cc16;
+        background: rgba(132, 204, 22, 0.12);
+        box-shadow: 0 0 12px rgba(132, 204, 22, 0.15);
+      }
+
+      .pdf-thumb-btn.match {
+        border-color: #a3e635;
+      }
+
+      .pdf-thumb-canvas {
+        display: block;
+        background: #ffffff;
+        border-radius: 3px;
+        max-width: 100%;
+        height: auto !important;
+      }
+
+      .pdf-thumb-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        color: #7a8677;
+      }
+
+      .pdf-thumb-btn.active .pdf-thumb-label {
+        color: #84cc16;
+        font-weight: 700;
+      }
+
+      .pdf-reader-body .notes-pdf-canvas-scroller {
+        border: 0;
+        max-height: none;
+        min-height: 0;
+        height: 100%;
+        background: #0a0c09;
+      }
+
+      .pdf-page-stage {
+        position: relative;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        border: 1px solid #232b20;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .notes-pdf-canvas-scroller.pdf-dark-paper .notes-pdf-canvas {
+        filter: invert(0.91) hue-rotate(180deg) contrast(0.96);
+      }
+
+      .notes-pdf-sheet-label.is-match {
+        color: #84cc16;
+        font-weight: 700;
+      }
+
+      /* Selectable PDF.js Text Layer */
+      .pdf-text-layer {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        opacity: 1;
+        line-height: 1;
+        text-size-adjust: none;
+        forced-color-adjust: none;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+
+      .pdf-text-layer span,
+      .pdf-text-layer br {
+        color: transparent;
+        position: absolute;
+        white-space: pre;
+        cursor: text;
+        transform-origin: 0% 0%;
+      }
+
+      .pdf-text-layer ::selection {
+        background: rgba(132, 204, 22, 0.34);
+      }
+
+      @media (max-width: 900px) {
+        .pdf-reader-body {
+          grid-template-columns: minmax(0, 1fr);
+          height: 66vh;
+          min-height: 460px;
+        }
+        .pdf-thumbs-rail {
+          display: none;
+        }
+      }
+
+      /* =====================================================================
+         NEO-TERMINAL (TUI DARK DEVTOOLS) AESTHETIC OVERRIDE SYSTEM
+         Preserves all layout, text, links, and JS logic verbatim
+         ===================================================================== */
+      :root,
+      [data-theme="noir"] {
+        --bg: #0a0c09;
+        --surface: #111410;
+        --surface-elevated: #111410;
+        --surface-hover: #171c15;
+        --surface-subtle: #0d100c;
+        --border: #232b20;
+        --border-strong: #3d5a2e;
+        --text: #d8e2d5;
+        --text-primary: #d8e2d5;
+        --text-secondary: #9aa896;
+        --text-muted: #7a8677;
+        --accent: #84cc16;
+        --accent-hover: #a3e635;
+        --accent-soft: rgba(132, 204, 22, 0.15);
+        --accent-fg: #ecfccb;
+        --danger: #f87171;
+        --heat-0: #171c15;
+        --heat-1: rgba(132, 204, 22, 0.22);
+        --heat-2: rgba(132, 204, 22, 0.44);
+        --heat-3: rgba(132, 204, 22, 0.72);
+        --heat-4: #84cc16;
+        --backdrop: rgba(6, 8, 5, 0.82);
+        --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-serif: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-kpi: 'Silkscreen', 'JetBrains Mono', monospace;
+      }
+
+      html,
+      body,
+      button,
+      input,
+      textarea,
+      select {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        scrollbar-color: #232b20 #0a0c09;
+        scrollbar-width: thin;
+      }
+
+      /* Custom Dark Terminal Scrollbar */
+      *::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      *::-webkit-scrollbar-track {
+        background: #0a0c09;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: #232b20;
+        border-radius: 4px;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: #3d5a2e;
+      }
+
+      /* Headings: Bold 700, tight tracking -0.02em, off-white #F0F5EE */
+      h1,
+      h2,
+      h3,
+      h4,
+      .page-title,
+      .brand-title,
+      .notes-stage-title,
+      .auth-title,
+      .curations-section-title,
+      .modal-title,
+      .concierge-title,
+      .offer-banner-title {
+        font-family: 'JetBrains Mono', monospace !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em !important;
+        color: #f0f5ee;
+      }
+
+      [data-theme="parchment"] h1,
+      [data-theme="parchment"] h2,
+      [data-theme="parchment"] h3,
+      [data-theme="parchment"] .page-title,
+      [data-theme="parchment"] .brand-title,
+      [data-theme="parchment"] .notes-stage-title {
+        color: var(--text);
+      }
+
+      /* Small labels, badges, table headers & buttons: 10-12px uppercase wide tracking */
+      .micro-label,
+      .rail-group-label,
+      .nav-index,
+      .auth-pill,
+      .note-kind-badge,
+      .notes-subject-chip,
+      .theme-popover-title,
+      .curations-field-label,
+      .palette-group-label,
+      .concierge-sub,
+      th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      /* Silkscreen ONLY for large standalone numeric scores, counters, or key KPI numbers */
+      .clock-main,
+      .home-metric-value,
+      .timer-readout,
+      .heatmap-stat-num,
+      .calc-result,
+      .gym-stat-value,
+      .gym-score-val,
+      .offer-countdown-num {
+        font-family: 'Silkscreen', 'JetBrains Mono', monospace !important;
+        letter-spacing: -0.01em;
+      }
+
+      .clock-main {
+        color: #f0f5ee;
+      }
+
+      .home-metric-value,
+      .heatmap-stat-num,
+      .timer-readout {
+        color: var(--accent);
+      }
+
+      /* Flat dark surfaces (#111410), 1px hairline borders (#232B20), 8-10px radius */
+      .card,
+      .panel,
+      .rail,
+      .topbar,
+      .quick-tile,
+      .snippet-card,
+      .vault-tool-card,
+      .ledger-card,
+      .journal-card,
+      .ritual-card,
+      .gym-card,
+      .curations-form-card,
+      .movie-card,
+      .theater-card,
+      .music-card,
+      .hotel-card,
+      .notes-sidebar,
+      .note-list-item,
+      .modal-card,
+      .palette-card,
+      .theme-popover,
+      .ref-drawer {
+        background-color: var(--surface);
+        border-color: var(--border);
+        border-radius: 9px;
+      }
+
+      .rail,
+      .topbar {
+        border-radius: 0;
+      }
+
+      /* Hero & Primary Cards: lime-green border (#3D5A2E) + faint dark-green radial glow */
+      .auth-gate {
+        background:
+          radial-gradient(ellipse 60% 45% at 50% 0%, rgba(132, 204, 22, 0.11) 0%, transparent 66%),
+          radial-gradient(ellipse 45% 40% at 85% 100%, rgba(63, 98, 18, 0.12) 0%, transparent 72%),
+          var(--bg);
+      }
+
+      .auth-card,
+      .offer-banner,
+      .heatmap-card,
+      .notes-stage,
+      .concierge-drawer,
+      .timer-card {
+        background:
+          radial-gradient(ellipse 80% 48% at 50% 0%, rgba(132, 204, 22, 0.08) 0%, transparent 70%),
+          var(--surface);
+        border: 1px solid #3d5a2e !important;
+        border-radius: 10px !important;
+      }
+
+      .nav-btn {
+        border-radius: 8px;
+        font-size: 12px;
+      }
+
+      .nav-btn:hover {
+        background: var(--surface-hover);
+        border-color: var(--border);
+      }
+
+      .nav-btn[aria-current="page"] {
+        background: rgba(132, 204, 22, 0.12);
+        border: 1px solid #3d5a2e;
+        color: #f0f5ee;
+      }
+
+      .nav-btn[aria-current="page"] .icon,
+      .nav-btn[aria-current="page"] .nav-index {
+        color: #84cc16;
+      }
+
+      /* Neo-Terminal Buttons: solid dark olive #3F6212 + 1px #84CC16 + #ECFCCB uppercase monospace */
+      .btn,
+      .btn-primary,
+      .offer-claim-btn {
+        background: #3f6212 !important;
+        border: 1px solid #84cc16 !important;
+        color: #ecfccb !important;
+        border-radius: 8px !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+      }
+
+      .btn:hover,
+      .btn-primary:hover,
+      .offer-claim-btn:hover {
+        background: #4d7c0f !important;
+        border-color: #a3e635 !important;
+        color: #f7fee7 !important;
+        box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.35), 0 0 16px rgba(132, 204, 22, 0.22);
+      }
+
+      .btn-ghost {
+        border-radius: 8px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--text-muted);
+      }
+
+      .btn-ghost:hover {
+        color: #a3e635;
+        background: var(--surface-hover);
+      }
+
+      .topbar .btn,
+      .topbar-btn {
+        border-radius: 8px !important;
+        border: 1px solid #232b20 !important;
+        background: #111410 !important;
+        color: #d8e2d5 !important;
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .topbar .btn:hover,
+      .topbar-btn:hover {
+        border-color: #84cc16 !important;
+        background: #171c15 !important;
+        color: #ecfccb !important;
+        box-shadow: 0 0 12px rgba(132, 204, 22, 0.15);
+      }
+
+      .topbar .offer-topbar-btn {
+        border-color: #3d5a2e !important;
+        background: rgba(63, 98, 18, 0.45) !important;
+        color: #ecfccb !important;
+      }
+
+      .priority-input {
+        padding: 7px 11px !important;
+      }
+
+      .scratchpad-textarea,
+      #scratchpad-input {
+        padding: 12px 14px !important;
+      }
+
+      .notes-layout {
+        grid-template-columns: 276px minmax(0, 1fr);
+      }
+
+      /* Inputs & Textareas: deep dark fill #0D100C, 1px #232B20 border, glowing #84CC16 focus ring */
+      .input,
+      .textarea,
+      .select,
+      input[type="text"],
+      input[type="search"],
+      input[type="url"],
+      input[type="number"],
+      input[type="date"],
+      input[type="password"],
+      textarea,
+      select {
+        background-color: #0d100c !important;
+        border: 1px solid #232b20 !important;
+        border-radius: 8px !important;
+        color: #d8e2d5 !important;
+        font-family: 'JetBrains Mono', monospace !important;
+      }
+
+      .input:focus,
+      .textarea:focus,
+      .select:focus,
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none !important;
+        border-color: #84cc16 !important;
+        box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.15) !important;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #7a8677 !important;
+      }
+
+      /* Preserve Parchment light-mode legibility if user switches theme */
+      [data-theme="parchment"] .input,
+      [data-theme="parchment"] .textarea,
+      [data-theme="parchment"] .select {
+        background-color: #fdfcf9 !important;
+        border-color: rgba(28, 25, 23, 0.18) !important;
+        color: #1c1917 !important;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -5120,6 +6060,20 @@
               </svg>
               <span class="nav-label">Curations</span>
               <span class="nav-index">07</span>
+            </button>
+          </div>
+
+          <div class="rail-group" role="group" aria-labelledby="rail-group-notes">
+            <div id="rail-group-notes" class="rail-group-label">Study &amp; Notes</div>
+            <button class="nav-btn" type="button" data-view="notes">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3.5h9l4.5 4.5v12.5a1 1 0 0 1-1 1h-12.5a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"></path>
+                <polyline points="14.5 3.5 14.5 8.5 19.5 8.5"></polyline>
+                <line x1="8.5" y1="12.5" x2="15.5" y2="12.5"></line>
+                <line x1="8.5" y1="16" x2="13.5" y2="16"></line>
+              </svg>
+              <span class="nav-label">Notes</span>
+              <span class="nav-index">08</span>
             </button>
           </div>
         </nav>
@@ -6449,6 +7403,224 @@
               </div>
             </div>
           </section>
+
+          <!-- ===============================================================
+               MODULE 8: STUDY NOTES & PDF LIBRARY
+               =============================================================== -->
+          <section id="view-notes" class="view" aria-label="Study Notes and PDF Library">
+            <div class="page-header">
+              <div>
+                <span class="micro-label">Study Archive &amp; PDF Reader</span>
+                <h1 class="page-title">Notes</h1>
+                <p class="page-subtitle">
+                  Study notebooks, uploaded PDF documents, and personal revision notes in one calm archive.
+                </p>
+              </div>
+              <div class="notes-header-actions">
+                <input
+                  id="notes-file-input"
+                  type="file"
+                  accept=".pdf,.txt,.md,.markdown,application/pdf,text/plain,text/markdown"
+                  style="display: none"
+                />
+                <button id="notes-new-text-btn" class="btn" type="button">+ New Text Note</button>
+                <button id="notes-upload-btn" class="btn btn-primary" type="button">Upload PDF / Note</button>
+              </div>
+            </div>
+
+            <div id="notes-feedback" class="notes-feedback" aria-live="polite"></div>
+
+            <div class="notes-layout">
+              <aside class="notes-sidebar" aria-label="Notes library">
+                <label class="sr-only" for="notes-search-input">Search notes</label>
+                <input
+                  id="notes-search-input"
+                  class="input"
+                  type="search"
+                  placeholder="Search notes, subjects, topics..."
+                />
+
+                <div id="notes-subject-bar" class="notes-subject-bar" role="group" aria-label="Filter notes by subject"></div>
+
+                <div
+                  id="notes-dropzone"
+                  class="notes-dropzone"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Drop or click to upload PDF or text note"
+                >
+                  <div class="notes-dropzone-title">Drop PDF, MD, or TXT here</div>
+                  <div class="notes-dropzone-sub">Saved locally in your browser (up to 25 MB)</div>
+                </div>
+
+                <div id="notes-list" class="notes-list" aria-live="polite"></div>
+              </aside>
+
+              <div id="notes-stage" class="notes-stage" aria-live="polite">
+                <div id="notes-empty-state" class="notes-empty-state" style="display: none">
+                  <span class="micro-label">Empty Archive</span>
+                  <p>Select a notebook from the left, create a new text note, or upload a PDF study sheet.</p>
+                </div>
+
+                <!-- FULL INTERACTIVE PDF READER -->
+                <div id="notes-pdf-view" style="display: none; flex-direction: column; gap: 14px">
+                  <div class="notes-stage-head">
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+                        <span id="notes-pdf-kind-badge" class="note-kind-badge">PDF READER</span>
+                        <span id="notes-pdf-subject" class="note-subject-label">Chemistry</span>
+                      </div>
+                      <h2 id="notes-pdf-title" class="notes-stage-title"></h2>
+                      <div id="notes-pdf-meta" class="notes-stage-sub"></div>
+                    </div>
+
+                    <div class="notes-stage-actions">
+                      <a
+                        id="notes-pdf-open-link"
+                        class="btn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open Native PDF ↗
+                      </a>
+                      <a id="notes-pdf-download-link" class="btn" href="#" download>
+                        Download PDF
+                      </a>
+                      <button id="notes-pdf-delete-btn" class="btn-ghost" type="button">Delete</button>
+                    </div>
+                  </div>
+
+                  <div id="notes-pdf-shell" class="pdf-reader-shell">
+                    <!-- Primary PDF Reader Toolbar -->
+                    <div class="pdf-reader-bar" role="toolbar" aria-label="PDF Reader Controls">
+                      <div class="pdf-reader-group">
+                        <button id="pdf-toggle-thumbs" class="pdf-tool-btn active" type="button" title="Toggle Page Thumbnails">
+                          Thumbs
+                        </button>
+                        <button id="pdf-prev-page" class="pdf-tool-btn" type="button" title="Previous Page">
+                          ‹ Prev
+                        </button>
+                        <label class="sr-only" for="pdf-page-input">Page number</label>
+                        <input
+                          id="pdf-page-input"
+                          class="input pdf-page-input"
+                          type="number"
+                          min="1"
+                          value="1"
+                        />
+                        <span id="pdf-page-total" class="mono" style="font-size: 11px; color: var(--text-muted)">/ 1</span>
+                        <button id="pdf-next-page" class="pdf-tool-btn" type="button" title="Next Page">
+                          Next ›
+                        </button>
+                      </div>
+
+                      <div class="pdf-reader-group">
+                        <button id="pdf-zoom-out" class="pdf-tool-btn" type="button" title="Zoom Out">−</button>
+                        <label class="sr-only" for="pdf-zoom-select">Zoom level</label>
+                        <select id="pdf-zoom-select" class="select pdf-zoom-select">
+                          <option value="0.5">50%</option>
+                          <option value="0.75">75%</option>
+                          <option value="1" selected>100%</option>
+                          <option value="1.25">125%</option>
+                          <option value="1.5">150%</option>
+                          <option value="1.75">175%</option>
+                          <option value="2">200%</option>
+                        </select>
+                        <button id="pdf-zoom-in" class="pdf-tool-btn" type="button" title="Zoom In">+</button>
+                        <button id="pdf-fit-width" class="pdf-tool-btn active" type="button" title="Fit Width">Fit W</button>
+                        <button id="pdf-fit-page" class="pdf-tool-btn" type="button" title="Fit Page">Fit P</button>
+                        <button id="pdf-rotate-btn" class="pdf-tool-btn" type="button" title="Rotate 90 Degrees">Rotate 90°</button>
+                      </div>
+
+                      <div class="pdf-reader-group">
+                        <button id="pdf-viewmode-btn" class="pdf-tool-btn" type="button" title="Toggle Continuous or Single Page">
+                          Scroll
+                        </button>
+                        <button id="pdf-darkpaper-btn" class="pdf-tool-btn" type="button" title="Toggle Night Ink Dark Paper">
+                          Night Ink
+                        </button>
+                        <button id="pdf-print-btn" class="pdf-tool-btn" type="button" title="Print Exact PDF">
+                          Print
+                        </button>
+                        <button id="pdf-fullscreen-btn" class="pdf-tool-btn" type="button" title="Fullscreen PDF Reader">
+                          Fullscreen
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Secondary PDF Search & File Info Bar -->
+                    <div class="pdf-reader-bar-secondary">
+                      <div class="pdf-reader-group">
+                        <label class="sr-only" for="pdf-search-input">Find text inside PDF</label>
+                        <input
+                          id="pdf-search-input"
+                          class="input pdf-search-input"
+                          type="search"
+                          placeholder="Find in PDF text..."
+                        />
+                        <button id="pdf-search-prev" class="pdf-tool-btn" type="button" title="Previous matching page">‹</button>
+                        <button id="pdf-search-next" class="pdf-tool-btn" type="button" title="Next matching page">›</button>
+                        <span id="pdf-search-status" class="mono" style="font-size: 11px; color: var(--text-muted)"></span>
+                      </div>
+                      <span id="notes-pdf-file-info" class="mono" style="font-size: 11px; color: var(--text-muted)"></span>
+                    </div>
+
+                    <!-- Thumbnails + Rendered PDF Pages with Selectable Text Layer -->
+                    <div id="notes-pdf-body" class="pdf-reader-body">
+                      <aside
+                        id="notes-pdf-thumbs"
+                        class="pdf-thumbs-rail"
+                        aria-label="PDF page thumbnails"
+                      ></aside>
+                      <div
+                        id="notes-pdf-canvas-scroller"
+                        class="notes-pdf-canvas-scroller"
+                        aria-label="Exact PDF Document Pages"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TEXT NOTE EDITOR -->
+                <div id="notes-text-view" style="display: none; flex-direction: column; gap: 14px">
+                  <div class="notes-stage-head">
+                    <div style="flex: 1; min-width: 240px">
+                      <span class="micro-label">Personal Note</span>
+                      <div class="notes-editor-fields" style="margin-top: 8px">
+                        <input
+                          id="notes-text-title"
+                          class="input"
+                          type="text"
+                          placeholder="Note title..."
+                          aria-label="Note title"
+                        />
+                        <input
+                          id="notes-text-subject"
+                          class="input"
+                          type="text"
+                          placeholder="Subject (e.g. Chemistry)"
+                          aria-label="Note subject"
+                        />
+                      </div>
+                    </div>
+                    <div class="notes-stage-actions">
+                      <span id="notes-text-meta" class="mono" style="font-size: 11px; color: var(--text-muted)"></span>
+                      <button id="notes-text-copy-btn" class="btn" type="button">Copy</button>
+                      <button id="notes-text-delete-btn" class="btn-ghost" type="button">Delete</button>
+                    </div>
+                  </div>
+
+                  <textarea
+                    id="notes-text-body"
+                    class="textarea notes-editor-textarea"
+                    placeholder="Write structured study notes, reactions, equations, or summaries..."
+                    aria-label="Note content"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -7003,6 +8175,7 @@
           ledger: "Ledger & Journal",
           gym: "Mind Gym",
           curations: "Curations",
+          notes: "Study Notes",
         };
 
         /* -------------------------------------------------------------------
@@ -7349,6 +8522,47 @@
                 },
               ],
             },
+            notes: [
+              {
+                id: "note_chem_economic_pdf",
+                title: "অর্থনৈতিক রসায়ন (Economic Chemistry) — Quick Revision Notebook",
+                subject: "Chemistry",
+                kind: "pdf",
+                subtitle: "HSC Chemistry 2nd Paper · Chapter 5 · 3 Pages · MAT / DAT High-Yield",
+                updated: today,
+                pdfUrl: "/assets/aistudio/economic_chemistry_quick_notebook_3f731f66.pdf",
+                fileName: "economic_chemistry_quick_notebook.pdf",
+                fileSizeBytes: 288423,
+                pageCount: 3,
+                body:
+                  "৫.১ প্রাকৃতিক গ্যাসক্ষেত্র, উপাদান ও ব্যবহার:\n" +
+                  "— বাংলাদেশের গ্যাসে 93.68–98% CH4 (সর্বাধিক রশীদপুর 98%, বৃহত্তম ক্ষেত্র তিতাস 31%) ও H2S প্রায় অনুপস্থিত (Sweet gas: H2S < 5.7 mg/m³)।\n" +
+                  "— খাতওয়ারি ব্যবহার [MAT 18-19]: বিদ্যুৎ 55%, শিল্প ও চা-বাগান 18%, বাসা-বাড়ি 12%, ইউরিয়া সার 10%, CNG 5%।\n\n" +
+                  "৫.২ বাংলাদেশের কয়লাক্ষেত্র ও শ্রেণিবিভাগ:\n" +
+                  "— রূপান্তর ক্রম [DAT 18-19]: পিট (80–90% পানি, 10,000 BTU/lb) → লিগনাইট (বাদামি) → বিটুমিনাস → অ্যানথ্রাসাইট (C: 86–88%, 14500–15500 BTU/lb, সবচেয়ে উন্নত)।\n" +
+                  "— মান ক্রম [DAT 16-17]: দীঘিপাড়া (A2) > জামালগঞ্জ (A4) > খালিসপুর (A3) > বড়পুকুরিয়া (A1)।\n\n" +
+                  "৫.৩ কয়লার গ্যাসীয়করণ, ফিশার-ট্রপস ও LPG:\n" +
+                  "— ওয়াটার/ব্লু-গ্যাস [MAT 17-18]: C + H2O(steam) --1400°C--> [CO + H2] (1:1) | প্রডিউসার গ্যাস: 2CO + N2 (1100°C, 2:1) | সংশ্লেষ গ্যাস: CO + 3H2 (900°C, Ni)।\n" +
+                  "— LPG লিকেজ শনাক্তকরণ [DAT 18-19]: তীব্র গন্ধযুক্ত মারক্যাপটান CH3SH (গ্যাস) বা C2H5SH (তরল)।\n\n" +
+                  "৫.৪ ইউরিয়া ও ফসফেট সার:\n" +
+                  "— ইউরিয়া মূলনীতি [DAT 22-23]: 2NH3 + CO2 --180–190°C, 120–130 atm--> H2N-COONH4 → H2N-CO-NH2 + H2O।\n" +
+                  "— হেবার পদ্ধতি [DAT 16-17]: N2 + 3H2 --Fe/Al2O3, 500°C, 200 atm--> 2NH3।\n" +
+                  "— প্রধান ফসফেট সার: SP (24% P2O5), TSP (61% P2O5), DAP ((NH4)2HPO4, 24% P, 21% N)।\n\n" +
+                  "৫.৫ কাচ (Glass) ও ৫.৬ সিরামিক:\n" +
+                  "— সাধারণ কাচ: Na2O·CaO·6SiO2 (সিলিকা 100 : সোডা অ্যাস 35 : চুনাপাথর 15) | Crookes গ্লাস (Ce2O3) [MAT 18-19]: UV রশ্মি প্রতিরোধী।\n" +
+                  "— Etching of glass [DAT 17-18]: HF এসিড → দ্রবণীয় H2SiF6।\n" +
+                  "— চায়না ক্লে (কেওলিন) [DAT 18-19]: Al2O3·2SiO2·2H2O | গ্লেজিং [MAT 17-18]: 1600°C-এ স্টিম + NaCl।\n\n" +
+                  "৫.৭ পাল্প-পেপার, ৫.৮ সিমেন্ট ও ৫.৯ চামড়া টেনিং:\n" +
+                  "— সেলুলোজ (40–45%) [DAT 19-20, 17-18]: β-D গ্লুকোজের সরল শিকল, β(1,4) গ্লাইকোসাইড বন্ধন | ক্রাফট (Kraft) পদ্ধতি: KPM-এ ব্যবহৃত।\n" +
+                  "— পোর্টল্যান্ড সিমেন্ট ক্লিংকার: C3S 50%, C2S 25%, C3A 10%, C4AF 10% | জিপসাম (2–3%) [DAT 16-17]: C3A-এর দ্রুত জমাট বাঁধা মন্থর করে।\n" +
+                  "— ক্রোম টেনিং [DAT 20-21, MAT 17-18]: কম বিষাক্ত Cr3+ লবণ Cr2(SO4)3 (Na2Cr2O7 + 3SO2 + H2O → Cr2(SO4)3 + 2NaOH)।\n\n" +
+                  "৫.১০–৫.১২ শিল্প দূষণ, রিসাইক্লিং ও ন্যানো-প্রযুক্তি:\n" +
+                  "— জ্বালানি দক্ষতা: প্রাকৃতিক গ্যাস 57% > তেল 44% > শক্ত কয়লা 42% > নিউক্লিয়ার 34%।\n" +
+                  "— ন্যানো-কণার পরিসর [DAT 23-24, MAT 15-16]: 1–100 nm | দৈত্যাকার অণু [MAT 14-15]: SiO2, SiC, হীরক।\n" +
+                  "— সানস্ক্রিন [MAT 19-20]: UV রোধী ZnO ও TiO2 ন্যানো-কণা | পানি বিশোধন: Fe (CCl4 দূর), আয়রন অক্সাইড (আর্সেনিক দূর)।",
+                annotations: "",
+              },
+            ],
           };
         }
 
@@ -7441,6 +8655,10 @@
                 ? rawCurations.hotelPlans
                 : def.curations.hotelPlans,
           };
+          merged.notes =
+            parsed && Array.isArray(parsed.notes)
+              ? parsed.notes
+              : def.notes;
           return merged;
         }
 
@@ -7564,6 +8782,7 @@
           if (viewId === "atelier") renderFocusLogs();
           if (viewId === "ledger") renderLedgerAndJournal();
           if (viewId === "gym") renderGymMeta();
+          if (viewId === "notes") renderNotes();
         }
 
         /* -------------------------------------------------------------------
@@ -9326,6 +10545,7 @@
           renderGymMeta();
           renderConciergeKnowledge();
           renderCurations();
+          renderNotes();
         }
 
         /* -------------------------------------------------------------------
@@ -10202,6 +11422,906 @@
               };
             }),
           };
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 8: STUDY NOTES & PDF LIBRARY
+           ------------------------------------------------------------------- */
+        const NOTES_DB_NAME = "meridian_notes_files_v1";
+        const NOTES_DB_STORE = "pdfs";
+        const MAX_NOTE_UPLOAD_BYTES = 25 * 1024 * 1024;
+        let activeNoteId = null;
+        let activeNoteSubject = "All";
+        let noteSearchQuery = "";
+        let activePdfPaneMode = "viewer";
+        let activePdfZoom = 1;
+        const notesBlobUrlCache = {};
+        let notesFeedbackTimer = null;
+
+        function setNotesFeedback(message, isError) {
+          const el = document.getElementById("notes-feedback");
+          if (!el) return;
+          if (notesFeedbackTimer) {
+            clearTimeout(notesFeedbackTimer);
+            notesFeedbackTimer = null;
+          }
+          el.textContent = message || "";
+          el.classList.toggle("error", Boolean(isError));
+          if (message) {
+            notesFeedbackTimer = setTimeout(function () {
+              el.textContent = "";
+              el.classList.remove("error");
+            }, 5000);
+          }
+        }
+
+        function formatNoteFileSize(bytes) {
+          if (!Number.isFinite(bytes) || !bytes || bytes <= 0) return "";
+          if (bytes < 1024) return Math.round(bytes) + " B";
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+          return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+        }
+
+        function openNotesDb() {
+          return new Promise(function (resolve, reject) {
+            if (typeof indexedDB === "undefined") {
+              reject(new Error("IndexedDB unavailable"));
+              return;
+            }
+            const req = indexedDB.open(NOTES_DB_NAME, 1);
+            req.onupgradeneeded = function () {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(NOTES_DB_STORE)) {
+                db.createObjectStore(NOTES_DB_STORE);
+              }
+            };
+            req.onsuccess = function () {
+              resolve(req.result);
+            };
+            req.onerror = function () {
+              reject(req.error || new Error("Could not open local notes database"));
+            };
+          });
+        }
+
+        function saveNotePdfBlob(noteId, blob) {
+          return openNotesDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              const tx = db.transaction(NOTES_DB_STORE, "readwrite");
+              tx.objectStore(NOTES_DB_STORE).put(blob, noteId);
+              tx.oncomplete = function () {
+                db.close();
+                resolve();
+              };
+              tx.onerror = function () {
+                db.close();
+                reject(tx.error || new Error("Could not store PDF locally"));
+              };
+            });
+          });
+        }
+
+        function loadNotePdfBlob(noteId) {
+          return openNotesDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              const tx = db.transaction(NOTES_DB_STORE, "readonly");
+              const req = tx.objectStore(NOTES_DB_STORE).get(noteId);
+              req.onsuccess = function () {
+                db.close();
+                resolve(req.result || null);
+              };
+              req.onerror = function () {
+                db.close();
+                reject(req.error || new Error("Could not read PDF"));
+              };
+            });
+          });
+        }
+
+        function deleteNotePdfBlob(noteId) {
+          if (notesBlobUrlCache[noteId]) {
+            try {
+              URL.revokeObjectURL(notesBlobUrlCache[noteId]);
+            } catch (_err) {
+              // ignore
+            }
+            delete notesBlobUrlCache[noteId];
+          }
+          return openNotesDb()
+            .then(function (db) {
+              return new Promise(function (resolve) {
+                const tx = db.transaction(NOTES_DB_STORE, "readwrite");
+                tx.objectStore(NOTES_DB_STORE).delete(noteId);
+                tx.oncomplete = function () {
+                  db.close();
+                  resolve();
+                };
+                tx.onerror = function () {
+                  db.close();
+                  resolve();
+                };
+              });
+            })
+            .catch(function () {
+              return undefined;
+            });
+        }
+
+        function getNotesArray() {
+          if (!Array.isArray(state.notes)) {
+            state.notes = [];
+          }
+          return state.notes;
+        }
+
+        function getNoteById(id) {
+          return getNotesArray().find(function (n) {
+            return n.id === id;
+          }) || null;
+        }
+
+        function getNoteSubjectsList(notes) {
+          const seen = {};
+          const list = [];
+          notes.forEach(function (n) {
+            const subj = String(n.subject || "General").trim() || "General";
+            const key = subj.toLowerCase();
+            if (!seen[key]) {
+              seen[key] = true;
+              list.push(subj);
+            }
+          });
+          list.sort(function (a, b) {
+            return a.localeCompare(b);
+          });
+          return ["All"].concat(list);
+        }
+
+        function getFilteredNotes() {
+          const notes = getNotesArray();
+          const subjTarget = String(activeNoteSubject || "All").trim().toLowerCase();
+          const tokens = String(noteSearchQuery || "")
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .filter(Boolean);
+
+          return notes.filter(function (n) {
+            if (subjTarget && subjTarget !== "all") {
+              const s = String(n.subject || "General").trim().toLowerCase();
+              if (s !== subjTarget) return false;
+            }
+            if (!tokens.length) return true;
+            const hay = [
+              n.title || "",
+              n.subject || "",
+              n.subtitle || "",
+              n.fileName || "",
+              n.body || "",
+              n.annotations || "",
+            ]
+              .join(" ")
+              .toLowerCase();
+            return tokens.every(function (t) {
+              return hay.indexOf(t) !== -1;
+            });
+          });
+        }
+
+        function summarizeNotesClient() {
+          const notes = getNotesArray();
+          return {
+            count: notes.length,
+            items: notes.slice(0, 12).map(function (n) {
+              return {
+                title: n.title,
+                subject: n.subject,
+                kind: n.kind,
+                subtitle: n.subtitle || "",
+              };
+            }),
+          };
+        }
+
+        function resolveNotePdfUrl(note) {
+          if (note.pdfUrl) {
+            return Promise.resolve(note.pdfUrl);
+          }
+          if (notesBlobUrlCache[note.id]) {
+            return Promise.resolve(notesBlobUrlCache[note.id]);
+          }
+          if (note.storedInIndexedDb) {
+            return loadNotePdfBlob(note.id)
+              .then(function (blob) {
+                if (!blob) return null;
+                const url = URL.createObjectURL(blob);
+                notesBlobUrlCache[note.id] = url;
+                return url;
+              })
+              .catch(function () {
+                return null;
+              });
+          }
+          return Promise.resolve(null);
+        }
+
+        function applyPdfPaneMode() {
+          const viewerTab = document.getElementById("notes-tab-viewer");
+          const outlineTab = document.getElementById("notes-tab-outline");
+          const pdfPane = document.getElementById("notes-pdf-pane");
+          const outlinePane = document.getElementById("notes-outline-pane");
+          if (!viewerTab || !outlineTab || !pdfPane || !outlinePane) return;
+
+          const isViewer = activePdfPaneMode === "viewer";
+          viewerTab.classList.toggle("active", isViewer);
+          viewerTab.setAttribute("aria-selected", isViewer ? "true" : "false");
+          outlineTab.classList.toggle("active", !isViewer);
+          outlineTab.setAttribute("aria-selected", !isViewer ? "true" : "false");
+          pdfPane.style.display = isViewer ? "flex" : "none";
+          outlinePane.style.display = isViewer ? "none" : "block";
+        }
+
+        function renderNotesSidebarOnly() {
+          const notes = getNotesArray();
+          const subjectBar = document.getElementById("notes-subject-bar");
+          const listEl = document.getElementById("notes-list");
+          if (!subjectBar || !listEl) return;
+
+          const subjects = getNoteSubjectsList(notes);
+          if (
+            activeNoteSubject !== "All" &&
+            !subjects.some(function (s) {
+              return s.toLowerCase() === activeNoteSubject.toLowerCase();
+            })
+          ) {
+            activeNoteSubject = "All";
+          }
+
+          subjectBar.innerHTML = "";
+          subjects.forEach(function (subj) {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className =
+              "notes-subject-chip" +
+              (subj.toLowerCase() === activeNoteSubject.toLowerCase() ? " active" : "");
+            chip.textContent = subj;
+            chip.addEventListener("click", function () {
+              activeNoteSubject = subj;
+              renderNotes();
+            });
+            subjectBar.appendChild(chip);
+          });
+
+          const filtered = getFilteredNotes();
+          listEl.innerHTML = "";
+
+          if (!filtered.length) {
+            const empty = document.createElement("div");
+            empty.style.fontSize = "12px";
+            empty.style.color = "var(--text-muted)";
+            empty.style.padding = "12px 4px";
+            empty.textContent = "No matching notes. Try clearing your filter or upload a new file.";
+            listEl.appendChild(empty);
+            return;
+          }
+
+          filtered.forEach(function (note) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "note-list-item" + (note.id === activeNoteId ? " active" : "");
+            btn.dataset.noteId = note.id;
+
+            const meta = document.createElement("div");
+            meta.className = "note-list-meta";
+            const badge = document.createElement("span");
+            badge.className = "note-kind-badge";
+            badge.textContent = note.kind === "pdf" ? "PDF" : "NOTE";
+            const subj = document.createElement("span");
+            subj.className = "note-subject-label";
+            subj.textContent = (note.subject || "General") + " · " + (note.updated || todayKey());
+            meta.appendChild(badge);
+            meta.appendChild(subj);
+
+            const title = document.createElement("div");
+            title.className = "note-list-title";
+            title.textContent = note.title || "Untitled Note";
+
+            const sub = document.createElement("div");
+            sub.className = "note-list-sub";
+            if (note.subtitle) {
+              sub.textContent = note.subtitle;
+            } else if (note.kind === "pdf") {
+              sub.textContent =
+                (note.fileName || "PDF Document") +
+                (note.fileSizeBytes ? " · " + formatNoteFileSize(note.fileSizeBytes) : "");
+            } else {
+              const excerpt = String(note.body || "").replace(/\s+/g, " ").trim();
+              sub.textContent = excerpt ? excerpt.slice(0, 74) + (excerpt.length > 74 ? "…" : "") : "Empty note";
+            }
+
+            btn.appendChild(meta);
+            btn.appendChild(title);
+            btn.appendChild(sub);
+
+            btn.addEventListener("click", function () {
+              activeNoteId = note.id;
+              activePdfPaneMode = "viewer";
+              renderNotes();
+            });
+
+            listEl.appendChild(btn);
+          });
+        }
+
+        let activePdfController = null;
+        let activePdfMountedKey = "";
+        let activePdfResolvedUrl = "";
+
+        function syncPdfToolbarState(readerState) {
+          if (!readerState) return;
+          const pageInput = document.getElementById("pdf-page-input");
+          const pageTotal = document.getElementById("pdf-page-total");
+          const zoomSelect = document.getElementById("pdf-zoom-select");
+          const fitW = document.getElementById("pdf-fit-width");
+          const fitP = document.getElementById("pdf-fit-page");
+          const thumbsBtn = document.getElementById("pdf-toggle-thumbs");
+          const viewModeBtn = document.getElementById("pdf-viewmode-btn");
+          const darkPaperBtn = document.getElementById("pdf-darkpaper-btn");
+          const bodyEl = document.getElementById("notes-pdf-body");
+          const searchStatus = document.getElementById("pdf-search-status");
+
+          if (pageInput && document.activeElement !== pageInput) {
+            pageInput.value = String(readerState.currentPage || 1);
+            pageInput.max = String(Math.max(1, readerState.pageCount || 1));
+          }
+          if (pageTotal) {
+            pageTotal.textContent = "/ " + String(readerState.pageCount || 1);
+          }
+          if (zoomSelect) {
+            const zVal = String(readerState.zoom);
+            let matched = false;
+            for (let i = 0; i < zoomSelect.options.length; i += 1) {
+              if (Math.abs(Number(zoomSelect.options[i].value) - readerState.zoom) < 0.04) {
+                zoomSelect.selectedIndex = i;
+                matched = true;
+                break;
+              }
+            }
+            if (!matched && zVal) {
+              zoomSelect.value = "1";
+            }
+          }
+          if (fitW) fitW.classList.toggle("active", readerState.fitMode === "width");
+          if (fitP) fitP.classList.toggle("active", readerState.fitMode === "page");
+          if (thumbsBtn) thumbsBtn.classList.toggle("active", Boolean(readerState.showThumbnails));
+          if (bodyEl) bodyEl.classList.toggle("thumbs-hidden", !readerState.showThumbnails);
+          if (viewModeBtn) {
+            viewModeBtn.textContent = readerState.viewMode === "single" ? "Single" : "Scroll";
+            viewModeBtn.classList.toggle("active", readerState.viewMode === "single");
+          }
+          if (darkPaperBtn) {
+            darkPaperBtn.classList.toggle("active", Boolean(readerState.darkPaper));
+          }
+          if (searchStatus) {
+            if (!readerState.searchQuery) {
+              searchStatus.textContent = "";
+            } else if (readerState.searchMatches.length === 0) {
+              searchStatus.textContent = "0 matches";
+            } else {
+              searchStatus.textContent =
+                String(readerState.activeMatchIndex + 1) +
+                "/" +
+                String(readerState.searchMatches.length) +
+                " pages";
+            }
+          }
+        }
+
+        function renderActiveNoteStage() {
+          const emptyEl = document.getElementById("notes-empty-state");
+          const pdfView = document.getElementById("notes-pdf-view");
+          const textView = document.getElementById("notes-text-view");
+          if (!emptyEl || !pdfView || !textView) return;
+
+          const note = getNoteById(activeNoteId);
+          if (!note) {
+            emptyEl.style.display = "flex";
+            pdfView.style.display = "none";
+            textView.style.display = "none";
+            return;
+          }
+
+          emptyEl.style.display = "none";
+
+          if (note.kind === "pdf") {
+            pdfView.style.display = "flex";
+            textView.style.display = "none";
+
+            document.getElementById("notes-pdf-subject").textContent = note.subject || "General";
+            document.getElementById("notes-pdf-title").textContent = note.title || "Untitled PDF";
+            const metaParts = [];
+            if (note.subtitle) metaParts.push(note.subtitle);
+            if (note.fileSizeBytes) metaParts.push(formatNoteFileSize(note.fileSizeBytes));
+            if (note.updated) metaParts.push("Updated " + note.updated);
+            document.getElementById("notes-pdf-meta").textContent = metaParts.join(" · ");
+            document.getElementById("notes-pdf-file-info").textContent =
+              (note.fileName || "document.pdf") +
+              (note.fileSizeBytes ? " · " + formatNoteFileSize(note.fileSizeBytes) : "");
+
+            const thumbsEl = document.getElementById("notes-pdf-thumbs");
+            const scroller = document.getElementById("notes-pdf-canvas-scroller");
+            const openLink = document.getElementById("notes-pdf-open-link");
+            const dlLink = document.getElementById("notes-pdf-download-link");
+            const requestedId = note.id;
+
+            resolveNotePdfUrl(note).then(function (resolvedUrl) {
+              if (activeNoteId !== requestedId) return;
+              if (resolvedUrl) {
+                activePdfResolvedUrl = resolvedUrl;
+                openLink.href = resolvedUrl;
+                openLink.style.display = "";
+                dlLink.href = resolvedUrl;
+                dlLink.setAttribute("download", note.fileName || "note.pdf");
+                dlLink.style.display = "";
+
+                const mountKey = requestedId + "::" + resolvedUrl;
+                const mountNow = function () {
+                  if (activeNoteId !== requestedId || activeView !== "notes") return;
+                  const bridge = window.__MERIDIAN_PDF_VIEWER__;
+                  if (!bridge || !scroller || !thumbsEl) return;
+                  if (activePdfMountedKey === mountKey && activePdfController && scroller.querySelector("canvas")) {
+                    return;
+                  }
+                  if (activePdfController) {
+                    activePdfController.destroy();
+                    activePdfController = null;
+                  }
+                  activePdfMountedKey = mountKey;
+                  const searchInput = document.getElementById("pdf-search-input");
+                  if (searchInput) searchInput.value = "";
+                  bridge
+                    .mountReader(resolvedUrl, {
+                      thumbsContainer: thumbsEl,
+                      pagesContainer: scroller,
+                      onStateChange: syncPdfToolbarState,
+                    })
+                    .then(function (controller) {
+                      if (activeNoteId !== requestedId) {
+                        controller.destroy();
+                        return;
+                      }
+                      activePdfController = controller;
+                      syncPdfToolbarState(controller.getState());
+                    })
+                    .catch(function () {
+                      activePdfMountedKey = "";
+                    });
+                };
+
+                if (window.__MERIDIAN_PDF_VIEWER__) {
+                  mountNow();
+                } else {
+                  window.addEventListener("meridian:pdf-viewer-ready", mountNow, { once: true });
+                }
+              } else {
+                activePdfResolvedUrl = "";
+                activePdfMountedKey = "";
+                if (activePdfController) {
+                  activePdfController.destroy();
+                  activePdfController = null;
+                }
+                if (scroller) {
+                  scroller.innerHTML = "";
+                  const msg = document.createElement("div");
+                  msg.className = "notes-pdf-status";
+                  msg.textContent = "PDF file is not cached in this browser. Re-upload it here to view inline.";
+                  scroller.appendChild(msg);
+                }
+                openLink.style.display = "none";
+                dlLink.style.display = "none";
+                setNotesFeedback(
+                  "This PDF was uploaded in another browser or device. Re-upload it here to view inline.",
+                  true
+                );
+              }
+            });
+            return;
+          }
+
+          pdfView.style.display = "none";
+          textView.style.display = "flex";
+
+          const titleEl = document.getElementById("notes-text-title");
+          const subjectEl = document.getElementById("notes-text-subject");
+          const bodyEl = document.getElementById("notes-text-body");
+          const metaEl = document.getElementById("notes-text-meta");
+
+          if (document.activeElement !== titleEl) titleEl.value = note.title || "";
+          if (document.activeElement !== subjectEl) subjectEl.value = note.subject || "";
+          if (document.activeElement !== bodyEl) bodyEl.value = note.body || "";
+
+          const words = String(note.body || "").trim()
+            ? String(note.body || "").trim().split(/\s+/).length
+            : 0;
+          metaEl.textContent = words + " words · " + (note.updated || todayKey());
+        }
+
+        function renderNotes() {
+          const notes = getNotesArray();
+          if (!activeNoteId || !getNoteById(activeNoteId)) {
+            activeNoteId = notes.length ? notes[0].id : null;
+          }
+          renderNotesSidebarOnly();
+          renderActiveNoteStage();
+        }
+
+        function createNewTextNote() {
+          const newNote = {
+            id: uid("note"),
+            title: "Untitled Study Note",
+            subject: activeNoteSubject !== "All" ? activeNoteSubject : "Chemistry",
+            kind: "text",
+            updated: todayKey(),
+            body: "",
+          };
+          getNotesArray().unshift(newNote);
+          activeNoteId = newNote.id;
+          persist();
+          renderNotes();
+          const titleEl = document.getElementById("notes-text-title");
+          if (titleEl) {
+            titleEl.focus();
+            titleEl.select();
+          }
+          setNotesFeedback("Created a new text note.", false);
+        }
+
+        function handleUploadedNoteFile(file) {
+          if (!file) return;
+          const cleanName = String(file.name || "").trim();
+          const lowerName = cleanName.toLowerCase();
+          const lowerMime = String(file.type || "").toLowerCase();
+          const isPdf = lowerMime === "application/pdf" || lowerName.endsWith(".pdf");
+          const isText =
+            lowerMime.startsWith("text/") ||
+            lowerName.endsWith(".txt") ||
+            lowerName.endsWith(".md") ||
+            lowerName.endsWith(".markdown");
+
+          if (!isPdf && !isText) {
+            setNotesFeedback("Please upload a PDF (.pdf), Markdown (.md), or text (.txt) file.", true);
+            return;
+          }
+          if (file.size > MAX_NOTE_UPLOAD_BYTES) {
+            setNotesFeedback("File exceeds the 25 MB local browser storage limit.", true);
+            return;
+          }
+
+          const derivedTitle = cleanName
+            .replace(/\.(pdf|txt|md|markdown)$/i, "")
+            .replace(/[_-]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim() || (isPdf ? "Uploaded PDF Note" : "Uploaded Text Note");
+
+          const inferredSubject =
+            activeNoteSubject !== "All"
+              ? activeNoteSubject
+              : /chem|রসায়ন|organic|inorganic/i.test(cleanName)
+              ? "Chemistry"
+              : /phys|পদার্থ/i.test(cleanName)
+              ? "Physics"
+              : /bio|জীব/i.test(cleanName)
+              ? "Biology"
+              : /math|গণিত/i.test(cleanName)
+              ? "Math"
+              : "General";
+
+          if (isPdf) {
+            const noteId = uid("pdf");
+            const blobUrl = URL.createObjectURL(file);
+            notesBlobUrlCache[noteId] = blobUrl;
+
+            saveNotePdfBlob(noteId, file)
+              .catch(function () {
+                // Keep session blob URL even if IndexedDB is restricted
+                return undefined;
+              })
+              .then(function () {
+                const newNote = {
+                  id: noteId,
+                  title: derivedTitle,
+                  subject: inferredSubject,
+                  kind: "pdf",
+                  subtitle: "Uploaded PDF · " + formatNoteFileSize(file.size),
+                  updated: todayKey(),
+                  storedInIndexedDb: true,
+                  fileName: cleanName,
+                  fileSizeBytes: file.size,
+                  body: "",
+                  annotations: "",
+                };
+                getNotesArray().unshift(newNote);
+                activeNoteId = noteId;
+                activeNoteSubject = "All";
+                activePdfPaneMode = "viewer";
+                persist();
+                renderNotes();
+                setNotesFeedback('Uploaded "' + derivedTitle + '" to your Notes library.', false);
+              });
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function () {
+            const content = typeof reader.result === "string" ? reader.result : "";
+            const newNote = {
+              id: uid("note"),
+              title: derivedTitle,
+              subject: inferredSubject,
+              kind: "text",
+              updated: todayKey(),
+              fileName: cleanName,
+              fileSizeBytes: file.size,
+              body: content,
+            };
+            getNotesArray().unshift(newNote);
+            activeNoteId = newNote.id;
+            activeNoteSubject = "All";
+            persist();
+            renderNotes();
+            setNotesFeedback('Imported "' + derivedTitle + '" into Notes.', false);
+          };
+          reader.onerror = function () {
+            setNotesFeedback("Could not read that text file.", true);
+          };
+          reader.readAsText(file);
+        }
+
+        function deleteActiveNote() {
+          const note = getNoteById(activeNoteId);
+          if (!note) return;
+          const idx = getNotesArray().findIndex(function (n) {
+            return n.id === note.id;
+          });
+          if (idx === -1) return;
+          getNotesArray().splice(idx, 1);
+          if (note.storedInIndexedDb) {
+            deleteNotePdfBlob(note.id);
+          }
+          const remaining = getNotesArray();
+          activeNoteId = remaining.length ? remaining[0].id : null;
+          persist();
+          renderNotes();
+          setNotesFeedback('Removed "' + note.title + '".', false);
+        }
+
+        function bindNotesEvents() {
+          const newTextBtn = document.getElementById("notes-new-text-btn");
+          const uploadBtn = document.getElementById("notes-upload-btn");
+          const fileInput = document.getElementById("notes-file-input");
+          const dropzone = document.getElementById("notes-dropzone");
+          const searchInput = document.getElementById("notes-search-input");
+          const pdfDeleteBtn = document.getElementById("notes-pdf-delete-btn");
+          const textTitleEl = document.getElementById("notes-text-title");
+          const textSubjectEl = document.getElementById("notes-text-subject");
+          const textBodyEl = document.getElementById("notes-text-body");
+          const textCopyBtn = document.getElementById("notes-text-copy-btn");
+          const textDeleteBtn = document.getElementById("notes-text-delete-btn");
+
+          // Full PDF Reader controls
+          const toggleThumbsBtn = document.getElementById("pdf-toggle-thumbs");
+          const prevPageBtn = document.getElementById("pdf-prev-page");
+          const nextPageBtn = document.getElementById("pdf-next-page");
+          const pageInput = document.getElementById("pdf-page-input");
+          const zoomOutBtn = document.getElementById("pdf-zoom-out");
+          const zoomInBtn = document.getElementById("pdf-zoom-in");
+          const zoomSelect = document.getElementById("pdf-zoom-select");
+          const fitWidthBtn = document.getElementById("pdf-fit-width");
+          const fitPageBtn = document.getElementById("pdf-fit-page");
+          const rotateBtn = document.getElementById("pdf-rotate-btn");
+          const viewModeBtn = document.getElementById("pdf-viewmode-btn");
+          const darkPaperBtn = document.getElementById("pdf-darkpaper-btn");
+          const printBtn = document.getElementById("pdf-print-btn");
+          const fullscreenBtn = document.getElementById("pdf-fullscreen-btn");
+          const pdfShell = document.getElementById("notes-pdf-shell");
+          const pdfSearchInput = document.getElementById("pdf-search-input");
+          const pdfSearchPrev = document.getElementById("pdf-search-prev");
+          const pdfSearchNext = document.getElementById("pdf-search-next");
+
+          if (newTextBtn) {
+            newTextBtn.addEventListener("click", createNewTextNote);
+          }
+
+          if (uploadBtn && fileInput) {
+            uploadBtn.addEventListener("click", function () {
+              fileInput.value = "";
+              fileInput.click();
+            });
+            fileInput.addEventListener("change", function () {
+              if (fileInput.files && fileInput.files[0]) {
+                handleUploadedNoteFile(fileInput.files[0]);
+              }
+            });
+          }
+
+          if (dropzone && fileInput) {
+            dropzone.addEventListener("click", function () {
+              fileInput.value = "";
+              fileInput.click();
+            });
+            dropzone.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInput.value = "";
+                fileInput.click();
+              }
+            });
+            dropzone.addEventListener("dragover", function (e) {
+              e.preventDefault();
+              dropzone.classList.add("dragover");
+            });
+            dropzone.addEventListener("dragleave", function () {
+              dropzone.classList.remove("dragover");
+            });
+            dropzone.addEventListener("drop", function (e) {
+              e.preventDefault();
+              dropzone.classList.remove("dragover");
+              const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+              if (file) handleUploadedNoteFile(file);
+            });
+          }
+
+          if (searchInput) {
+            searchInput.addEventListener("input", function () {
+              noteSearchQuery = searchInput.value;
+              renderNotesSidebarOnly();
+            });
+          }
+
+          if (toggleThumbsBtn) {
+            toggleThumbsBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.toggleThumbnails();
+            });
+          }
+          if (prevPageBtn) {
+            prevPageBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.prevPage();
+            });
+          }
+          if (nextPageBtn) {
+            nextPageBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.nextPage();
+            });
+          }
+          if (pageInput) {
+            pageInput.addEventListener("change", function () {
+              if (activePdfController) activePdfController.goToPage(Number(pageInput.value) || 1);
+            });
+          }
+          if (zoomOutBtn) {
+            zoomOutBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.zoomOut();
+            });
+          }
+          if (zoomInBtn) {
+            zoomInBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.zoomIn();
+            });
+          }
+          if (zoomSelect) {
+            zoomSelect.addEventListener("change", function () {
+              if (activePdfController) activePdfController.setZoom(Number(zoomSelect.value) || 1);
+            });
+          }
+          if (fitWidthBtn) {
+            fitWidthBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.setFitMode("width");
+            });
+          }
+          if (fitPageBtn) {
+            fitPageBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.setFitMode("page");
+            });
+          }
+          if (rotateBtn) {
+            rotateBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.rotateClockwise();
+            });
+          }
+          if (viewModeBtn) {
+            viewModeBtn.addEventListener("click", function () {
+              if (!activePdfController) return;
+              const cur = activePdfController.getState().viewMode;
+              activePdfController.setViewMode(cur === "continuous" ? "single" : "continuous");
+            });
+          }
+          if (darkPaperBtn) {
+            darkPaperBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.toggleDarkPaper();
+            });
+          }
+          if (printBtn) {
+            printBtn.addEventListener("click", function () {
+              if (activePdfController && activePdfResolvedUrl) {
+                activePdfController.printPdf(activePdfResolvedUrl);
+              }
+            });
+          }
+          if (fullscreenBtn && pdfShell) {
+            fullscreenBtn.addEventListener("click", function () {
+              if (activePdfController) activePdfController.toggleFullscreen(pdfShell);
+            });
+          }
+          let pdfSearchDebounce = null;
+          if (pdfSearchInput) {
+            pdfSearchInput.addEventListener("input", function () {
+              if (pdfSearchDebounce) clearTimeout(pdfSearchDebounce);
+              pdfSearchDebounce = setTimeout(function () {
+                if (activePdfController) activePdfController.search(pdfSearchInput.value);
+              }, 220);
+            });
+            pdfSearchInput.addEventListener("keydown", function (e) {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                if (activePdfController) {
+                  if (activePdfController.getState().searchQuery === pdfSearchInput.value.trim()) {
+                    activePdfController.nextSearchMatch();
+                  } else {
+                    activePdfController.search(pdfSearchInput.value);
+                  }
+                }
+              }
+            });
+          }
+          if (pdfSearchPrev) {
+            pdfSearchPrev.addEventListener("click", function () {
+              if (activePdfController) activePdfController.prevSearchMatch();
+            });
+          }
+          if (pdfSearchNext) {
+            pdfSearchNext.addEventListener("click", function () {
+              if (activePdfController) activePdfController.nextSearchMatch();
+            });
+          }
+
+          if (pdfDeleteBtn) {
+            pdfDeleteBtn.addEventListener("click", deleteActiveNote);
+          }
+
+          function syncActiveTextNoteEdits() {
+            const note = getNoteById(activeNoteId);
+            if (!note || note.kind !== "text") return;
+            note.title = textTitleEl.value;
+            note.subject = textSubjectEl.value.trim() || "General";
+            note.body = textBodyEl.value;
+            note.updated = todayKey();
+            persist();
+            renderNotesSidebarOnly();
+            const words = note.body.trim() ? note.body.trim().split(/\s+/).length : 0;
+            const metaEl = document.getElementById("notes-text-meta");
+            if (metaEl) metaEl.textContent = words + " words · " + note.updated;
+          }
+
+          if (textTitleEl) textTitleEl.addEventListener("input", syncActiveTextNoteEdits);
+          if (textSubjectEl) textSubjectEl.addEventListener("input", syncActiveTextNoteEdits);
+          if (textBodyEl) textBodyEl.addEventListener("input", syncActiveTextNoteEdits);
+
+          if (textCopyBtn) {
+            textCopyBtn.addEventListener("click", function () {
+              const note = getNoteById(activeNoteId);
+              if (!note) return;
+              const payload = (note.title ? note.title + "\n\n" : "") + (note.body || "");
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(payload).then(function () {
+                  setNotesFeedback("Note copied to clipboard.", false);
+                });
+              }
+            });
+          }
+
+          if (textDeleteBtn) {
+            textDeleteBtn.addEventListener("click", deleteActiveNote);
+          }
         }
 
         function bindCurationsEvents() {
@@ -12277,6 +14397,7 @@
           });
 
           bindCurationsEvents();
+          bindNotesEvents();
         }
 
         /* -------------------------------------------------------------------
@@ -12593,6 +14714,7 @@
             recentJournal: state.journal.slice(0, 5),
             scratchpadExcerpt: (state.scratchpad || "").slice(0, 1800),
             curations: summarizeCurationsClient(),
+            notes: summarizeNotesClient(),
           };
         }
 
@@ -12644,6 +14766,7 @@
           { id: "view:ledger", label: "Ledger & Journal", group: "Navigate", hint: "05", keywords: "expenses spending money budget one line journal" },
           { id: "view:gym", label: "Mind Gym", group: "Navigate", hint: "06", keywords: "games spatial matrix sequence arithmetic schulte brain" },
           { id: "view:curations", label: "Curations", group: "Navigate", hint: "07", keywords: "curations cinema movies theaters music playlists youtube spotify hotels travel stays" },
+          { id: "view:notes", label: "Study Notes & PDF Library", group: "Navigate", hint: "08", keywords: "notes pdf chemistry notebook economic chemistry upload study revision" },
           { id: "theme:noir", label: "Obsidian Noir Theme", group: "Appearance", hint: "Dark", keywords: "theme obsidian dark black gold" },
           { id: "theme:parchment", label: "Warm Parchment Theme", group: "Appearance", hint: "Light", keywords: "theme parchment light paper bronze" },
           { id: "theme:celebration", label: "Celebration Gala Theme", group: "Appearance", hint: "Edition", keywords: "theme celebration burgundy champagne foil offer" },
@@ -12651,7 +14774,7 @@
           { id: "action:sync", label: "Cloud Sync & Passcode", group: "Actions", hint: "Neon", keywords: "cloud sync neon postgres passcode lock unlock" },
           { id: "action:backup", label: "JSON Backup & Restore", group: "Actions", hint: "Export", keywords: "backup export import json download" },
           { id: "action:offer", label: "30-Day Complimentary Pass", group: "Actions", hint: "Event", keywords: "offer 30 day free pass celebration" },
-          { id: "action:logout", label: "Lock Workspace & Sign Out", group: "Security", hint: "2FA", keywords: "lock sign out logout security account verify" },
+          { id: "action:logout", label: "Lock Workspace & Sign Out", group: "Security", hint: "Google", keywords: "lock sign out logout security account verify" },
         ];
 
         let paletteFilteredItems = PALETTE_ITEMS.slice();
@@ -13627,5 +15750,6 @@
       })();
     </script>
     <script type="module" src="/src/googleAuthBridge.ts"></script>
+    <script type="module" src="/src/pdfViewerBridge.ts"></script>
   </body>
 </html>

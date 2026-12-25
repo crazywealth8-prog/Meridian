@@ -50,6 +50,9 @@ Only describe features explicitly listed below. Never invent integrations, mobil
     1) Cinema & Theaters: Film Watchlist & Watched archive with 1–5 ratings and notes, plus upcoming Theater Plans (movie, theater name, date/time, seat/notes).
     2) Music Lists: User-created music collections/playlists (such as Focus, Late Night, Drive) where every track requires a valid URL (YouTube, YouTube Music, Spotify, SoundCloud, etc.), automatically extracting YouTube thumbnails and Spotify oEmbed artwork/titles with a minimalist dark vinyl fallback and one-click Play/Open links.
     3) Hotel & Travel Plans: Hotel and destination stay cards with check-in/check-out dates, location, budget/price, booking notes, and interactive preparation checklists.
+- 08 Notes (Study Notes & PDF Library, view ID: "notes"):
+  — Dedicated personal study notebook and PDF reader archive with subject filtering, instant search, embedded PDF viewer, high-yield key revision outlines, auto-saving personal margin annotations, and drag-and-drop PDF / Markdown / text uploads stored locally in IndexedDB.
+  — Pre-loaded with the Economic Chemistry (অর্থনৈতিক রসায়ন) HSC 2nd Paper Chapter 5 Quick Revision Notebook PDF.
 
 3. 30-DAY 100% FREE USAGE EVENT
 - Accessible via the header "30-Day Offer" button or Home banner.
