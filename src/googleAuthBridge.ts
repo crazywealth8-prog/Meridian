@@ -12,31 +12,24 @@ import {
 import firebaseConfig from '../firebase-applet-config.json';
 import {
   buildFullTabRedirectUrl,
-  hasGmailRedirectParam,
-  stripGmailRedirectParam,
+  hasGoogleRedirectParam,
+  stripGoogleRedirectParam,
   classifyGoogleAuthError,
   type GoogleAuthErrorGuidance,
 } from './gmailAuthHelpers.ts';
 
-export const GMAIL_SCOPES = ['https://www.googleapis.com/auth/gmail.send'] as const;
-
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+// Standard Google Sign-In only (no extra Workspace scopes)
 const provider = new GoogleAuthProvider();
-for (const scope of GMAIL_SCOPES) {
-  provider.addScope(scope);
-}
 provider.setCustomParameters({ prompt: 'select_account' });
 
-// Strictly in-memory token storage (never localStorage or sessionStorage)
-let isSigningIn = false;
 let isRedirecting = false;
-let cachedAccessToken: string | null = null;
 let currentGoogleUser: User | null = null;
 let authChecked = false;
 let redirectChecked = false;
-let lastAuthNotice: string | null = null;
+let lastError: string | null = null;
 
 export function isEmbeddedInIframe(): boolean {
   try {
@@ -50,30 +43,45 @@ export function getFullTabRedirectUrl(): string {
   return buildFullTabRedirectUrl(window.location.href);
 }
 
-export interface GmailBridgeState {
+export interface GoogleUserProfile {
+  uid: string;
+  email: string;
+  name: string;
+  photoURL: string;
+}
+
+export interface GoogleAuthState {
   isCheckingAuth: boolean;
   isRedirecting: boolean;
   inIframe: boolean;
   fullTabUrl: string;
-  connected: boolean;
-  email: string;
-  displayName: string;
-  notice: string | null;
+  authenticated: boolean;
+  user: GoogleUserProfile | null;
+  error: string | null;
 }
 
-type StateListener = (state: GmailBridgeState) => void;
+type StateListener = (state: GoogleAuthState) => void;
 const listeners = new Set<StateListener>();
 
-function getState(): GmailBridgeState {
+function mapUser(user: User | null): GoogleUserProfile | null {
+  if (!user) return null;
+  return {
+    uid: user.uid,
+    email: user.email || '',
+    name: user.displayName || user.email || 'Google Member',
+    photoURL: user.photoURL || '',
+  };
+}
+
+function getState(): GoogleAuthState {
   return {
     isCheckingAuth: !(authChecked && redirectChecked),
     isRedirecting,
     inIframe: isEmbeddedInIframe(),
     fullTabUrl: getFullTabRedirectUrl(),
-    connected: Boolean(cachedAccessToken && currentGoogleUser),
-    email: currentGoogleUser?.email || '',
-    displayName: currentGoogleUser?.displayName || '',
-    notice: lastAuthNotice,
+    authenticated: Boolean(currentGoogleUser),
+    user: mapUser(currentGoogleUser),
+    error: lastError,
   };
 }
 
@@ -90,17 +98,10 @@ function notifyListeners(): void {
 
 onAuthStateChanged(auth, (user: User | null) => {
   authChecked = true;
+  currentGoogleUser = user;
   if (user) {
-    if (cachedAccessToken) {
-      currentGoogleUser = user;
-    } else if (!isSigningIn && redirectChecked) {
-      // Token is strictly in memory; after reload user must reconnect
-      cachedAccessToken = null;
-      currentGoogleUser = null;
-    }
-  } else {
-    cachedAccessToken = null;
-    currentGoogleUser = null;
+    lastError = null;
+    isRedirecting = false;
   }
   notifyListeners();
 });
@@ -108,26 +109,22 @@ onAuthStateChanged(auth, (user: User | null) => {
 async function initializeRedirectAuth(): Promise<void> {
   try {
     const redirectResult = await getRedirectResult(auth, browserPopupRedirectResolver);
-    if (redirectResult) {
-      const credential = GoogleAuthProvider.credentialFromResult(redirectResult);
-      if (credential?.accessToken) {
-        cachedAccessToken = credential.accessToken;
-        currentGoogleUser = redirectResult.user;
-        lastAuthNotice = `Gmail connected (${redirectResult.user.email || 'Google account'}). Your 6-digit verification code will be sent to your inbox.`;
-      }
+    if (redirectResult?.user) {
+      currentGoogleUser = redirectResult.user;
+      lastError = null;
     }
   } catch (err) {
     const guidance = classifyGoogleAuthError(err, isEmbeddedInIframe());
-    lastAuthNotice = guidance.message;
+    lastError = guidance.message;
   } finally {
     redirectChecked = true;
     notifyListeners();
   }
 
-  // If opened in a fresh top-level tab via the no-popup link (?gmail_redirect=1),
-  // strip the query param to prevent loops and immediately trigger redirect sign-in.
-  if (!cachedAccessToken && !isEmbeddedInIframe() && hasGmailRedirectParam(window.location.href)) {
-    const cleanUrl = stripGmailRedirectParam(window.location.href);
+  // If opened in a top-level tab via the no-popup link (?google_redirect=1),
+  // clean the URL first so returning from Google never loops, then redirect immediately.
+  if (!currentGoogleUser && !isEmbeddedInIframe() && hasGoogleRedirectParam(window.location.href)) {
+    const cleanUrl = stripGoogleRedirectParam(window.location.href);
     try {
       window.history.replaceState({}, '', cleanUrl);
     } catch {
@@ -140,7 +137,7 @@ async function initializeRedirectAuth(): Promise<void> {
     } catch (err) {
       isRedirecting = false;
       const guidance = classifyGoogleAuthError(err, false);
-      lastAuthNotice = guidance.message;
+      lastError = guidance.message;
       notifyListeners();
     }
   }
@@ -148,39 +145,33 @@ async function initializeRedirectAuth(): Promise<void> {
 
 void initializeRedirectAuth();
 
-export async function connectGmailViaRedirect(): Promise<void> {
-  isSigningIn = true;
+export async function signInWithGoogleRedirect(): Promise<void> {
   isRedirecting = true;
-  lastAuthNotice = null;
+  lastError = null;
   notifyListeners();
   try {
     await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
   } catch (err) {
     isRedirecting = false;
-    isSigningIn = false;
+    const guidance = classifyGoogleAuthError(err, isEmbeddedInIframe());
+    lastError = guidance.message;
     notifyListeners();
     throw err;
   }
 }
 
-export function connectGmail(): Promise<GmailBridgeState> {
+export function signInWithGoogle(): Promise<GoogleAuthState> {
   // CRITICAL: Invoke signInWithPopup synchronously inside the click gesture
   // (no preceding await) so Chrome allows the popup window.
-  isSigningIn = true;
-  lastAuthNotice = null;
-
+  lastError = null;
   const popupPromise = signInWithPopup(auth, provider, browserPopupRedirectResolver);
 
   return popupPromise
     .then((result) => {
-      const credential = GoogleAuthProvider.credentialFromResult(result);
-      if (!credential?.accessToken) {
-        throw new Error('Could not obtain Gmail send permission from Google sign-in.');
-      }
-      cachedAccessToken = credential.accessToken;
       currentGoogleUser = result.user;
       authChecked = true;
       redirectChecked = true;
+      isRedirecting = false;
       notifyListeners();
       return getState();
     })
@@ -188,7 +179,6 @@ export function connectGmail(): Promise<GmailBridgeState> {
       const inIframe = isEmbeddedInIframe();
       const guidance = classifyGoogleAuthError(err, inIframe);
 
-      // When top-level and Chrome blocked the popup, automatically fall back to popup-free redirect
       if (guidance.shouldAutoRedirect && !inIframe) {
         isRedirecting = true;
         notifyListeners();
@@ -203,34 +193,22 @@ export function connectGmail(): Promise<GmailBridgeState> {
       enriched.code = guidance.code;
       enriched.guidance = guidance;
       throw enriched;
-    })
-    .finally(() => {
-      isSigningIn = false;
     });
 }
 
-export function getGmailAccessToken(): string | null {
-  return cachedAccessToken;
-}
-
-export function invalidateGmailToken(): void {
-  cachedAccessToken = null;
-  notifyListeners();
-}
-
-export async function disconnectGmail(): Promise<void> {
-  cachedAccessToken = null;
+export async function signOutGoogle(): Promise<void> {
   currentGoogleUser = null;
-  lastAuthNotice = null;
+  lastError = null;
+  isRedirecting = false;
   try {
     await auth.signOut();
   } catch {
-    // ignore signOut errors when already signed out
+    // ignore signOut errors
   }
   notifyListeners();
 }
 
-export function subscribeGmailState(listener: StateListener): () => void {
+export function subscribeGoogleAuth(listener: StateListener): () => void {
   listeners.add(listener);
   listener(getState());
   return () => {
@@ -238,38 +216,32 @@ export function subscribeGmailState(listener: StateListener): () => void {
   };
 }
 
-export interface MeridianGmailAuthBridge {
-  scopes: readonly string[];
+export interface MeridianGoogleAuthBridge {
   isEmbeddedInIframe: () => boolean;
   getFullTabRedirectUrl: () => string;
   classifyError: (err: unknown) => GoogleAuthErrorGuidance;
-  getState: () => GmailBridgeState;
-  connectGmail: () => Promise<GmailBridgeState>;
-  connectGmailViaRedirect: () => Promise<void>;
-  disconnectGmail: () => Promise<void>;
-  getAccessToken: () => string | null;
-  invalidateToken: () => void;
+  getState: () => GoogleAuthState;
+  signIn: () => Promise<GoogleAuthState>;
+  signInRedirect: () => Promise<void>;
+  signOut: () => Promise<void>;
   subscribe: (listener: StateListener) => () => void;
 }
 
 declare global {
   interface Window {
-    __MERIDIAN_GMAIL_AUTH__?: MeridianGmailAuthBridge;
+    __MERIDIAN_GOOGLE_AUTH__?: MeridianGoogleAuthBridge;
   }
 }
 
-window.__MERIDIAN_GMAIL_AUTH__ = {
-  scopes: GMAIL_SCOPES,
+window.__MERIDIAN_GOOGLE_AUTH__ = {
   isEmbeddedInIframe,
   getFullTabRedirectUrl,
   classifyError: (err: unknown) => classifyGoogleAuthError(err, isEmbeddedInIframe()),
   getState,
-  connectGmail,
-  connectGmailViaRedirect,
-  disconnectGmail,
-  getAccessToken: getGmailAccessToken,
-  invalidateToken: invalidateGmailToken,
-  subscribe: subscribeGmailState,
+  signIn: signInWithGoogle,
+  signInRedirect: signInWithGoogleRedirect,
+  signOut: signOutGoogle,
+  subscribe: subscribeGoogleAuth,
 };
 
-window.dispatchEvent(new CustomEvent('meridian:gmail-bridge-ready'));
+window.dispatchEvent(new CustomEvent('meridian:google-auth-ready'));

@@ -9,28 +9,28 @@ export function buildFullTabRedirectUrl(currentHref: string): string {
   try {
     const parsed = new URL(currentHref);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      return '/?gmail_redirect=1';
+      return '/?google_redirect=1';
     }
-    parsed.searchParams.set('gmail_redirect', '1');
+    parsed.searchParams.set('google_redirect', '1');
     return parsed.toString();
   } catch {
-    return '/?gmail_redirect=1';
+    return '/?google_redirect=1';
   }
 }
 
-export function hasGmailRedirectParam(currentHref: string): boolean {
+export function hasGoogleRedirectParam(currentHref: string): boolean {
   try {
     const parsed = new URL(currentHref);
-    return parsed.searchParams.get('gmail_redirect') === '1';
+    return parsed.searchParams.get('google_redirect') === '1';
   } catch {
     return false;
   }
 }
 
-export function stripGmailRedirectParam(currentHref: string): string {
+export function stripGoogleRedirectParam(currentHref: string): string {
   try {
     const parsed = new URL(currentHref);
-    parsed.searchParams.delete('gmail_redirect');
+    parsed.searchParams.delete('google_redirect');
     return `${parsed.pathname}${parsed.search}${parsed.hash}`;
   } catch {
     return '/';
@@ -62,7 +62,7 @@ export function classifyGoogleAuthError(
     return {
       code: rawCode,
       message:
-        'Chrome blocked the pop-up inside this preview frame. Click "Continue in Full Tab (No Pop-ups)" below to connect Gmail immediately.',
+        'Chrome blocked the pop-up inside this preview frame. Click "Continue in Full Tab (No Pop-ups)" below to sign in with Google.',
       shouldAutoRedirect: false,
       highlightNoPopupOption: true,
     };
@@ -91,7 +91,7 @@ export function classifyGoogleAuthError(
     return {
       code: rawCode,
       message:
-        'This domain is not yet authorized for Google sign-in. Open the app from its AI Studio preview URL or check Firebase Authorized Domains.',
+        'This domain is not yet authorized for Google sign-in. Add this hostname under Firebase Console → Authentication → Settings → Authorized domains.',
       shouldAutoRedirect: false,
       highlightNoPopupOption: false,
     };
@@ -109,7 +109,7 @@ export function classifyGoogleAuthError(
   return {
     code: rawCode || 'auth/unknown',
     message: inIframe
-      ? 'Google pop-up could not complete in this frame. Use "Continue in Full Tab (No Pop-ups)" below to connect Gmail.'
+      ? 'Google pop-up could not complete in this frame. Use "Continue in Full Tab (No Pop-ups)" below to sign in.'
       : 'Could not complete Google pop-up sign-in. Use "Continue without pop-up" below instead.',
     shouldAutoRedirect: false,
     highlightNoPopupOption: true,
