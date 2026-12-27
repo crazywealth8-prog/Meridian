@@ -69,6 +69,9 @@ async function mountReader(
   let pdfDoc: pdfjsLib.PDFDocumentProxy | null = null;
   let pageTextCache: Map<number, string> = new Map();
   let pageObserver: IntersectionObserver | null = null;
+  let lazyRenderObserver: IntersectionObserver | null = null;
+  let renderedPages = new Set<number>();
+  let renderingPages = new Set<number>();
 
   const state: PdfReaderState = {
     pageCount: 0,
@@ -203,50 +206,29 @@ async function mountReader(
     updateActiveThumbHighlight();
   }
 
-  async function renderPages() {
-    if (!pdfDoc || destroyed) return;
-    const mySeq = ++renderSeq;
+  async function renderSinglePage(pageNum: number, mySeq: number) {
+    if (!pdfDoc || destroyed || mySeq !== renderSeq) return;
+    if (renderedPages.has(pageNum) || renderingPages.has(pageNum)) return;
+    const sheet = pagesContainer.querySelector(
+      `.notes-pdf-sheet[data-page="${pageNum}"]`
+    ) as HTMLElement | null;
+    if (!sheet) return;
+    const pageStage = sheet.querySelector('.pdf-page-stage') as HTMLElement | null;
+    if (!pageStage) return;
 
-    if (pageObserver) {
-      pageObserver.disconnect();
-      pageObserver = null;
-    }
-
-    pagesContainer.innerHTML = '';
-    pagesContainer.classList.toggle('pdf-dark-paper', state.darkPaper);
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.25);
-    const pagesToRender: number[] =
-      state.viewMode === 'single'
-        ? [Math.max(1, Math.min(state.pageCount, state.currentPage))]
-        : Array.from({ length: state.pageCount }, (_, i) => i + 1);
-
-    for (const pageNum of pagesToRender) {
+    renderingPages.add(pageNum);
+    try {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      const page = await pdfDoc.getPage(pageNum);
       if (destroyed || mySeq !== renderSeq) return;
 
-      const page = await pdfDoc.getPage(pageNum);
       const baseVp = page.getViewport({ scale: 1, rotation: state.rotation });
       const scale = computeScaleForPage(baseVp);
       const vp = page.getViewport({ scale, rotation: state.rotation });
 
-      const sheet = document.createElement('div');
-      sheet.className = 'notes-pdf-sheet';
-      sheet.dataset.page = String(pageNum);
-
-      const sheetHeader = document.createElement('div');
-      sheetHeader.className = 'notes-pdf-sheet-label';
-      const isMatch = state.searchMatches.includes(pageNum);
-      sheetHeader.textContent =
-        `PAGE ${pageNum} / ${state.pageCount}` +
-        (isMatch ? ' · MATCH' : '');
-      if (isMatch) {
-        sheetHeader.classList.add('is-match');
-      }
-
-      const pageStage = document.createElement('div');
-      pageStage.className = 'pdf-page-stage';
       pageStage.style.width = `${Math.floor(vp.width)}px`;
       pageStage.style.height = `${Math.floor(vp.height)}px`;
+      pageStage.innerHTML = '';
 
       const canvas = document.createElement('canvas');
       canvas.className = 'notes-pdf-canvas';
@@ -264,6 +246,7 @@ async function mountReader(
       if (destroyed || mySeq !== renderSeq) return;
 
       pageStage.appendChild(canvas);
+      renderedPages.add(pageNum);
 
       // Interactive selectable text overlay so users can highlight & copy PDF text
       try {
@@ -281,14 +264,90 @@ async function mountReader(
           viewport: vp,
         });
         await textLayer.render();
-        pageStage.appendChild(textLayerDiv);
+        if (!destroyed && mySeq === renderSeq) {
+          pageStage.appendChild(textLayerDiv);
+        }
       } catch {
         // Canvas still renders cleanly even if text layer fails on a scanned page
       }
+    } finally {
+      renderingPages.delete(pageNum);
+    }
+  }
+
+  async function renderPages() {
+    if (!pdfDoc || destroyed) return;
+    const mySeq = ++renderSeq;
+
+    if (pageObserver) {
+      pageObserver.disconnect();
+      pageObserver = null;
+    }
+    if (lazyRenderObserver) {
+      lazyRenderObserver.disconnect();
+      lazyRenderObserver = null;
+    }
+    renderedPages = new Set<number>();
+    renderingPages = new Set<number>();
+
+    pagesContainer.innerHTML = '';
+    pagesContainer.classList.toggle('pdf-dark-paper', state.darkPaper);
+
+    const pagesToRender: number[] =
+      state.viewMode === 'single'
+        ? [Math.max(1, Math.min(state.pageCount, state.currentPage))]
+        : Array.from({ length: state.pageCount }, (_, i) => i + 1);
+
+    // Measure page 1 once so placeholder sheets reserve accurate dimensions immediately
+    const samplePage = await pdfDoc.getPage(pagesToRender[0] || 1);
+    if (destroyed || mySeq !== renderSeq) return;
+    const sampleBaseVp = samplePage.getViewport({ scale: 1, rotation: state.rotation });
+    const sampleScale = computeScaleForPage(sampleBaseVp);
+    const sampleVp = samplePage.getViewport({ scale: sampleScale, rotation: state.rotation });
+    const estW = Math.floor(sampleVp.width);
+    const estH = Math.floor(sampleVp.height);
+
+    for (const pageNum of pagesToRender) {
+      const sheet = document.createElement('div');
+      sheet.className = 'notes-pdf-sheet';
+      sheet.dataset.page = String(pageNum);
+
+      const sheetHeader = document.createElement('div');
+      sheetHeader.className = 'notes-pdf-sheet-label';
+      const isMatch = state.searchMatches.includes(pageNum);
+      sheetHeader.textContent =
+        `PAGE ${pageNum} / ${state.pageCount}` +
+        (isMatch ? ' · MATCH' : '');
+      if (isMatch) {
+        sheetHeader.classList.add('is-match');
+      }
+
+      const pageStage = document.createElement('div');
+      pageStage.className = 'pdf-page-stage';
+      pageStage.style.width = `${estW}px`;
+      pageStage.style.height = `${estH}px`;
 
       sheet.appendChild(sheetHeader);
       sheet.appendChild(pageStage);
       pagesContainer.appendChild(sheet);
+    }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      lazyRenderObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const p = Number((entry.target as HTMLElement).dataset.page || 0);
+            if (p >= 1) {
+              void renderSinglePage(p, mySeq);
+            }
+          }
+        },
+        { root: pagesContainer, rootMargin: '600px 0px', threshold: 0.01 }
+      );
+      pagesContainer.querySelectorAll('.notes-pdf-sheet').forEach((el) => {
+        lazyRenderObserver?.observe(el);
+      });
     }
 
     if (state.viewMode === 'continuous' && typeof IntersectionObserver !== 'undefined') {
@@ -316,6 +375,18 @@ async function mountReader(
       });
     }
 
+    // Prioritize current page immediately, then pre-render neighbors
+    const activePage = Math.max(1, Math.min(state.pageCount, state.currentPage));
+    await renderSinglePage(activePage, mySeq);
+    if (state.viewMode === 'continuous') {
+      if (activePage + 1 <= state.pageCount) {
+        void renderSinglePage(activePage + 1, mySeq);
+      }
+      if (activePage - 1 >= 1) {
+        void renderSinglePage(activePage - 1, mySeq);
+      }
+    }
+
     updateActiveThumbHighlight();
     emitState();
   }
@@ -330,6 +401,11 @@ async function mountReader(
     if (state.viewMode === 'single') {
       void renderPages();
       return;
+    }
+
+    void renderSinglePage(target, renderSeq);
+    if (target + 1 <= state.pageCount) {
+      void renderSinglePage(target + 1, renderSeq);
     }
 
     const sheetEl = pagesContainer.querySelector(
@@ -507,6 +583,10 @@ async function mountReader(
       pageObserver.disconnect();
       pageObserver = null;
     }
+    if (lazyRenderObserver) {
+      lazyRenderObserver.disconnect();
+      lazyRenderObserver = null;
+    }
     try {
       void loadingTask.destroy();
     } catch {
@@ -514,8 +594,8 @@ async function mountReader(
     }
   }
 
-  // Kick off initial render of pages + thumbnails
-  await renderPages();
+  // Kick off progressive render of pages + thumbnails without blocking toolbar controls
+  void renderPages();
   void renderThumbnails();
 
   return {

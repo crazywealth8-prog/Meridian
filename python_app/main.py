@@ -256,39 +256,55 @@ class MeridianPythonApp(App):
 
     def _build_notes_tab(self) -> TabbedPanelItem:
         tab = TabbedPanelItem(text="NOTES")
-        layout = BoxLayout(orientation="vertical", padding=dp(8), spacing=dp(12))
+        scroll = ScrollView()
+        layout = BoxLayout(orientation="vertical", padding=dp(8), spacing=dp(12), size_hint_y=None)
+        layout.bind(minimum_height=layout.setter("height"))
 
-        card = CardBox(orientation="vertical", padding=dp(14), spacing=dp(10), size_hint_y=None, height=dp(170))
-        heading = Label(
-            text="ECONOMIC CHEMISTRY QUICK NOTEBOOK (PDF)",
-            color=TEXT_HEADING,
-            bold=True,
-            font_size=dp(14),
-            halign="left",
-            valign="middle",
-        )
-        heading.bind(size=lambda inst, val: setattr(inst, "text_size", val))
-        desc = Label(
-            text="Open your uploaded 3-page HSC Chemistry 2nd Paper Chapter 5 notebook directly from Meridian.",
-            color=TEXT_PRIMARY,
-            font_size=dp(12),
-            halign="left",
-            valign="top",
-        )
-        desc.bind(size=lambda inst, val: setattr(inst, "text_size", val))
-        open_pdf_btn = styled_button("Open Chemistry PDF", primary=True, height=42)
-        open_pdf_btn.bind(
-            on_release=lambda *_: webbrowser.open(
-                f"{self.settings.website_url}/assets/aistudio/economic_chemistry_quick_notebook_3f731f66.pdf"
+        note_items = [
+            (
+                "BIOLOGY TEST SUGGESTION — HSC 27 (PDF)",
+                "Open your uploaded 30-page Biology 1st & 2nd Paper CQ + MCQ compressed test suggestion directly from Meridian.",
+                "Open Biology HSC 27 PDF",
+                "/assets/aistudio/________________________HSC_27_________________becd2f62.pdf",
+            ),
+            (
+                "ECONOMIC CHEMISTRY QUICK NOTEBOOK (PDF)",
+                "Open your uploaded 3-page HSC Chemistry 2nd Paper Chapter 5 notebook directly from Meridian.",
+                "Open Chemistry PDF",
+                "/assets/aistudio/economic_chemistry_quick_notebook_3f731f66.pdf",
+            ),
+        ]
+
+        for title, description, cta_label, pdf_path in note_items:
+            card = CardBox(orientation="vertical", padding=dp(14), spacing=dp(10), size_hint_y=None, height=dp(174))
+            heading = Label(
+                text=title,
+                color=TEXT_HEADING,
+                bold=True,
+                font_size=dp(14),
+                halign="left",
+                valign="middle",
             )
-        )
-        card.add_widget(heading)
-        card.add_widget(desc)
-        card.add_widget(open_pdf_btn)
-        layout.add_widget(card)
-        layout.add_widget(Label())
+            heading.bind(size=lambda inst, val: setattr(inst, "text_size", val))
+            desc = Label(
+                text=description,
+                color=TEXT_PRIMARY,
+                font_size=dp(12),
+                halign="left",
+                valign="top",
+            )
+            desc.bind(size=lambda inst, val: setattr(inst, "text_size", val))
+            open_pdf_btn = styled_button(cta_label, primary=True, height=42)
+            open_pdf_btn.bind(
+                on_release=lambda _btn, p=pdf_path: webbrowser.open(f"{self.settings.website_url}{p}")
+            )
+            card.add_widget(heading)
+            card.add_widget(desc)
+            card.add_widget(open_pdf_btn)
+            layout.add_widget(card)
 
-        tab.add_widget(layout)
+        scroll.add_widget(layout)
+        tab.add_widget(scroll)
         return tab
 
     def _build_settings_tab(self) -> TabbedPanelItem:

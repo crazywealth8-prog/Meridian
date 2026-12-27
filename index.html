@@ -9805,7 +9805,29 @@
                 },
               ],
             },
+            dismissedSeedNoteIds: [],
             notes: [
+              {
+                id: "note_bio_hsc27_suggestion_pdf",
+                title: "জীববিজ্ঞান (Biology) — Compressed Test Suggestion (HSC 27)",
+                subject: "Biology",
+                kind: "pdf",
+                subtitle: "HSC 27 · ১ম ও ২য় পত্র | CQ + MCQ · 30 Pages · ASG Compressed Note",
+                updated: today,
+                pdfUrl: "/assets/aistudio/________________________HSC_27_________________becd2f62.pdf",
+                fileName: "biology_hsc27_compressed_test_suggestion.pdf",
+                fileSizeBytes: 2480534,
+                pageCount: 30,
+                body:
+                  "এক নজরে ম্যাপ — জীববিজ্ঞান টেস্ট সাজেশন HSC 27 (১ম ও ২য় পত্র | CQ + MCQ):\n" +
+                  "• ১ম পত্র ★★★ (আগে শেষ করো): অধ্যায় ১ (কোষ ও এর গঠন), ২ (কোষ বিভাজন), ৪ (অণুজীব), ৭ (নগ্নবীজী ও আবৃতবীজী উদ্ভিদ), ৮ (টিস্যু ও টিস্যুতন্ত্র), ৯ (উদ্ভিদ শারীরতত্ত্ব), ১১ (জীবপ্রযুক্তি)।\n" +
+                  "• ১ম পত্র ★★: অধ্যায় ৩ (কোষ রসায়ন), ৫ (শৈবাল ও ছত্রাক), ৬ (ব্রায়োফাইটা ও টেরিডোফাইটা), ১০ (উদ্ভিদ প্রজনন) | MCQ ফোকাস: অধ্যায় ১২ (জীবের পরিবেশ, বিস্তার ও সংরক্ষণ)।\n" +
+                  "• ২য় পত্র ★★★ (আগে শেষ করো): অধ্যায় ১ (প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস), ৩ (পরিপাক ও শোষণ), ৪ (রক্ত ও সংবহন), ৫ (শ্বসন ও শ্বাসক্রিয়া), ৬ (বর্জ্য ও নিষ্কাশন), ১১ (জিনতত্ত্ব ও বিবর্তন)।\n" +
+                  "• ২য় পত্র ★★: অধ্যায় ২ (প্রাণীর পরিচিতি), ৭ (চলন ও অঙ্গচালনা), ৮ (সমন্বয় ও নিয়ন্ত্রণ), ১০ (মানবদেহের প্রতিরক্ষা) | MCQ ফোকাস: অধ্যায় ৯ (মানব জীবনের ধারাবাহিকতা), ১২ (প্রাণীর আচরণ)।\n\n" +
+                  "৭ দিনে শেষ করার প্ল্যান ও প্রতিদিনের নিয়ম (পৃ. ২৮):\n" +
+                  "— প্রতিদিন ১টা পূর্ণ CQ হাতে লিখবে (চিত্রসহ), ২৫টা MCQ সময় ধরে দেবে, এবং অন্তত ২টা চিত্র খাতায় এঁকে প্র্যাকটিস করবে।",
+                annotations: "",
+              },
               {
                 id: "note_chem_economic_pdf",
                 title: "অর্থনৈতিক রসায়ন (Economic Chemistry) — Quick Revision Notebook",
@@ -9938,10 +9960,26 @@
                 ? rawCurations.hotelPlans
                 : def.curations.hotelPlans,
           };
-          merged.notes =
-            parsed && Array.isArray(parsed.notes)
-              ? parsed.notes
-              : def.notes;
+          merged.dismissedSeedNoteIds =
+            parsed && Array.isArray(parsed.dismissedSeedNoteIds)
+              ? parsed.dismissedSeedNoteIds.filter(function (id) {
+                  return typeof id === "string";
+                })
+              : [];
+          if (parsed && Array.isArray(parsed.notes)) {
+            const existingIds = new Set(
+              parsed.notes.map(function (n) {
+                return n && n.id;
+              })
+            );
+            const dismissedIds = new Set(merged.dismissedSeedNoteIds);
+            const missingSeedNotes = def.notes.filter(function (seed) {
+              return !existingIds.has(seed.id) && !dismissedIds.has(seed.id);
+            });
+            merged.notes = missingSeedNotes.concat(parsed.notes);
+          } else {
+            merged.notes = def.notes;
+          }
           return merged;
         }
 
@@ -13368,6 +13406,14 @@
           });
           if (idx === -1) return;
           getNotesArray().splice(idx, 1);
+          if (note.pdfUrl && !note.storedInIndexedDb) {
+            if (!Array.isArray(state.dismissedSeedNoteIds)) {
+              state.dismissedSeedNoteIds = [];
+            }
+            if (state.dismissedSeedNoteIds.indexOf(note.id) === -1) {
+              state.dismissedSeedNoteIds.push(note.id);
+            }
+          }
           if (note.storedInIndexedDb) {
             deleteNotePdfBlob(note.id);
           }
@@ -16049,7 +16095,7 @@
           { id: "view:ledger", label: "Ledger & Journal", group: "Navigate", hint: "05", keywords: "expenses spending money budget one line journal" },
           { id: "view:gym", label: "Mind Gym", group: "Navigate", hint: "06", keywords: "games spatial matrix sequence arithmetic schulte brain" },
           { id: "view:curations", label: "Curations", group: "Navigate", hint: "07", keywords: "curations cinema movies theaters music playlists youtube spotify hotels travel stays" },
-          { id: "view:notes", label: "Study Notes & PDF Library", group: "Navigate", hint: "08", keywords: "notes pdf chemistry notebook economic chemistry upload study revision" },
+          { id: "view:notes", label: "Study Notes & PDF Library", group: "Navigate", hint: "08", keywords: "notes pdf biology hsc 27 test suggestion chemistry notebook economic chemistry upload study revision" },
           { id: "view:rps", label: "Rock, Paper, Scissors", group: "Navigate", hint: "09", keywords: "rock paper scissors rps python game arcade" },
           { id: "view:app", label: "App & Update Settings", group: "Navigate", hint: "10", keywords: "android apk python kivy releases update settings version sync" },
           { id: "theme:noir", label: "Obsidian Noir Theme", group: "Appearance", hint: "Dark", keywords: "theme obsidian dark black gold" },

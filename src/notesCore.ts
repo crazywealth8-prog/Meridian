@@ -25,7 +25,25 @@ export const CHEMISTRY_PDF_URL =
 
 export const CHEMISTRY_NOTE_ID = 'note_chem_economic_pdf';
 
+export const BIOLOGY_PDF_URL =
+  '/assets/aistudio/________________________HSC_27_________________becd2f62.pdf';
+
+export const BIOLOGY_NOTE_ID = 'note_bio_hsc27_suggestion_pdf';
+
 export const MAX_PDF_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB
+
+export function mergeSeededNotes(
+  existingNotes: readonly StudyNote[],
+  defaultNotes: readonly StudyNote[],
+  dismissedSeedIds: readonly string[] = []
+): StudyNote[] {
+  const existingIds = new Set(existingNotes.map((n) => n.id));
+  const dismissed = new Set(dismissedSeedIds);
+  const missingSeeds = defaultNotes.filter(
+    (seed) => !existingIds.has(seed.id) && !dismissed.has(seed.id)
+  );
+  return [...missingSeeds, ...existingNotes];
+}
 
 export function formatFileSize(bytes?: number): string {
   if (!Number.isFinite(bytes) || !bytes || bytes <= 0) return '';
