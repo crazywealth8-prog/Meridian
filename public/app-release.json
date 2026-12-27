@@ -1,0 +1,17 @@
+{
+  "appVersion": "1.0.0",
+  "minSupportedVersion": "1.0.0",
+  "webVersion": "2026.12.27.1",
+  "channel": "stable",
+  "forceUpdate": false,
+  "autoCheckUpdates": true,
+  "syncWebContentOnLaunch": true,
+  "releaseNotes": "Initial full-Python Kivy Android app for Meridian with live website briefing sync, Rock Paper Scissors, study notes access, and automatic update settings.",
+  "githubRepo": "",
+  "releaseTag": "v1.0.0",
+  "apkFilename": "meridian-v1.0.0.apk",
+  "releaseUrl": "",
+  "apkDownloadUrl": "",
+  "apkSha256": "",
+  "updatedAt": "2026-12-27T17:03:51.217Z"
+}

@@ -6477,6 +6477,240 @@
         }
       }
 
+      /* App & Update Settings Module (Full-Python APK + Website Sync) */
+      .app-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .app-kpi-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px 18px;
+        background-color: #111410;
+        border: 1px solid #232b20;
+        border-radius: 10px;
+      }
+
+      .app-kpi-value {
+        font-family: 'Silkscreen', 'Chakra Petch', 'JetBrains Mono', monospace !important;
+        font-size: clamp(13px, 1.8vw, 20px);
+        font-weight: 700;
+        line-height: 1.2;
+        color: #f0f5ee;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .app-kpi-value--lime {
+        color: #84cc16;
+      }
+
+      .app-release-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .app-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+        background-color: #111410;
+        border: 1px solid #232b20;
+        border-radius: 10px;
+      }
+
+      .app-card--primary {
+        background:
+          radial-gradient(circle at 18% 0%, rgba(132, 204, 22, 0.08), transparent 58%),
+          #111410;
+        border-color: #3d5a2e;
+      }
+
+      .app-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .app-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .app-field--full {
+        grid-column: 1 / -1;
+      }
+
+      .app-field label {
+        font-family: 'Chakra Petch', 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #9ba897;
+      }
+
+      .app-input-row {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .app-input-row .input {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .app-toggle-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .app-toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        background-color: #0d100c;
+        border: 1px solid #232b20;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .app-toggle-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .app-toggle-title {
+        font-family: 'Chakra Petch', 'JetBrains Mono', monospace;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #f0f5ee;
+      }
+
+      .app-toggle-sub {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: #7a8677;
+      }
+
+      .app-toggle-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #84cc16;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .app-actions-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .app-status-bar {
+        padding: 11px 14px;
+        background-color: #0d100c;
+        border: 1px solid #232b20;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #b7c4b3;
+      }
+
+      .app-status-bar[data-tone="error"] {
+        border-color: #7f3d32;
+        color: #f3b5a7;
+      }
+
+      .app-url-box {
+        padding: 12px 14px;
+        background-color: #0d100c;
+        border: 1px solid #232b20;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: #b7c4b3;
+        overflow-wrap: anywhere;
+      }
+
+      .app-steps-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #b7c4b3;
+      }
+
+      .btn.is-disabled,
+      .btn-ghost.is-disabled {
+        opacity: 0.55;
+      }
+
+      [data-theme="parchment"] .app-kpi-card,
+      [data-theme="parchment"] .app-card {
+        background: #fdfcf9;
+        border-color: rgba(28, 25, 23, 0.14);
+      }
+
+      [data-theme="parchment"] .app-toggle-row,
+      [data-theme="parchment"] .app-status-bar,
+      [data-theme="parchment"] .app-url-box {
+        background-color: #f6f3ec;
+        border-color: rgba(28, 25, 23, 0.14);
+        color: #44403c;
+      }
+
+      [data-theme="parchment"] .app-kpi-value,
+      [data-theme="parchment"] .app-toggle-title {
+        color: #1c1917;
+      }
+
+      [data-theme="parchment"] .app-kpi-value--lime {
+        color: #3f6212;
+      }
+
+      @media (max-width: 980px) {
+        .app-release-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .app-kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .app-form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        #view-app .page-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -6696,7 +6930,7 @@
           </div>
 
           <div class="rail-group" role="group" aria-labelledby="rail-group-games">
-            <div id="rail-group-games" class="rail-group-label">Python Arcade</div>
+            <div id="rail-group-games" class="rail-group-label">Python &amp; App</div>
             <button class="nav-btn" type="button" data-view="rps">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="8" cy="17" r="2.5"></circle>
@@ -6706,6 +6940,14 @@
               </svg>
               <span class="nav-label">Rock Paper Scissors</span>
               <span class="nav-index">09</span>
+            </button>
+            <button class="nav-btn" type="button" data-view="app">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6.5" y="3.5" width="11" height="17" rx="2"></rect>
+                <line x1="10.5" y1="17.5" x2="13.5" y2="17.5"></line>
+              </svg>
+              <span class="nav-label">App &amp; Updates</span>
+              <span class="nav-index">10</span>
             </button>
           </div>
         </nav>
@@ -8449,6 +8691,217 @@
               <pre id="rps-source-code" class="rps-source-code"></pre>
             </div>
           </section>
+
+          <!-- ===============================================================
+               MODULE 10: PYTHON ANDROID APP RELEASES & UPDATE SETTINGS
+               =============================================================== -->
+          <section id="view-app" class="view" aria-label="Python Mobile App Releases and Update Settings">
+            <div class="page-header">
+              <div>
+                <span class="micro-label">Full-Python Android App</span>
+                <h1 class="page-title">App &amp; Update Settings</h1>
+                <p class="page-subtitle">
+                  Manage how the full-Python Kivy Android APK (<span class="mono">python_app/</span>) syncs website changes, checks <span class="mono">/app-release.json</span>, and publishes new APKs to GitHub Releases.
+                </p>
+              </div>
+              <div class="rps-header-actions">
+                <button id="app-check-manifest-btn" class="btn-ghost" type="button">
+                  Reload Manifest
+                </button>
+                <a
+                  id="app-apk-download-link"
+                  class="btn is-disabled"
+                  href="#view-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-disabled="true"
+                >
+                  Download APK
+                </a>
+              </div>
+            </div>
+
+            <div class="app-kpi-grid" aria-label="Current release versions">
+              <div class="app-kpi-card">
+                <span class="micro-label">Python APK Version</span>
+                <span id="app-kpi-version" class="app-kpi-value app-kpi-value--lime">v1.0.0</span>
+              </div>
+              <div class="app-kpi-card">
+                <span class="micro-label">Website Build</span>
+                <span id="app-kpi-web" class="app-kpi-value">2026.12.27.1</span>
+              </div>
+              <div class="app-kpi-card">
+                <span class="micro-label">Release Channel</span>
+                <span id="app-kpi-channel" class="app-kpi-value">STABLE</span>
+              </div>
+              <div class="app-kpi-card">
+                <span class="micro-label">Update Policy</span>
+                <span id="app-kpi-policy" class="app-kpi-value">OPTIONAL</span>
+              </div>
+            </div>
+
+            <div class="app-release-layout">
+              <form id="app-update-settings-form" class="app-card app-card--primary">
+                <div>
+                  <span class="micro-label">Website → App Update Controls</span>
+                  <div id="app-release-meta-line" class="updates-meta" style="margin-top: 6px">
+                    Tag v1.0.0 · Artifact meridian-v1.0.0.apk
+                  </div>
+                </div>
+
+                <div class="app-form-grid">
+                  <div class="app-field">
+                    <label for="app-setting-version">App Version (APK)</label>
+                    <div class="app-input-row">
+                      <input
+                        id="app-setting-version"
+                        class="input"
+                        type="text"
+                        placeholder="1.0.0"
+                        required
+                      />
+                      <button id="app-bump-apk-btn" class="btn-ghost" type="button">
+                        + Patch
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="app-field">
+                    <label for="app-setting-min-version">Min Supported Version</label>
+                    <input
+                      id="app-setting-min-version"
+                      class="input"
+                      type="text"
+                      placeholder="1.0.0"
+                      required
+                    />
+                  </div>
+
+                  <div class="app-field">
+                    <label for="app-setting-web-version">Website Version</label>
+                    <div class="app-input-row">
+                      <input
+                        id="app-setting-web-version"
+                        class="input"
+                        type="text"
+                        placeholder="2026.12.27.1"
+                        required
+                      />
+                      <button id="app-bump-web-btn" class="btn-ghost" type="button">
+                        Bump Web
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="app-field">
+                    <label for="app-setting-channel">Release Channel</label>
+                    <select id="app-setting-channel" class="select">
+                      <option value="stable">Stable</option>
+                      <option value="beta">Beta (Pre-release)</option>
+                    </select>
+                  </div>
+
+                  <div class="app-field app-field--full">
+                    <label for="app-setting-repo">GitHub Repository (owner/repo)</label>
+                    <input
+                      id="app-setting-repo"
+                      class="input"
+                      type="text"
+                      placeholder="username/meridian"
+                    />
+                  </div>
+
+                  <div class="app-field app-field--full">
+                    <label for="app-setting-notes">Release Notes (Shown in App Update Banner)</label>
+                    <textarea
+                      id="app-setting-notes"
+                      class="textarea"
+                      rows="3"
+                      placeholder="Summarize what changed in this website or APK update..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="app-toggle-list">
+                  <label class="app-toggle-row" for="app-setting-auto-check">
+                    <span class="app-toggle-copy">
+                      <span class="app-toggle-title">Auto-check updates on app launch</span>
+                      <span class="app-toggle-sub">Python app fetches /app-release.json automatically when opened.</span>
+                    </span>
+                    <input id="app-setting-auto-check" type="checkbox" checked />
+                  </label>
+
+                  <label class="app-toggle-row" for="app-setting-sync-web">
+                    <span class="app-toggle-copy">
+                      <span class="app-toggle-title">Sync website content automatically</span>
+                      <span class="app-toggle-sub">Refresh /latest-updates.json whenever Website Version bumps.</span>
+                    </span>
+                    <input id="app-setting-sync-web" type="checkbox" checked />
+                  </label>
+
+                  <label class="app-toggle-row" for="app-setting-force-update">
+                    <span class="app-toggle-copy">
+                      <span class="app-toggle-title">Require APK update (Force Update)</span>
+                      <span class="app-toggle-sub">Highlight a required upgrade prompt when older APKs connect.</span>
+                    </span>
+                    <input id="app-setting-force-update" type="checkbox" />
+                  </label>
+                </div>
+
+                <div class="app-actions-row">
+                  <button id="app-settings-save-btn" class="btn" type="submit">
+                    Save Update Settings
+                  </button>
+                  <button id="app-export-manifest-btn" class="btn-ghost" type="button">
+                    Export app-release.json
+                  </button>
+                </div>
+
+                <div id="app-release-status" class="app-status-bar" aria-live="polite">
+                  Loading /app-release.json…
+                </div>
+              </form>
+
+              <aside class="app-card" aria-label="APK Release Pipeline">
+                <span class="micro-label">GitHub Releases APK Pipeline</span>
+                <p class="updates-summary" style="font-size: 12.5px">
+                  Every push to <span class="mono">main</span> runs <span class="mono">.github/workflows/build-python-apk-release.yml</span>, builds the full-Python Kivy APK via Buildozer, uploads it to GitHub Releases, and updates <span class="mono">public/app-release.json</span>.
+                </p>
+
+                <div>
+                  <span class="micro-label">Direct Release APK URL</span>
+                  <div id="app-apk-url-preview" class="app-url-box" style="margin-top: 8px">
+                    Configure owner/repo or run the GitHub Actions workflow.
+                  </div>
+                </div>
+
+                <div class="app-actions-row">
+                  <a
+                    id="app-github-releases-link"
+                    class="btn-ghost is-disabled"
+                    href="#view-app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-disabled="true"
+                  >
+                    Open GitHub Release ↗
+                  </a>
+                </div>
+
+                <hr class="section-rule" style="margin: 4px 0" />
+
+                <div>
+                  <span class="micro-label">How Website Updates Sync</span>
+                  <ol class="app-steps-list" style="margin-top: 8px">
+                    <li>Update the website or click <strong>Bump Web</strong> / <strong>+ Patch</strong> and save settings.</li>
+                    <li>Push to <span class="mono">main</span> (or trigger the APK workflow in GitHub Actions).</li>
+                    <li>GitHub Actions compiles <span class="mono">meridian-vX.Y.Z.apk</span> from <span class="mono">python_app/</span> and uploads it to Releases.</li>
+                    <li>Installed Python apps read <span class="mono">/app-release.json</span> on launch to sync content or prompt APK download.</li>
+                  </ol>
+                </div>
+              </aside>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -9005,6 +9458,7 @@
           curations: "Curations",
           notes: "Study Notes",
           rps: "Rock, Paper, Scissors",
+          app: "App & Update Settings",
         };
 
         /* -------------------------------------------------------------------
@@ -15597,6 +16051,7 @@
           { id: "view:curations", label: "Curations", group: "Navigate", hint: "07", keywords: "curations cinema movies theaters music playlists youtube spotify hotels travel stays" },
           { id: "view:notes", label: "Study Notes & PDF Library", group: "Navigate", hint: "08", keywords: "notes pdf chemistry notebook economic chemistry upload study revision" },
           { id: "view:rps", label: "Rock, Paper, Scissors", group: "Navigate", hint: "09", keywords: "rock paper scissors rps python game arcade" },
+          { id: "view:app", label: "App & Update Settings", group: "Navigate", hint: "10", keywords: "android apk python kivy releases update settings version sync" },
           { id: "theme:noir", label: "Obsidian Noir Theme", group: "Appearance", hint: "Dark", keywords: "theme obsidian dark black gold" },
           { id: "theme:parchment", label: "Warm Parchment Theme", group: "Appearance", hint: "Light", keywords: "theme parchment light paper bronze" },
           { id: "theme:celebration", label: "Celebration Gala Theme", group: "Appearance", hint: "Edition", keywords: "theme celebration burgundy champagne foil offer" },
@@ -16583,5 +17038,6 @@
     <script type="module" src="/src/pdfViewerBridge.ts"></script>
     <script type="module" src="/src/latestUpdatesBridge.ts"></script>
     <script type="module" src="/src/rpsGameBridge.ts"></script>
+    <script type="module" src="/src/appReleaseBridge.ts"></script>
   </body>
 </html>

@@ -7,6 +7,7 @@ import syncHandler from './api/sync.ts';
 import aiHandler from './api/ai.ts';
 import authHandler from './api/auth.ts';
 import rpsHandler from './api/rps.ts';
+import appReleaseHandler from './api/app-release.ts';
 import type { HttpLikeRequest, HttpLikeResponse } from './api/_lib/syncCore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -37,6 +38,10 @@ async function startServer() {
 
   app.all('/api/rps', async (req, res) => {
     await rpsHandler(req as unknown as HttpLikeRequest, res as unknown as HttpLikeResponse);
+  });
+
+  app.all('/api/app-release', async (req, res) => {
+    await appReleaseHandler(req as unknown as HttpLikeRequest, res as unknown as HttpLikeResponse);
   });
 
   if (!isProduction) {

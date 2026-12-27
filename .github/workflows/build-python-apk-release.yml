@@ -1,0 +1,145 @@
+name: Build Full-Python APK & Publish Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "src/**"
+      - "api/**"
+      - "public/app-release.json"
+      - "python_app/**"
+      - "rock_paper_scissors.py"
+      - ".github/workflows/build-python-apk-release.yml"
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: "Optional new App Version (e.g. 1.0.1). Leave blank to use public/app-release.json."
+        required: false
+        default: ""
+      channel:
+        description: "Release channel"
+        required: false
+        default: "stable"
+        type: choice
+        options:
+          - stable
+          - beta
+      release_notes:
+        description: "Optional release notes"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-python-apk-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release-apk:
+    name: Test Python App, Build APK & Upload to Releases
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Python unit tests
+        run: |
+          python3 -m unittest test_rock_paper_scissors.py
+          python3 -m unittest discover -s python_app -p "test_*.py"
+
+      - name: Sync app version & website update metadata
+        run: |
+          python3 scripts/sync_release_manifest.py \
+            --bump-web \
+            --github-repo "${{ github.repository }}" \
+            ${{ github.event.inputs.app_version != '' && format('--app-version "{0}"', github.event.inputs.app_version) || '' }} \
+            ${{ github.event.inputs.channel != '' && format('--channel "{0}"', github.event.inputs.channel) || '' }} \
+            ${{ github.event.inputs.release_notes != '' && format('--release-notes "{0}"', github.event.inputs.release_notes) || '' }}
+
+      - name: Read synced release metadata
+        id: meta
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          data = json.load(open("public/app-release.json", encoding="utf-8"))
+          print(f"app_version={data['appVersion']}")
+          print(f"web_version={data['webVersion']}")
+          print(f"release_tag={data['releaseTag']}")
+          print(f"apk_filename={data['apkFilename']}")
+          print(f"channel={data['channel']}")
+          PY
+
+      - name: Install Android / Buildozer system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake \
+            libffi-dev libssl-dev automake build-essential ccache
+          python3 -m pip install --upgrade pip wheel setuptools
+          python3 -m pip install buildozer==1.5.0 cython==0.29.36
+
+      - name: Cache Buildozer Android SDK & NDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            python_app/.buildozer
+            ~/.buildozer
+          key: ${{ runner.os }}-buildozer-v1-${{ hashFiles('python_app/buildozer.spec') }}
+          restore-keys: |
+            ${{ runner.os }}-buildozer-v1-
+
+      - name: Build Android APK with Buildozer
+        working-directory: python_app
+        run: |
+          yes | buildozer android debug
+          APK_SRC=$(ls -t bin/*.apk | head -n 1)
+          cp "$APK_SRC" "../${{ steps.meta.outputs.apk_filename }}"
+          ls -lh "../${{ steps.meta.outputs.apk_filename }}"
+
+      - name: Record APK SHA-256 checksum in public/app-release.json
+        run: |
+          python3 scripts/sync_release_manifest.py \
+            --github-repo "${{ github.repository }}" \
+            --apk-path "${{ steps.meta.outputs.apk_filename }}"
+
+      - name: Commit updated release manifest to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/app-release.json python_app/buildozer.spec python_app/app_core.py
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): sync ${{ steps.meta.outputs.release_tag }} & web ${{ steps.meta.outputs.web_version }} [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.release_tag }}
+          name: "Meridian Python App ${{ steps.meta.outputs.release_tag }}"
+          prerelease: ${{ steps.meta.outputs.channel == 'beta' }}
+          generate_release_notes: true
+          body: |
+            Full-Python Kivy Android build for Meridian.
+            - **App Version:** `${{ steps.meta.outputs.app_version }}`
+            - **Synced Website Version:** `${{ steps.meta.outputs.web_version }}`
+            - **Channel:** `${{ steps.meta.outputs.channel }}`
+          files: |
+            ${{ steps.meta.outputs.apk_filename }}
+            public/app-release.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
