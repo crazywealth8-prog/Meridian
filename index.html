@@ -6052,6 +6052,431 @@
         }
       }
 
+      /* Rock, Paper, Scissors Module (Python-backed) */
+      [hidden],
+      .btn[hidden] {
+        display: none !important;
+      }
+
+      .nav-btn[data-view="rps"] .nav-label {
+        font-size: 10px !important;
+        letter-spacing: 0.02em !important;
+        white-space: nowrap;
+      }
+
+      .rps-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+      }
+
+      .rps-score-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .rps-score-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px 18px;
+        background-color: #111410;
+        border: 1px solid #232b20;
+        border-radius: 10px;
+      }
+
+      .rps-score-val {
+        font-family: 'Silkscreen', 'JetBrains Mono', monospace !important;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 700;
+        line-height: 1.1;
+        color: #f0f5ee;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rps-score-val--accent {
+        color: #84cc16;
+      }
+
+      .rps-stage-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .rps-arena {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 22px;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(132, 204, 22, 0.08), transparent 62%),
+          #111410;
+        border: 1px solid #3d5a2e;
+        border-radius: 10px;
+      }
+
+      .rps-arena-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .rps-mode-group {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        background-color: #0a0c09;
+        border: 1px solid #232b20;
+        border-radius: 8px;
+      }
+
+      .rps-mode-btn {
+        padding: 7px 12px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: #7a8677;
+        font-family: 'Chakra Petch', 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      }
+
+      .rps-mode-btn.active {
+        background-color: #3f6212;
+        border-color: #84cc16;
+        color: #ecfccb;
+      }
+
+      .rps-duel-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        padding: 18px 0;
+      }
+
+      .rps-duel-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 14px;
+        background-color: #0d100c;
+        border: 1px solid #232b20;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .rps-duel-icon {
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #84cc16;
+      }
+
+      .rps-move-svg {
+        width: 44px;
+        height: 44px;
+        display: block;
+      }
+
+      .rps-duel-move {
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
+        font-size: 15px;
+        color: #f0f5ee;
+      }
+
+      .rps-vs-mark {
+        font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+        font-size: 16px;
+        color: #7a8677;
+        letter-spacing: 0.08em;
+      }
+
+      .rps-outcome-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        background-color: #0d100c;
+        border: 1px solid #232b20;
+        border-radius: 8px;
+      }
+
+      .rps-outcome-banner[data-outcome="win"] {
+        border-color: #84cc16;
+        background-color: rgba(63, 98, 18, 0.24);
+      }
+
+      .rps-outcome-banner[data-outcome="lose"] {
+        border-color: #7f3d32;
+        background-color: rgba(127, 61, 50, 0.16);
+      }
+
+      .rps-outcome-title {
+        margin: 0;
+        font-family: 'Silkscreen', 'Chakra Petch', monospace !important;
+        font-size: 16px;
+        color: #f0f5ee;
+      }
+
+      .rps-outcome-detail {
+        margin: 4px 0 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12.5px;
+        color: #b7c4b3;
+      }
+
+      .rps-choices {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .rps-choice-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 112px;
+        padding: 16px 12px;
+        background-color: #171c15;
+        border: 1px solid #2f3b2b;
+        border-radius: 10px;
+        color: #f0f5ee;
+        cursor: pointer;
+        transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .rps-choice-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background-color: #1d241a;
+        border-color: #84cc16;
+        box-shadow: 0 0 0 2px rgba(132, 204, 22, 0.15);
+      }
+
+      .rps-choice-btn.selected {
+        border-color: #84cc16;
+        background-color: rgba(63, 98, 18, 0.34);
+      }
+
+      .rps-choice-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .rps-choice-icon {
+        color: #84cc16;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .rps-choice-icon .rps-move-svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      .rps-choice-name {
+        font-family: 'Chakra Petch', 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .rps-choice-key {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: #7a8677;
+      }
+
+      .rps-side-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px;
+        background-color: #111410;
+        border: 1px solid #232b20;
+        border-radius: 10px;
+      }
+
+      .rps-history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 320px;
+        overflow-y: auto;
+      }
+
+      .rps-history-row {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 11px;
+        background-color: #0d100c;
+        border: 1px solid #232b20;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+      }
+
+      .rps-history-round {
+        color: #7a8677;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rps-history-matchup {
+        color: #d8e2d5;
+      }
+
+      .rps-history-verdict {
+        font-family: 'Chakra Petch', 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .rps-history-row[data-result="win"] .rps-history-verdict {
+        color: #a3e635;
+      }
+
+      .rps-history-row[data-result="lose"] .rps-history-verdict {
+        color: #f3a696;
+      }
+
+      .rps-history-row[data-result="tie"] .rps-history-verdict {
+        color: #9ba897;
+      }
+
+      .rps-history-empty {
+        padding: 14px;
+        border: 1px dashed #232b20;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: #7a8677;
+      }
+
+      .rps-source-panel {
+        margin-top: 18px;
+        padding: 16px 18px;
+        background-color: #0d100c;
+        border: 1px solid #232b20;
+        border-radius: 10px;
+      }
+
+      .rps-source-code {
+        margin: 10px 0 0;
+        max-height: 300px;
+        overflow: auto;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #d8e2d5;
+        white-space: pre;
+      }
+
+      [data-theme="parchment"] .rps-score-card,
+      [data-theme="parchment"] .rps-arena,
+      [data-theme="parchment"] .rps-side-card,
+      [data-theme="parchment"] .rps-source-panel {
+        background: #fdfcf9;
+        border-color: rgba(28, 25, 23, 0.14);
+      }
+
+      [data-theme="parchment"] .rps-duel-side,
+      [data-theme="parchment"] .rps-outcome-banner,
+      [data-theme="parchment"] .rps-history-row,
+      [data-theme="parchment"] .rps-choice-btn {
+        background-color: #f6f3ec;
+        border-color: rgba(28, 25, 23, 0.14);
+        color: #1c1917;
+      }
+
+      [data-theme="parchment"] .rps-score-val,
+      [data-theme="parchment"] .rps-duel-move,
+      [data-theme="parchment"] .rps-outcome-title,
+      [data-theme="parchment"] .rps-history-matchup,
+      [data-theme="parchment"] .rps-source-code {
+        color: #1c1917;
+      }
+
+      [data-theme="parchment"] .rps-score-val--accent,
+      [data-theme="parchment"] .rps-duel-icon,
+      [data-theme="parchment"] .rps-choice-icon {
+        color: #3f6212;
+      }
+
+      @media (max-width: 960px) {
+        .rps-stage-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        #view-rps .page-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+
+        #view-rps .page-title {
+          font-size: clamp(20px, 6vw, 28px) !important;
+          line-height: 1.25;
+        }
+
+        .rps-header-actions {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .rps-score-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .rps-duel-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+          padding: 10px 0;
+        }
+
+        .rps-vs-mark {
+          text-align: center;
+        }
+
+        .rps-choices {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .rps-choice-btn {
+          min-height: 64px;
+          flex-direction: row;
+          justify-content: space-between;
+          padding: 12px 16px;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -6267,6 +6692,20 @@
               </svg>
               <span class="nav-label">Notes</span>
               <span class="nav-index">08</span>
+            </button>
+          </div>
+
+          <div class="rail-group" role="group" aria-labelledby="rail-group-games">
+            <div id="rail-group-games" class="rail-group-label">Python Arcade</div>
+            <button class="nav-btn" type="button" data-view="rps">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="8" cy="17" r="2.5"></circle>
+                <circle cx="16" cy="17" r="2.5"></circle>
+                <line x1="9.7" y1="15.2" x2="18.5" y2="5"></line>
+                <line x1="14.3" y1="15.2" x2="5.5" y2="5"></line>
+              </svg>
+              <span class="nav-label">Rock Paper Scissors</span>
+              <span class="nav-index">09</span>
             </button>
           </div>
         </nav>
@@ -7855,6 +8294,161 @@
               </div>
             </div>
           </section>
+
+          <!-- ===============================================================
+               MODULE 9: ROCK, PAPER, SCISSORS (PYTHON ENGINE)
+               =============================================================== -->
+          <section id="view-rps" class="view" aria-label="Rock Paper Scissors Game">
+            <div class="page-header">
+              <div>
+                <span class="micro-label">Python Arcade</span>
+                <h1 class="page-title">Rock, Paper, Scissors</h1>
+                <p class="page-subtitle">
+                  Play directly against the Python game engine (<span class="mono">rock_paper_scissors.py</span>) with live score tracking, win streaks, and Best-of-5 match play.
+                </p>
+              </div>
+              <div class="rps-header-actions">
+                <button
+                  id="rps-toggle-source-btn"
+                  class="btn-ghost"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="rps-source-panel"
+                >
+                  View Python Source
+                </button>
+                <button id="rps-reset-btn" class="btn" type="button">
+                  Reset Score
+                </button>
+              </div>
+            </div>
+
+            <div class="rps-score-strip" aria-label="Match scoreboard">
+              <div class="rps-score-card">
+                <span class="micro-label">You</span>
+                <span id="rps-score-wins" class="rps-score-val rps-score-val--accent">0</span>
+              </div>
+              <div class="rps-score-card">
+                <span class="micro-label">Computer</span>
+                <span id="rps-score-losses" class="rps-score-val">0</span>
+              </div>
+              <div class="rps-score-card">
+                <span class="micro-label">Ties</span>
+                <span id="rps-score-ties" class="rps-score-val">0</span>
+              </div>
+              <div class="rps-score-card">
+                <span class="micro-label">Win Streak</span>
+                <span id="rps-score-streak" class="rps-score-val">0</span>
+              </div>
+            </div>
+
+            <div class="rps-stage-grid">
+              <div class="rps-arena">
+                <div class="rps-arena-top">
+                  <div class="rps-mode-group" role="group" aria-label="Game mode">
+                    <button
+                      class="rps-mode-btn active"
+                      type="button"
+                      data-rps-mode="endless"
+                      aria-pressed="true"
+                    >
+                      Endless
+                    </button>
+                    <button
+                      class="rps-mode-btn"
+                      type="button"
+                      data-rps-mode="bo5"
+                      aria-pressed="false"
+                    >
+                      Best of 5
+                    </button>
+                  </div>
+                  <span id="rps-meta-line" class="updates-meta">
+                    Rounds: 0 · Best Streak: 0 · rock_paper_scissors.py
+                  </span>
+                </div>
+
+                <div class="rps-duel-grid" aria-live="polite">
+                  <div class="rps-duel-side">
+                    <span class="micro-label">Your Move</span>
+                    <div id="rps-player-icon" class="rps-duel-icon"></div>
+                    <span id="rps-player-move-label" class="rps-duel-move">Waiting</span>
+                  </div>
+
+                  <span class="rps-vs-mark" aria-hidden="true">VS</span>
+
+                  <div class="rps-duel-side">
+                    <span class="micro-label">Computer</span>
+                    <div id="rps-cpu-icon" class="rps-duel-icon"></div>
+                    <span id="rps-cpu-move-label" class="rps-duel-move">Waiting</span>
+                  </div>
+                </div>
+
+                <div id="rps-outcome-banner" class="rps-outcome-banner" data-outcome="idle" aria-live="polite">
+                  <div>
+                    <h2 id="rps-outcome-title" class="rps-outcome-title">Ready to Play</h2>
+                    <p id="rps-outcome-detail" class="rps-outcome-detail">
+                      Choose Rock, Paper, or Scissors below — or press R, P, S on your keyboard.
+                    </p>
+                  </div>
+                  <button id="rps-play-again-btn" class="btn" type="button" hidden>
+                    Play Again
+                  </button>
+                </div>
+
+                <div class="rps-choices" role="group" aria-label="Choose your move">
+                  <button
+                    class="rps-choice-btn"
+                    type="button"
+                    data-rps-move="rock"
+                    aria-label="Play Rock"
+                  >
+                    <span class="rps-choice-icon"></span>
+                    <span class="rps-choice-name">Rock</span>
+                    <span class="rps-choice-key">Key R</span>
+                  </button>
+                  <button
+                    class="rps-choice-btn"
+                    type="button"
+                    data-rps-move="paper"
+                    aria-label="Play Paper"
+                  >
+                    <span class="rps-choice-icon"></span>
+                    <span class="rps-choice-name">Paper</span>
+                    <span class="rps-choice-key">Key P</span>
+                  </button>
+                  <button
+                    class="rps-choice-btn"
+                    type="button"
+                    data-rps-move="scissors"
+                    aria-label="Play Scissors"
+                  >
+                    <span class="rps-choice-icon"></span>
+                    <span class="rps-choice-name">Scissors</span>
+                    <span class="rps-choice-key">Key S</span>
+                  </button>
+                </div>
+              </div>
+
+              <aside class="rps-side-card" aria-label="Round history">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+                  <span class="micro-label">Round History</span>
+                  <span class="mono" style="font-size: 11px; color: var(--text-muted)">Latest 20</span>
+                </div>
+                <div id="rps-history-list" class="rps-history-list"></div>
+              </aside>
+            </div>
+
+            <div id="rps-source-panel" class="rps-source-panel" hidden>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <span class="micro-label">rock_paper_scissors.py</span>
+                <span class="mono" style="font-size: 11px; color: var(--text-muted)">
+                  CLI command: python3 rock_paper_scissors.py
+                </span>
+              </div>
+              <pre id="rps-source-code" class="rps-source-code"></pre>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -8410,6 +9004,7 @@
           gym: "Mind Gym",
           curations: "Curations",
           notes: "Study Notes",
+          rps: "Rock, Paper, Scissors",
         };
 
         /* -------------------------------------------------------------------
@@ -15001,6 +15596,7 @@
           { id: "view:gym", label: "Mind Gym", group: "Navigate", hint: "06", keywords: "games spatial matrix sequence arithmetic schulte brain" },
           { id: "view:curations", label: "Curations", group: "Navigate", hint: "07", keywords: "curations cinema movies theaters music playlists youtube spotify hotels travel stays" },
           { id: "view:notes", label: "Study Notes & PDF Library", group: "Navigate", hint: "08", keywords: "notes pdf chemistry notebook economic chemistry upload study revision" },
+          { id: "view:rps", label: "Rock, Paper, Scissors", group: "Navigate", hint: "09", keywords: "rock paper scissors rps python game arcade" },
           { id: "theme:noir", label: "Obsidian Noir Theme", group: "Appearance", hint: "Dark", keywords: "theme obsidian dark black gold" },
           { id: "theme:parchment", label: "Warm Parchment Theme", group: "Appearance", hint: "Light", keywords: "theme parchment light paper bronze" },
           { id: "theme:celebration", label: "Celebration Gala Theme", group: "Appearance", hint: "Edition", keywords: "theme celebration burgundy champagne foil offer" },
@@ -15986,5 +16582,6 @@
     <script type="module" src="/src/googleAuthBridge.ts"></script>
     <script type="module" src="/src/pdfViewerBridge.ts"></script>
     <script type="module" src="/src/latestUpdatesBridge.ts"></script>
+    <script type="module" src="/src/rpsGameBridge.ts"></script>
   </body>
 </html>
