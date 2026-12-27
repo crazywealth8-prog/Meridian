@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-27T12:00:00Z",
+  "source": "kotlin-gemini-pipeline",
+  "model": "gemini-helium",
+  "headline": "Scheduled Briefing & Study Cadence",
+  "summary": "Prioritize one 50-minute deep-focus sprint before checking messages, then run a rapid active-recall pass through your Economic Chemistry reactions.",
+  "items": [
+    {
+      "id": "upd-1",
+      "category": "Focus",
+      "title": "Anchor the first 50-minute deep work block",
+      "detail": "Lock your highest-leverage deliverable inside Focus Atelier before opening external tabs to protect morning cognitive bandwidth.",
+      "tag": "DEEP WORK"
+    },
+    {
+      "id": "upd-2",
+      "category": "Chemistry",
+      "title": "Drill gas, coal, and urea reaction conditions",
+      "detail": "Review temperature, pressure, and catalyst pairings from Section 5.1-5.4 in your Economic Chemistry PDF notes without looking at the table first.",
+      "tag": "ACTIVE RECALL"
+    },
+    {
+      "id": "upd-3",
+      "category": "Study",
+      "title": "Close open loops with a 10-minute review",
+      "detail": "Convert loose scratchpad fragments into concrete next actions or archive them so Command Center starts clean on your next cycle.",
+      "tag": "REVISION"
+    },
+    {
+      "id": "upd-4",
+      "category": "Systems",
+      "title": "Automated 6-hour briefing pipeline active",
+      "detail": "Meridian refreshes this feed directly from /latest-updates.json whenever the scheduled Kotlin workflow publishes a new Gemini synthesis.",
+      "tag": "CADENCE"
+    }
+  ]
+}
