@@ -1340,7 +1340,7 @@
 
       .view {
         display: none;
-        animation: viewEnter 200ms var(--ease) both;
+        animation: viewEnter 200ms var(--ease) backwards;
       }
 
       .view.active {
@@ -1354,7 +1354,7 @@
         }
         to {
           opacity: 1;
-          transform: translateY(0);
+          transform: none;
         }
       }
 
@@ -2280,7 +2280,7 @@
          ===================================================================== */
       .vault-grid {
         display: grid;
-        grid-template-columns: 1.32fr 1fr;
+        grid-template-columns: minmax(320px, 0.92fr) minmax(480px, 1.18fr);
         gap: 24px;
         align-items: start;
       }
@@ -2487,6 +2487,112 @@
       .calc-history-btn:hover {
         background-color: var(--surface-hover);
         color: var(--text);
+      }
+
+      /* Embedded OpenCalc 991-EX Scientific Simulator */
+      .opencalc-card {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        border-color: var(--border-accent, #3d5a2e);
+        background:
+          radial-gradient(circle at top right, rgba(132, 204, 22, 0.08), transparent 58%),
+          var(--surface);
+      }
+
+      .opencalc-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .opencalc-head-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .opencalc-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .opencalc-actions .btn,
+      .opencalc-actions .btn-ghost {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 10.5px;
+      }
+
+      .opencalc-frame-wrap {
+        width: 100%;
+        height: clamp(740px, 84vh, 920px);
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #0a0c09;
+        position: relative;
+      }
+
+      .opencalc-frame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #0c1018;
+      }
+
+      body.opencalc-theater-open .app-shell {
+        z-index: 1300;
+      }
+
+      .opencalc-card.is-theater {
+        position: fixed;
+        inset: 14px;
+        width: calc(100vw - 28px);
+        height: calc(100dvh - 28px);
+        z-index: 1400;
+        margin: 0;
+        padding: 14px 16px;
+        border-color: #3d5a2e;
+        box-shadow:
+          0 0 0 9999px rgba(4, 6, 4, 0.88),
+          0 24px 64px rgba(0, 0, 0, 0.82);
+      }
+
+      .opencalc-card.is-theater .opencalc-frame-wrap {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+      }
+
+      .opencalc-card:fullscreen {
+        background: #0a0c09;
+        padding: 14px 16px;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .opencalc-card:fullscreen .opencalc-frame-wrap {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+      }
+
+      @media (max-width: 780px) {
+        .opencalc-frame-wrap {
+          height: clamp(640px, 80vh, 780px);
+        }
+        .opencalc-card.is-theater {
+          inset: 6px;
+          padding: 10px;
+        }
       }
 
       .converter-grid {
@@ -7658,66 +7764,58 @@
 
               <!-- Zero-Upload Micro-Utilities -->
               <div class="utilities-stack">
-                <!-- Scientific / Quick Calculator -->
-                <section class="utility-card" aria-labelledby="calc-heading">
-                  <div class="section-head" style="margin-bottom: 12px">
-                    <h2 id="calc-heading" class="micro-label" style="margin: 0">
-                      Scientific Calculator
-                    </h2>
-                    <span class="mono" style="font-size: 10.5px; color: var(--text-muted)">DEG · Exact</span>
+                <!-- Embedded OpenCalc 991-EX Scientific Calculator Simulator -->
+                <section
+                  id="opencalc-card"
+                  class="utility-card opencalc-card"
+                  aria-labelledby="calc-heading"
+                >
+                  <div class="opencalc-head">
+                    <div class="opencalc-head-meta">
+                      <h2 id="calc-heading" class="micro-label" style="margin: 0">
+                        OpenCalc 991-EX Simulator
+                      </h2>
+                      <span class="mono" style="font-size: 10.5px; color: var(--text-muted)">
+                        FX-991EX · FX-991CW · FX-991ES+ · FX-100MS · NATURAL DISPLAY
+                      </span>
+                    </div>
+                    <div class="opencalc-actions">
+                      <button
+                        id="opencalc-theater-btn"
+                        class="btn btn-primary"
+                        type="button"
+                        aria-pressed="false"
+                      >
+                        Expand Screen
+                      </button>
+                      <button
+                        id="opencalc-fullscreen-btn"
+                        class="btn"
+                        type="button"
+                        title="Open simulator in browser fullscreen"
+                      >
+                        Fullscreen
+                      </button>
+                      <button
+                        id="opencalc-reset-btn"
+                        class="btn-ghost"
+                        type="button"
+                        title="Reload simulator state"
+                      >
+                        Reset
+                      </button>
+                    </div>
                   </div>
 
-                  <div class="calc-display">
-                    <label for="calc-expr" class="sr-only">Mathematical expression</label>
-                    <input
-                      id="calc-expr"
-                      class="calc-expr-input"
-                      type="text"
-                      placeholder="sqrt(144) + 8 * 3"
-                      autocomplete="off"
-                    />
-                    <div id="calc-result" class="calc-result" aria-live="polite">0</div>
+                  <div class="opencalc-frame-wrap">
+                    <iframe
+                      id="opencalc-frame"
+                      class="opencalc-frame"
+                      src="/opencalc-991ex.html"
+                      title="OpenCalc 991-EX Scientific Calculator Simulator"
+                      loading="lazy"
+                    ></iframe>
                   </div>
-
-                  <div id="calc-keypad" class="calc-keypad" role="group" aria-label="Calculator keypad">
-                    <button class="calc-key fn" type="button" data-insert="sin(">sin</button>
-                    <button class="calc-key fn" type="button" data-insert="cos(">cos</button>
-                    <button class="calc-key fn" type="button" data-insert="tan(">tan</button>
-                    <button class="calc-key fn" type="button" data-insert="log(">log</button>
-                    <button class="calc-key fn" type="button" data-insert="ln(">ln</button>
-
-                    <button class="calc-key fn" type="button" data-insert="sqrt(">√</button>
-                    <button class="calc-key fn" type="button" data-insert="(">(</button>
-                    <button class="calc-key fn" type="button" data-insert=")">)</button>
-                    <button class="calc-key op" type="button" data-insert="^">^</button>
-                    <button class="calc-key fn" type="button" data-action="clear">C</button>
-
-                    <button class="calc-key" type="button" data-insert="7">7</button>
-                    <button class="calc-key" type="button" data-insert="8">8</button>
-                    <button class="calc-key" type="button" data-insert="9">9</button>
-                    <button class="calc-key op" type="button" data-insert="÷">÷</button>
-                    <button class="calc-key fn" type="button" data-action="back" aria-label="Backspace">DEL</button>
-
-                    <button class="calc-key" type="button" data-insert="4">4</button>
-                    <button class="calc-key" type="button" data-insert="5">5</button>
-                    <button class="calc-key" type="button" data-insert="6">6</button>
-                    <button class="calc-key op" type="button" data-insert="×">×</button>
-                    <button class="calc-key fn" type="button" data-insert="π">π</button>
-
-                    <button class="calc-key" type="button" data-insert="1">1</button>
-                    <button class="calc-key" type="button" data-insert="2">2</button>
-                    <button class="calc-key" type="button" data-insert="3">3</button>
-                    <button class="calc-key op" type="button" data-insert="-">−</button>
-                    <button class="calc-key fn" type="button" data-insert="e">e</button>
-
-                    <button class="calc-key" type="button" data-insert="0">0</button>
-                    <button class="calc-key" type="button" data-insert=".">.</button>
-                    <button class="calc-key fn" type="button" data-action="ans">Ans</button>
-                    <button class="calc-key op" type="button" data-insert="+">+</button>
-                    <button class="calc-key eq" type="button" data-action="eval">=</button>
-                  </div>
-
-                  <div id="calc-history" class="calc-history"></div>
                 </section>
 
                 <!-- Unit Converter -->
@@ -11369,6 +11467,7 @@
         function runCalculation(commitToHistory) {
           const input = document.getElementById("calc-expr");
           const resultEl = document.getElementById("calc-result");
+          if (!input || !resultEl) return;
           const raw = input.value.trim();
           if (!raw) {
             resultEl.classList.remove("is-error");
@@ -11395,6 +11494,7 @@
 
         function renderCalcHistory() {
           const el = document.getElementById("calc-history");
+          if (!el) return;
           el.innerHTML = "";
           if (!calcHistory.length) {
             el.style.display = "none";
@@ -11409,8 +11509,11 @@
             btn.children[0].textContent = item.expr;
             btn.children[1].textContent = "= " + item.res;
             btn.addEventListener("click", function () {
-              document.getElementById("calc-expr").value = item.expr;
-              runCalculation(false);
+              const exprInput = document.getElementById("calc-expr");
+              if (exprInput) {
+                exprInput.value = item.expr;
+                runCalculation(false);
+              }
             });
             el.appendChild(btn);
           });
@@ -15314,39 +15417,56 @@
             renderSnippets();
           });
 
-          // Vault: Calculator
-          const calcExpr = document.getElementById("calc-expr");
-          calcExpr.addEventListener("input", function () {
-            runCalculation(false);
-          });
-          calcExpr.addEventListener("keydown", function (e) {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              runCalculation(true);
+          // Vault: OpenCalc 991-EX Embedded Simulator Controls
+          const openCalcCard = document.getElementById("opencalc-card");
+          const openCalcFrame = document.getElementById("opencalc-frame");
+          const openCalcTheaterBtn = document.getElementById("opencalc-theater-btn");
+          const openCalcFullscreenBtn = document.getElementById("opencalc-fullscreen-btn");
+          const openCalcResetBtn = document.getElementById("opencalc-reset-btn");
+
+          function setOpenCalcTheater(expanded) {
+            if (!openCalcCard || !openCalcTheaterBtn) return;
+            const on = Boolean(expanded);
+            openCalcCard.classList.toggle("is-theater", on);
+            document.body.classList.toggle("opencalc-theater-open", on);
+            openCalcTheaterBtn.setAttribute("aria-pressed", on ? "true" : "false");
+            openCalcTheaterBtn.textContent = on ? "Exit Expanded" : "Expand Screen";
+            document.body.style.overflow = on ? "hidden" : "";
+          }
+
+          if (openCalcTheaterBtn) {
+            openCalcTheaterBtn.addEventListener("click", function () {
+              const isExpanded = openCalcCard && openCalcCard.classList.contains("is-theater");
+              setOpenCalcTheater(!isExpanded);
+            });
+          }
+
+          if (openCalcFullscreenBtn && openCalcCard) {
+            openCalcFullscreenBtn.addEventListener("click", function () {
+              if (!document.fullscreenElement) {
+                if (openCalcCard.requestFullscreen) {
+                  openCalcCard.requestFullscreen().catch(function () {
+                    setOpenCalcTheater(true);
+                  });
+                } else {
+                  setOpenCalcTheater(true);
+                }
+              } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+              }
+            });
+          }
+
+          if (openCalcResetBtn && openCalcFrame) {
+            openCalcResetBtn.addEventListener("click", function () {
+              openCalcFrame.src = "/opencalc-991ex.html";
+            });
+          }
+
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && openCalcCard && openCalcCard.classList.contains("is-theater")) {
+              setOpenCalcTheater(false);
             }
-          });
-          document.getElementById("calc-keypad").addEventListener("click", function (e) {
-            const btn = e.target.closest(".calc-key");
-            if (!btn) return;
-            const ins = btn.dataset.insert;
-            const act = btn.dataset.action;
-            if (ins) {
-              calcExpr.value += ins;
-              runCalculation(false);
-            } else if (act === "clear") {
-              calcExpr.value = "";
-              document.getElementById("calc-result").classList.remove("is-error");
-              document.getElementById("calc-result").textContent = "0";
-            } else if (act === "back") {
-              calcExpr.value = calcExpr.value.slice(0, -1);
-              runCalculation(false);
-            } else if (act === "ans") {
-              calcExpr.value += String(calcLastAns);
-              runCalculation(false);
-            } else if (act === "eval") {
-              runCalculation(true);
-            }
-            calcExpr.focus();
           });
 
           // Vault: Unit Converter
@@ -16149,7 +16269,7 @@
           { id: "view:home", label: "Command Center", group: "Navigate", hint: "01", keywords: "home clock priorities scratchpad shortcuts" },
           { id: "view:atelier", label: "Focus & Study Atelier", group: "Navigate", hint: "02", keywords: "focus pomodoro timer rain wind soundscape reference" },
           { id: "view:rituals", label: "Rituals & Consistency", group: "Navigate", hint: "03", keywords: "habits morning evening checklist heatmap 90 day" },
-          { id: "view:vault", label: "Local-First Vault", group: "Navigate", hint: "04", keywords: "snippets calculator converter units code notes" },
+          { id: "view:vault", label: "Local-First Vault & OpenCalc 991-EX", group: "Navigate", hint: "04", keywords: "snippets opencalc 991ex casio classwiz simulator calculator converter units code notes" },
           { id: "view:ledger", label: "Ledger & Journal", group: "Navigate", hint: "05", keywords: "expenses spending money budget one line journal" },
           { id: "view:gym", label: "Mind Gym", group: "Navigate", hint: "06", keywords: "games spatial matrix sequence arithmetic schulte brain" },
           { id: "view:curations", label: "Curations", group: "Navigate", hint: "07", keywords: "curations cinema movies theaters music playlists youtube spotify hotels travel stays" },
