@@ -30,6 +30,21 @@ export const BIOLOGY_PDF_URL =
 
 export const BIOLOGY_NOTE_ID = 'note_bio_hsc27_suggestion_pdf';
 
+export const PLANT_PHYSIOLOGY_PDF_URL =
+  '/assets/aistudio/udbhid_sharirtottwo_note_d76c840c.pdf';
+
+export const PLANT_PHYSIOLOGY_NOTE_ID = 'note_bio_ch9_plant_physiology_pdf';
+
+export const CELL_CHEMISTRY_PDF_URL =
+  '/assets/aistudio/kosh_roshayon_note_f6ab952c.pdf';
+
+export const CELL_CHEMISTRY_NOTE_ID = 'note_bio_ch3_cell_chemistry_pdf';
+
+export const ICT_C_PROGRAMMING_PDF_URL =
+  '/assets/aistudio/hsc_ict_ch5_complete_handbook_4d007eff.pdf';
+
+export const ICT_C_PROGRAMMING_NOTE_ID = 'note_ict_ch5_c_programming_pdf';
+
 export const MAX_PDF_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB
 
 export function mergeSeededNotes(

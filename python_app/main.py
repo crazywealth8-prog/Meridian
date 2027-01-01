@@ -262,6 +262,24 @@ class MeridianPythonApp(App):
 
         note_items = [
             (
+                "PLANT PHYSIOLOGY — BIOLOGY CH. 9 (PDF)",
+                "Open your uploaded 4-page HSC Biology 1st Paper Chapter 9 (উদ্ভিদ শারীরতত্ত্ব) MCQ & CQ master note.",
+                "Open Plant Physiology PDF",
+                "/assets/aistudio/udbhid_sharirtottwo_note_d76c840c.pdf",
+            ),
+            (
+                "CELL CHEMISTRY — BIOLOGY CH. 3 (PDF)",
+                "Open your uploaded 11-page HSC Biology 1st Paper Chapter 3 (কোষ রসায়ন) MCQ & CQ master note.",
+                "Open Cell Chemistry PDF",
+                "/assets/aistudio/kosh_roshayon_note_f6ab952c.pdf",
+            ),
+            (
+                "HSC ICT CH. 5 — C PROGRAMMING HANDBOOK (PDF)",
+                "Open your uploaded 8-page HSC ICT Chapter 5 C Programming complete master handbook (11 types + 19+ programs).",
+                "Open ICT C Programming PDF",
+                "/assets/aistudio/hsc_ict_ch5_complete_handbook_4d007eff.pdf",
+            ),
+            (
                 "BIOLOGY TEST SUGGESTION — HSC 27 (PDF)",
                 "Open your uploaded 30-page Biology 1st & 2nd Paper CQ + MCQ compressed test suggestion directly from Meridian.",
                 "Open Biology HSC 27 PDF",
